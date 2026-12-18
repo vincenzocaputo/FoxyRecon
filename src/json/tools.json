@@ -371,7 +371,7 @@
             "desc": "Verify SSL certificate",
             "icon": "digicert.png",
             "color": "#0D7EB8",
-            "inputSelector": "#host",
+            "inputSelector": "#hostname",
             "submitQuery": "#check-server-button",
             "types": ["domain"],
             "tags": ["tls"],
