@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Some private IP addresses (e.g. 192.168.168.1, 10.0.100.199) were not recognized as internal
 - Defanged indicators: emails using [at] or [@] were not recognized, and URLs with hXXp/HXXP were not refanged
 - Hashes: uppercase hashes were rejected, while any 32/40/64-character lowercase alphanumeric string (e.g. tokens) was detected as a hash
+- Graph: nodes created from indicators had invalid STIX (file hash stored in "value", AS number as a string), and the same indicator could be added more than once
 
 ## [ 0.25.0 ] - 2026-07-14
 

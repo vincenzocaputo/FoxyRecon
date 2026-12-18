@@ -167,7 +167,8 @@ class Graph {
      * @param{nodeType}: type of the indicator saved in the node
      */
     addNode(nodeValue, nodeType) {
-        if (!this.nodeInGraph(nodeValue)) {
+        // Indicator nodes are identified by their label (the indicator value)
+        if (this.getNodesByLabel(nodeValue).length === 0) {
             const uuid = crypto.randomUUID();
             let stix = {};
             switch (nodeType) {
@@ -191,7 +192,7 @@ class Graph {
                     stix = { 
                         id: 'file--'+uuid,
                         type: 'file',
-                        value: nodeValue
+                        hashes: this.#getHashDictionary(nodeValue)
                     }
                     this.addSTIXNode(stix.id, nodeValue, 'file', stix);
                     break;
@@ -220,7 +221,8 @@ class Graph {
                     this.addSTIXNode(stix.id, nodeValue, 'vulnerability', stix);
                     break;
                 case 'asn':
-                    const number = nodeValue.replace('AS', '');
+                    // STIX requires the AS number to be an integer
+                    const number = parseInt(nodeValue.replace('AS', ''), 10);
                     stix = { 
                         id: 'autonomous-system--'+uuid,
                         type: 'autonomous-system',

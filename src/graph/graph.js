@@ -201,8 +201,15 @@ function renderGraph() {
                             stixParsed.type === "file" ||
                             stixParsed.type === "url" ||
                             stixParsed.type === "email-addr") {
-                            document.getElementById("investigate-button").style.display = "block";
-                            document.getElementById("investigate-button").setAttribute("indicator", stixParsed.value);
+                            let indicatorValue = stixParsed.value;
+                            if (stixParsed.type === "file") {
+                                // Files are investigated by hash (older nodes stored it in "value")
+                                indicatorValue = stixParsed.hashes ? Object.values(stixParsed.hashes)[0] : stixParsed.value;
+                            }
+                            if (indicatorValue) {
+                                document.getElementById("investigate-button").style.display = "block";
+                                document.getElementById("investigate-button").setAttribute("indicator", indicatorValue);
+                            }
                         }
                         if (stixParsed.type === "vulnerability") {
                             document.getElementById("investigate-button").style.display = "block";
