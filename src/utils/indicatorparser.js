@@ -4,12 +4,12 @@ class IndicatorParser {
         this.domain = new RegExp(/^((?!-)[_A-Za-z0-9-]{1,63}(?<!-)\.)+([A-Za-z]{2,63})$/);
         this.def_domain = new RegExp(/^((?!-)[_A-Za-z0-9-]{1,63}(?<!-)(?:(\[\.\]|\.)))+[A-Za-z]{2,63}$/);
         this.url = new RegExp(/^(?:http[s]?):\/\/(((?!0)(?!.*\.$)((2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)\.){3}(2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d))|((?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,63}))\b(?:[-a-zA-Z0-9@:%_\+.~#?&//=]*)$/);
-        this.def_url = new RegExp(/^(?:h(xx|XX|tt)p[s]?):\/\/(?:www(?:(\[\.\]|\.)))?(?:[-a-zA-Z0-9@:%_\+~#=]+(\[\.\]|\.))+(?:[a-z]{2,63})\b(?:[-a-zA-Z0-9@:%_\+.~#?&//=]*)$/)
+        this.def_url = new RegExp(/^(?:[hH](xx|XX|tt|TT)[pP][sS]?):\/\/(?:www(?:(\[\.\]|\.)))?(?:[-a-zA-Z0-9@:%_\+~#=]+(\[\.\]|\.))+(?:[a-z]{2,63})\b(?:[-a-zA-Z0-9@:%_\+.~#?&//=]*)$/)
         this.ip = new RegExp(/^(?!0)(?!.*\.$)((2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)\.){3}(2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)$/);
         this.def_ip = new RegExp(/^(?!0)(?!.*\.$)((2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)(?:(\[\.\]|\.))){3}(2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)$/);
         this.hash = new RegExp(/(^[a-z0-9]{32}$)|(^[a-z0-9]{40}$)|(^[a-z0-9]{64}$)/); 
         this.email = new RegExp(/^[a-zA-Z0-9][a-zA-Z0-9._%+-]{0,64}@([a-zA-Z0-9.-]{1,253}\.[a-zA-Z]{2,15})$/);
-        this.def_email = new RegExp(/^[a-zA-Z0-9]((?:\[\.\]\.)[_a-zA-Z0-9_%+-]{0,64})*(\[at\]|@)([a-zA-Z0-9-]+((?:\[\.\]|\.)[a-zA-Z0-9-]+)*((?:\[\.\]|\.)[a-z]{2,15}))$/);
+        this.def_email = new RegExp(/^[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]|\[\.\]){0,64}(\[at\]|\[@\]|@)([a-zA-Z0-9-]+((?:\[\.\]|\.)[a-zA-Z0-9-]+)*((?:\[\.\]|\.)[a-zA-Z]{2,15}))$/);
         // Private (RFC 1918) and loopback ranges. Only applied to strings already validated by this.ip
         this.internalip = new RegExp(/^(10\.\d{1,3}|172\.(1[6-9]|2[0-9]|3[0-1])|192\.168|127\.\d{1,3})\.\d{1,3}\.\d{1,3}$/);
         //this.def_internalip = new RegExp(/(^192(?:\.|\[\.\])168(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])$)|(^172(?:\.|\[\.\])([1][6-9]|[2][0-9]|[3][0-1])(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])$)|(^10(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5]))|(^127(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])(?:\.|\[\.\])([0-9]|[0-9][0-9]|[0-2][0-5][0-5])$)/);
@@ -94,10 +94,12 @@ class IndicatorParser {
      * @return Usable indicator that can be used as parameter for queries
      */
     refangIndicator(def_indicator) {
-        // If the indicator is an URL, remove the "xx" from "http"
+        // If the indicator is an URL, replace "hxxp" (any case) with "http"
         if(def_indicator.match(this.def_url)) {
-            def_indicator = def_indicator.replaceAll("hxxp","http");
+            def_indicator = def_indicator.replace(/^h(xx|tt)p/i, "http");
         }
+        // Replace the defanged "at" of email addresses
+        def_indicator = def_indicator.replaceAll("[at]", "@").replaceAll("[@]", "@");
         // Remove square brackets
         def_indicator = def_indicator.replaceAll("[", "");
         let ref_indicator = def_indicator.replaceAll("]", "");
