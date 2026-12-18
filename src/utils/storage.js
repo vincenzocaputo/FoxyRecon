@@ -82,19 +82,3 @@ function createStorage() {
         loadGraphMapping()
     ]);
 }
-
-function loadStorage() {
-    // Setup default settings
-    browser.storage.local.get("settings").then( (s) => {
-        console.log("Settings loaded");
-    }, (err) => {
-        console.log("Setting default settings");
-        defaultSettings();
-    } );
-    browser.storage.local.get("graphSettings").then( (s) => {
-        console.log("Graph Settings loaded");
-    }, (err) => {
-        console.log("Graph Setting default settings");
-        defaultGraphSettings();
-    } );
-}
