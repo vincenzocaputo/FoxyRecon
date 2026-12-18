@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Graph: the "External ID" of external references was saved as an empty object instead of the value entered
 - Code cleanup: declared variables that were created as implicit globals
 - IoC Catch: emails whose local part starts with a segment containing "-" or "_" were truncated (e.g. john-doe@example.com caught as doe@example.com)
+- IoC Catch: parts of URLs and emails (hosts, file names, local parts) were also reported as separate domains; defanged URLs with several "[.]" and URLs with an IP address were not caught
 
 ## [ 0.25.0 ] - 2026-07-14
 
