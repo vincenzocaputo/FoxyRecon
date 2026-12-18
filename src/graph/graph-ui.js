@@ -263,54 +263,53 @@ deleteEdgeButton.addEventListener("click", evt => {
     if (confirm("Are you sure to delete this edge?") == true) {
         Graph.getInstance().then( (graph) => {
             const selectedEdgeId = network.getSelectedEdges()[0];
-            const edge = edges.get(selectedEdgeId);
+            const edge = edgesView.get(selectedEdgeId);
+            if (!edge) {
+                return;
+            }
             graph.deleteLink(edge.from, edge.to, edge.label);
 
-            if ((edge.from.startsWith("note--") || edge.from.startsWith("report--")) 
-                && edge.label === "refers-to") {
-                const node = Graph.getNode(edge.from);
-                const index = node['stix']['object_refs'].indexOf(edge.to);
-                if (index > -1) {
-                    node['stix']['object_refs'].splice(index, 1);
+            /**
+             * Remove a reference from a STIX property of a node
+             * @param{nodeId}: id of the node to update
+             * @param{property}: STIX property containing the reference(s)
+             * @param{refId}: id of the referenced node to remove
+             */
+            const removeReference = (nodeId, property, refId) => {
+                const node = graph.getNode(nodeId);
+                if (!node || !node['stix'] || !(property in node['stix'])) {
+                    return;
+                }
+                const refs = node['stix'][property];
+                if (Array.isArray(refs)) {
+                    const index = refs.indexOf(refId);
+                    if (index > -1) {
+                        refs.splice(index, 1);
+                    }
+                } else if (refs === refId) {
+                    // Single reference (e.g. imported STIX)
+                    delete node['stix'][property];
                 }
                 graph.editSTIXNode(
                     node['id'],
                     node['label'],
                     node['type'],
                     node['stix']);
+            };
 
-            } else if (edge.to.startsWith("network-traffic--") && 
+            const isNetworkTrafficRef = edge.to.startsWith("network-traffic--") &&
                         (edge.from.startsWith("ipv4-addr--") ||
                         edge.from.startsWith("ipv6-addr--") ||
                         edge.from.startsWith("mac-addr--") ||
-                        edge.from.startsWith("domain-name--")) &&
-                        edge.label === "source-of") {
-                const node = Graph.getNode(edge.to);
-                const index = node['stix']['src_ref'].indexOf(edge.from);
-                if (index > -1) {
-                    node['stix']['src_ref'].splice(index, 1);
-                }
-                graph.editSTIXNode(
-                    node['id'],
-                    node['label'],
-                    node['type'],
-                    node['stix']);
-            } else if (edge.to.startsWith("network-traffic--") && 
-                        (edge.from.startsWith("ipv4-addr--") ||
-                        edge.from.startsWith("ipv6-addr--") ||
-                        edge.from.startsWith("mac-addr--") ||
-                        edge.from.startsWith("domain-name--")) &&
-                        edge.label === "destination-of") {
-                const node = Graph.getNode(edge.to);
-                const index = node['stix']['dst_ref'].indexOf(edge.from);
-                if (index > -1) {
-                    node['stix']['dst_ref'].splice(index, 1);
-                }
-                graph.editSTIXNode(
-                    node['id'],
-                    node['label'],
-                    node['type'],
-                    node['stix']);
+                        edge.from.startsWith("domain-name--"));
+
+            if ((edge.from.startsWith("note--") || edge.from.startsWith("report--"))
+                && edge.label === "refers-to") {
+                removeReference(edge.from, 'object_refs', edge.to);
+            } else if (isNetworkTrafficRef && edge.label === "source-of") {
+                removeReference(edge.to, 'src_ref', edge.from);
+            } else if (isNetworkTrafficRef && edge.label === "destination-of") {
+                removeReference(edge.to, 'dst_ref', edge.from);
             }
                                
                         
