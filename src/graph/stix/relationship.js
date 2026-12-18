@@ -23,20 +23,22 @@ function createRelationshipForm(data, callback) {
                                         nodeFrom.startsWith("domain-name--")) &&
                                         (label === "source-of" || label === "destination-of");
             if (isNoteRef || isNetworkTrafficRef || isReportRef) {
+                // Node whose STIX references must be updated
+                let node;
                 if (isNoteRef || isReportRef) {
-                    const node = graph.getNode(nodeFrom);
+                    node = graph.getNode(nodeFrom);
                     if (!Object.keys(node['stix']).includes('object_refs')) {
                         node['stix']['object_refs'] = Array();
                     }
                     node['stix']['object_refs'].push(nodeTo);
                 } else if (isNetworkTrafficRef && label === "source-of") {
-                    const node = graph.getNode(nodeTo);
+                    node = graph.getNode(nodeTo);
                     if (!Object.keys(node['stix']).includes('src_ref')) {
                         node['stix']['src_ref'] = Array();
                     }
                     node['stix']['src_ref'].push(nodeFrom);
                 } else if (isNetworkTrafficRef && label === "destination-of") {
-                    const node = graph.getNode(nodeTo);
+                    node = graph.getNode(nodeTo);
                     if (!Object.keys(node['stix']).includes('dst_ref')) {
                         node['stix']['dst_ref'] = Array();
                     }

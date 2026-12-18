@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
 - Auto-submit feature for Digicert resource
 - IoC Catch: indicators found in a page were sometimes lost or assigned to the wrong page, and a new message listener was leaked on every tab event
+- Graph: adding a "refers-to" (note/report) or "source-of"/"destination-of" (network traffic) relationship could overwrite the STIX data of an unrelated node
 
 ## [ 0.25.0 ] - 2026-07-14
 
