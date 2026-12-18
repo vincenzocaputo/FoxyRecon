@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Add
 - SOCRadar Free Tools
 
+### Fix
+- Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
+
 ## [ 0.25.0 ] - 2026-07-14
 
 ### Add

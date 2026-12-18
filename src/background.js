@@ -175,57 +175,85 @@ browser.tabs.onUpdated.addListener(catchIndicators);
 browser.tabs.onCreated.addListener(catchIndicators);
 
 /**
+ * Get the hostname of a URL, without the leading "www."
+ * @param{url}: URL to parse
+ * @return the hostname, or null if the URL is not valid
+ */
+function getBareHostname(url) {
+    try {
+        return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+    } catch (e) {
+        return null;
+    }
+}
+
+/**
+ * Check if a page belongs to the same website as the tool URL.
+ * Subdomains are accepted in both directions to tolerate redirects
+ * (e.g. example.com -> app.example.com).
+ * @param{pageUrl}: URL of the page asking for autofill data
+ * @param{toolUrl}: URL of the tool opened by the user
+ */
+function isSameSite(pageUrl, toolUrl) {
+    const pageHost = getBareHostname(pageUrl);
+    const toolHost = getBareHostname(toolUrl);
+    if (!pageHost || !toolHost) {
+        return false;
+    }
+    return pageHost === toolHost ||
+        pageHost.endsWith("." + toolHost) ||
+        toolHost.endsWith("." + pageHost);
+}
+
+/**
+ * Build the response to an autofill request coming from a content script.
+ * The indicator is sent only to the website of the tool the user opened,
+ * and the request is consumed so that it is served only once.
+ * @param{sender}: sender of the message
+ * @return the autofill data, or an empty object if nothing must be filled
+ */
+async function handleAutofillRequest(sender) {
+    const { autofill } = await browser.storage.local.get("autofill");
+    if (!autofill || !autofill.inputSelector || !autofill.url) {
+        return {};
+    }
+    const pageUrl = sender.url || (sender.tab && sender.tab.url);
+    if (!isSameSite(pageUrl, autofill.url)) {
+        return {};
+    }
+    const { settings } = await browser.storage.local.get("settings");
+    const { indicator } = await browser.storage.local.get("indicator");
+    if (!settings || !indicator || !indicator.value) {
+        return {};
+    }
+    // Consume the request (to avoid filling and submitting more times for the same request)
+    await browser.storage.local.set({
+        "autofill": {
+            submitQuery: "",
+            inputSelector: "",
+            url: ""
+        }
+    });
+    return {
+        msg: indicator.value,
+        query: autofill.submitQuery,
+        inputSelector: autofill.inputSelector,
+        submit: settings.autosubmit,
+        typAnimOption: settings.typeanim
+    };
+}
+
+/**
  * Waiting for  messages from content_script
  */
 browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
     if(request.id === 1) {
         // Autofill feature
-        let query; // The CSS selector of the submit button
-        let inputSelector; // The CSS selector of the input field
-        let submit; // Defines if the input must be automatically submitted
-        let typAnimOption; // True for typing animation
-
-        browser.storage.local.get("autofill")
-            .then( (result) => {
-                if (result.hasOwnProperty("autofill")) {
-                    const autofill = result.autofill;
-                    query = autofill.submitQuery;
-                    inputSelector = autofill.inputSelector;
-                    return browser.storage.local.get("settings");
-                } else {
-                    return Promise.resolve(null);
-                }
-            })
-            .then( (result) => {
-                if (result && result.hasOwnProperty("settings")) {
-                    const settings = result.settings;
-                    submit = settings.autosubmit;
-                    typAnimOption = settings.typeanim;
-                    return browser.storage.local.get("indicator");
-                } else {
-                    return Promise.resolve(null);
-                } 
-            })
-            .then( (result) => {
-                if (result && result.hasOwnProperty("indicator")) {
-                    const indicator = result.indicator;
-                    sendResponse({
-                        msg: indicator.value,
-                        query: query,
-                        inputSelector: inputSelector,
-                        submit: submit,
-                        typAnimOption: typAnimOption
-                    });
-                    // Consume the request (to avoid clicking the button more times for the same request)
-                    browser.storage.local.set(
-                        { 
-                            "autofill": {
-                                submitQuery: "",
-                                inputSelector: ""
-                            }
-                        }
-                    );
-                }
+        handleAutofillRequest(sender)
+            .then( (response) => sendResponse(response) )
+            .catch( (error) => {
+                console.error(error);
+                sendResponse({});
             });
         return true;
     } else if (request.id === 2) {

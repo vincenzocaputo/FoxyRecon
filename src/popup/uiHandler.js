@@ -545,11 +545,6 @@ function createToolsList(toolsList, settings, favTools){
                 browser.storage.local.get("settings").then( (result) => {
                     const settings = result.settings;
 
-                    browser.storage.local.set({"autofill": {
-                        inputSelector: node.inputSelector || "",
-                        submitQuery: node.submitQuery || ""
-                    }});
-
                     const targetId = e.target.id;
                     if(targetId === "add-fav") { 
                         browser.storage.local.get("fav").then( (result) => {
@@ -590,7 +585,15 @@ function createToolsList(toolsList, settings, favTools){
                                 }
                             });
                         });
-                        browser.storage.local.get("settings").then( (result) => {
+                        // Save the autofill request only when the tool is actually opened,
+                        // bound to the tool URL so that only that website can consume it
+                        browser.storage.local.set({"autofill": {
+                            inputSelector: node.inputSelector || "",
+                            submitQuery: node.submitQuery || "",
+                            url: node.url
+                        }}).then( () => {
+                            return browser.storage.local.get("settings");
+                        }).then( (result) => {
                             const settings = result.settings;
                             const newtab = settings.newtab;
                             if(targetId === "open-icon-out" || (targetId != "open-icon-in" && newtab)) {
