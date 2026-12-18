@@ -21,7 +21,7 @@ function createReferenceEntry(form) {
             entry["url"] = url;
         }
         if (externalId !== "") {
-            entry["external_id"] = external_id;
+            entry["external_id"] = externalId;
         }
 
         if (md5 || sha1 || sha256 || sha512) {
