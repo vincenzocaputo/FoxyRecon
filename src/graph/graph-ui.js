@@ -458,16 +458,16 @@ investigateButton.addEventListener("click", (evt) => {
     const indicator = investigateButton.getAttribute("indicator"); 
     indicatorParser = new IndicatorParser();
     [type, tld] = indicatorParser.getIndicatorType(indicator);
-    browser.browserAction.openPopup()
-    .then( () => {
-        browser.storage.local.set({
-            "indicator": {
-                "type": type,
-                "value": indicator,
-                "tld": tld
-            }
-        })
+    // Save the indicator before opening the popup, so that the popup reads it when it loads.
+    // openPopup() must be called synchronously in the user action handler: don't wait for set().
+    browser.storage.local.set({
+        "indicator": {
+            "type": type,
+            "value": indicator,
+            "tld": tld
+        }
     });
+    browser.browserAction.openPopup();
 
 });
 
