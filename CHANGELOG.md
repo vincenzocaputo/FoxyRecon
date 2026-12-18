@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Change
 - Graph editor: new user interface (dark toolbar and panels, light canvas, redesigned buttons, menus, settings and forms)
+- Custom tools page: new user interface, matching the graph editor (dark toolbar and tools list, restyled documentation, tool form and popups)
 
 ### Fix
 - Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
