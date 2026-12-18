@@ -807,7 +807,6 @@ function showIndicatorsByType(indicatorType, searchText = "") {
         }
     });
 
-    if(noIndicators) {
-        document.getElementById("no-indicators").style.display = "grid";
-    }
+    // Show the message only when no indicator matches the current filters
+    document.getElementById("no-indicators").style.display = noIndicators ? "grid" : "none";
 }
