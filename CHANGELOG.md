@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hashes: uppercase hashes were rejected, while any 32/40/64-character lowercase alphanumeric string (e.g. tokens) was detected as a hash
 - Graph: nodes created from indicators had invalid STIX (file hash stored in "value", AS number as a string), and the same indicator could be added more than once
 - Graph: adding an unsupported indicator (e.g. a phone number) showed "Node added to the graph" without adding anything, and defanged indicators selected in a page could not be added
+- Graph: editing a file node with a hash always failed with "Provide a valid hash", and uppercase hashes were rejected
 
 ## [ 0.25.0 ] - 2026-07-14
 

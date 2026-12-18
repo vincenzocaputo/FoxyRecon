@@ -4,6 +4,11 @@ function createFileForm(evt, title, stix={}) {
     const type = "file";
     const objectId = stix["id"] === undefined ? type+"--"+crypto.randomUUID() : stix["id"];
 
+    const oldstix = stix;
+    // Hash shown in the form: STIX "hashes" is a dictionary (algorithm -> value).
+    // Nodes created by older versions stored the hash in "value".
+    const defaultHash = stix["hashes"] ? (Object.values(stix["hashes"])[0] || "") : (stix["value"] || "");
+
     const formHandler = new FormHandler(title, "img/file-noback-flat.png");
     submitEvent = evt => {
         var stix = {}
@@ -14,14 +19,17 @@ function createFileForm(evt, title, stix={}) {
             evt.preventDefault();
             return false;
         }
-        const md5Regex = new RegExp("^[a-f0-9]{32}$");
-        const sha1Regex = new RegExp("^[a-f0-9]{40}$");
-        const sha256Regex = new RegExp("^[a-f0-9]{64}$");
-        const sha512Regex = new RegExp("^[a-f0-9]{128}$");
+        const md5Regex = new RegExp("^[a-f0-9]{32}$", "i");
+        const sha1Regex = new RegExp("^[a-f0-9]{40}$", "i");
+        const sha256Regex = new RegExp("^[a-f0-9]{64}$", "i");
+        const sha512Regex = new RegExp("^[a-f0-9]{128}$", "i");
         for (const [id, field] of Object.entries(fields)) {
             if (id === "hashes" && field.value !== "") {
-                const hash = field.value;
-                if (md5Regex.test(hash)) {
+                const hash = field.value.trim();
+                if (oldstix["hashes"] && Object.values(oldstix["hashes"]).includes(hash)) {
+                    // Hash unchanged: keep all the hashes of the object (e.g. imported from STIX)
+                    stix[id] = oldstix["hashes"];
+                } else if (md5Regex.test(hash)) {
                     stix[id] = {
                         "MD5": hash
                     }
@@ -74,7 +82,7 @@ function createFileForm(evt, title, stix={}) {
     formHandler.addFormField("hidden", "Id", "id", objectId, true);
     formHandler.addFormField("hidden", "Type", "type", "file", true);
     formHandler.addFormField("text", "Name", "name", stix["name"]);
-    formHandler.addFormField("text", "Hash", "hashes", stix["hashes"]);
+    formHandler.addFormField("text", "Hash", "hashes", defaultHash);
     document.querySelector("form #hashes").setAttribute("placeholder", "MD5, SHA-1, SHA-256, SHA-512");
     formHandler.addFormField("number", "Size", "size", stix["size"]);
     document.querySelector("form #size").setAttribute("placeholder", "Size in bytes");
