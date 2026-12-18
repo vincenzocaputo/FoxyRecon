@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed unused storage code that referenced undefined functions
 - Auto-graph mappings were not applied when they had to be loaded from the add-on files instead of the storage
 - Loading the built-in JSON files (tools, auto-graph mappings, custom tool templates) never finished nor reported an error when reading failed
+- Popup: the selected tag filter was not restored when the popup was reopened
 
 ## [ 0.25.0 ] - 2026-07-14
 

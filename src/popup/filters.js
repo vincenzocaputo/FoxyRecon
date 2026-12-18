@@ -58,7 +58,10 @@ document.querySelector("#filter-container-tags>select").addEventListener("change
     }
     browser.storage.local.get("indicator").then( (result) => {
         let indicator = result.indicator;
-        indicator.tag = optionValue;
+        if (indicator) {
+            indicator.tag = optionValue;
+            return browser.storage.local.set({"indicator": indicator});
+        }
     });
 });
 
