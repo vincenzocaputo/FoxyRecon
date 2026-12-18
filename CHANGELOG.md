@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - VirusTotal URL scan: the URL was never filled in nor submitted
 - Hacker Target (WhatWeb) and (Wappalyzer): auto-submit failed with an error
 - Phone numbers: wrong country detected for dial codes sharing a prefix (e.g. +1264 Anguilla shown as United States, +77 Kazakhstan as Russia, Cayman Islands never detected)
+- Some private IP addresses (e.g. 192.168.168.1, 10.0.100.199) were not recognized as internal
 
 ## [ 0.25.0 ] - 2026-07-14
 
