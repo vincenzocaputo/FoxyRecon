@@ -317,11 +317,16 @@ browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
             } else {
                 toId = nodeIds[0];
             }
-            if (!graph.linkInGraph(fromId, toId, rel['label'])) {
+            if (fromId && toId && !graph.linkInGraph(fromId, toId, rel['label'])) {
                 graph.addLink(fromId, toId, rel['label']);
             }
             sendResponse({msg: 1});
+        }).catch( (error) => {
+            console.error(error);
+            sendResponse({msg: 0});
         });
+        // The response is sent asynchronously
+        return true;
     } else if (request.id === 4) {
         Graph.getInstance().then( (graph) => {
             let nodeId;

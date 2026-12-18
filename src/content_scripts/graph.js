@@ -49,7 +49,7 @@ function sendMessageAndAddNodes() {
                                     browser.runtime.sendMessage({
                                         id: 3,
                                         msg: JSON.stringify(relationship)
-                                    }).then((r) => {r.msg});
+                                    }).catch((error) => console.error(error));
 
                                 } 
                                 if(mapping['relationType'] === 'inbound') {
@@ -68,7 +68,7 @@ function sendMessageAndAddNodes() {
                                     browser.runtime.sendMessage({
                                         id: 3,
                                         msg: JSON.stringify(relationship)
-                                    }).then(() => {});
+                                    }).catch((error) => console.error(error));
                                 }
                             }
                         });
