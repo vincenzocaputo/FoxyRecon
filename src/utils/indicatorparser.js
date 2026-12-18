@@ -7,7 +7,8 @@ class IndicatorParser {
         this.def_url = new RegExp(/^(?:[hH](xx|XX|tt|TT)[pP][sS]?):\/\/(?:www(?:(\[\.\]|\.)))?(?:[-a-zA-Z0-9@:%_\+~#=]+(\[\.\]|\.))+(?:[a-z]{2,63})\b(?:[-a-zA-Z0-9@:%_\+.~#?&//=]*)$/)
         this.ip = new RegExp(/^(?!0)(?!.*\.$)((2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)\.){3}(2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)$/);
         this.def_ip = new RegExp(/^(?!0)(?!.*\.$)((2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)(?:(\[\.\]|\.))){3}(2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)$/);
-        this.hash = new RegExp(/(^[a-z0-9]{32}$)|(^[a-z0-9]{40}$)|(^[a-z0-9]{64}$)/); 
+        // MD5, SHA-1 or SHA-256 (hexadecimal, any case)
+        this.hash = new RegExp(/^([a-fA-F0-9]{32}|[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$/);
         this.email = new RegExp(/^[a-zA-Z0-9][a-zA-Z0-9._%+-]{0,64}@([a-zA-Z0-9.-]{1,253}\.[a-zA-Z]{2,15})$/);
         this.def_email = new RegExp(/^[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]|\[\.\]){0,64}(\[at\]|\[@\]|@)([a-zA-Z0-9-]+((?:\[\.\]|\.)[a-zA-Z0-9-]+)*((?:\[\.\]|\.)[a-zA-Z]{2,15}))$/);
         // Private (RFC 1918) and loopback ranges. Only applied to strings already validated by this.ip
