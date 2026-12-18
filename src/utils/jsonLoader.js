@@ -67,9 +67,10 @@ function loadGraphMapping() {
             } else {
                 readJSONFile("src/json/graph-nodes.json").then( (data) => {
                     const parsedData = data;
-                    return browser.storage.local.set({ "graphMapping": parsedData["graph-nodes"]}).then( () => parsedData);
-                }).then( (parsedData) => {
-                    resolve(parsedData);
+                    return browser.storage.local.set({ "graphMapping": parsedData["graph-nodes"]}).then( () => parsedData["graph-nodes"]);
+                }).then( (graphMapping) => {
+                    // Same format as the stored value: the list of mappings
+                    resolve(graphMapping);
                 });
             }
         });

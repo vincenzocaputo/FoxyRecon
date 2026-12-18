@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Custom tools: exported tools could not be imported again, and tools added from the MISP/OpenCTI/YETI templates showed no description
 - Graph and custom tools: changes (new or edited nodes, deletions, imports) could be lost because the page reloaded before they were saved
 - Removed unused storage code that referenced undefined functions
+- Auto-graph mappings were not applied when they had to be loaded from the add-on files instead of the storage
 
 ## [ 0.25.0 ] - 2026-07-14
 
