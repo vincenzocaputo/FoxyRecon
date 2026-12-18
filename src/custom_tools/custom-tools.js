@@ -2,21 +2,16 @@ var update = false;
 var selectedResource = -1;
 
 function readJSONFile(file) {
-    return new Promise(function (resolve, reject) {
-        const fileURI = browser.runtime.getURL(file);
-        //const fileURI = file;
-        fetch(fileURI).then( (response) => {
-            if (!response.ok) {
-                reject({
-                    status: "error",
-                    statusText: response.status
-                });
-            }
-            return response.json(); // Parse JSON if the file is JSON
-        })
-        .then( (fileContent) => {
-            resolve(fileContent);
-        });
+    const fileURI = browser.runtime.getURL(file);
+    // Errors (network, HTTP status, invalid JSON) reject the returned promise
+    return fetch(fileURI).then( (response) => {
+        if (!response.ok) {
+            throw {
+                status: "error",
+                statusText: response.status
+            };
+        }
+        return response.json(); // Parse JSON if the file is JSON
     });
 }
 
