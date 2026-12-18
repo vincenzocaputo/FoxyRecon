@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Context menu "Add new graph node": the relationship with the last submitted indicator was never created, and the selected indicator was added again if already in the graph
 - Auto-graph: relationships of "inbound" mappings (e.g. backlinks, reverse DNS) were created in the wrong direction
 - Autofill and auto-graph content scripts started immediately instead of after their intended delay
+- Auto-graph: pages without matching elements were polled every 500 ms for as long as they stayed open
 
 ## [ 0.25.0 ] - 2026-07-14
 

@@ -1,4 +1,6 @@
 var indicator = "";
+// Maximum number of times the page is polled (every 500 ms) for elements matching a mapping
+const MAX_AUTOGRAPH_ATTEMPTS = 20;
 
 function sendMessageAndAddNodes() {
     const current_url = window.location.href;
@@ -20,8 +22,15 @@ function sendMessageAndAddNodes() {
             const mappings = JSON.parse(map);
             for (const mapping of mappings) {
                 if (type === mapping['type']) {
+                    let attempts = 0;
                     const intervalId = setInterval(function() {
-                        document.querySelectorAll(mapping['query']).forEach((tag) => {
+                        const tags = document.querySelectorAll(mapping['query']);
+                        attempts++;
+                        // Stop polling once the elements are found, or after MAX_AUTOGRAPH_ATTEMPTS tries
+                        if (tags.length > 0 || attempts >= MAX_AUTOGRAPH_ATTEMPTS) {
+                            clearInterval(intervalId);
+                        }
+                        tags.forEach((tag) => {
                             const target = tag.textContent.trim();
                             const [targetType, tld] = parser.getIndicatorType(target);
                             if (targetType === mapping['nodeType']) {
@@ -62,7 +71,6 @@ function sendMessageAndAddNodes() {
                                     }).then(() => {});
                                 }
                             }
-                            clearInterval(intervalId);
                         });
                     }, 500);
                 }
