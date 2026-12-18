@@ -238,6 +238,21 @@ async function handleAutofillRequest(sender) {
 }
 
 /**
+ * Get the type of an indicator saved in the history
+ * @param{value}: indicator value (history entries do not store the type)
+ * @param{currentIndicator}: indicator currently saved in the local storage, if any
+ * @return the indicator type
+ */
+function getHistoryIndicatorType(value, currentIndicator) {
+    // Prefer the stored type (e.g. threat-actor and malware cannot be detected from the value)
+    if (currentIndicator && currentIndicator.value === value && currentIndicator.type) {
+        return currentIndicator.type;
+    }
+    const [type, tld] = new IndicatorParser().getIndicatorType(value);
+    return type;
+}
+
+/**
  * Waiting for  messages from content_script
  */
 browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
@@ -311,27 +326,40 @@ browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
         Graph.getInstance().then( (graph) => {
             let nodeId;
             if (request.hasOwnProperty("type")) {
-                // We are dealing with a valid indicator
-                nodeId = graph.addNode(request.indicator, request.type);
+                // We are dealing with a valid indicator. Reuse its node if it is already in the graph
+                const existingNodes = graph.getNodesByLabel(request.indicator);
+                if (existingNodes.length > 0) {
+                    nodeId = existingNodes[0];
+                } else {
+                    nodeId = graph.addNode(request.indicator, request.type);
+                }
             } else {
                 const stix = request.stix;
                 const label = request.label;
                 graph.addSTIXNode(stix["id"], label, stix["type"], stix);
                 nodeId = stix["id"];
             }
-            if (request.relName) {
-                browser.storage.local.get("history").then( (result) => {
-                    if (result.hasOwnProperty("history")) {
-                        const history = result.history;
+            if (request.relName && nodeId) {
+                Promise.all([
+                    browser.storage.local.get("history"),
+                    browser.storage.local.get("indicator")
+                ]).then( ([historyResult, indicatorResult]) => {
+                    if (historyResult.hasOwnProperty("history")) {
+                        const history = historyResult.history;
                         if (history.length > 0 ) {
+                            // History entries are plain strings: get the type of the last submitted indicator
                             const indicator = history[0];
                             const nodes = graph.getNodesByLabel(indicator);
 
                             let relNodeId;
                             if (nodes.length === 0) {
-                                relNodeId = graph.addNode(indicator, indicator.type);
+                                relNodeId = graph.addNode(indicator, getHistoryIndicatorType(indicator, indicatorResult.indicator));
                             } else {
                                 relNodeId = nodes[0];
+                            }
+                            if (!relNodeId) {
+                                // Unsupported indicator type: no node to link to
+                                return;
                             }
                             if (request.inbound) {
                                 graph.addLink(relNodeId, nodeId, request.relName);

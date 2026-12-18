@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Graph: adding a "refers-to" (note/report) or "source-of"/"destination-of" (network traffic) relationship could overwrite the STIX data of an unrelated node
 - Graph: deleting an edge failed with an error, and references of notes, reports and network traffic objects were not updated
 - Graph: editing a node removed the "created" property from its STIX object
+- Context menu "Add new graph node": the relationship with the last submitted indicator was never created, and the selected indicator was added again if already in the graph
 
 ## [ 0.25.0 ] - 2026-07-14
 
