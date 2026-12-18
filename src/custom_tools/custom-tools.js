@@ -1080,8 +1080,9 @@ window.onload = function() {
                             }
                             toolsList.push(normalizeToolDescription(itool));
                         }
-                        browser.storage.local.set({"toolsExt": toolsList});
-                        window.location.reload();
+                        browser.storage.local.set({"toolsExt": toolsList}).then( () => {
+                            window.location.reload();
+                        });
                     })
                 }
             })

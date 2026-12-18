@@ -245,7 +245,7 @@ deleteGraphButton.addEventListener("click", evt => {
     if (confirm("Are you sure to delete this graph?") == true) {
         Graph.getInstance().then( (graph) => {
             graph.deleteGraph();
-            location.reload();
+            Graph.whenIdle().then( () => location.reload() );
         });
     }
 });
@@ -254,7 +254,7 @@ deleteNodeButton.addEventListener("click", evt => {
     if (confirm("Are you sure to delete this node?") == true) {
         Graph.getInstance().then( (graph) => {
             graph.deleteNode(lastSelectedNode.id);
-            location.reload();
+            Graph.whenIdle().then( () => location.reload() );
         });
     }
 });
@@ -313,7 +313,7 @@ deleteEdgeButton.addEventListener("click", evt => {
             }
                                
                         
-            location.reload();
+            Graph.whenIdle().then( () => location.reload() );
         });
     }
 });
@@ -446,7 +446,7 @@ importButton.addEventListener("click", evt => {
                                 }
                             }
                         }
-                        window.location.reload();
+                        Graph.whenIdle().then( () => window.location.reload() );
                     });
                 }
             }

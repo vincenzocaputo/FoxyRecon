@@ -44,11 +44,36 @@ class Graph {
         "variant-of"
     ];
 
+    // Storage operations (reads and writes) still in progress
+    static #pending = new Set();
+
+    /**
+     * Keep track of a storage operation until it settles
+     * @param{promise}: promise of the operation
+     * @return the same promise
+     */
+    static #track(promise) {
+        Graph.#pending.add(promise);
+        promise.finally(() => Graph.#pending.delete(promise)).catch(() => {});
+        return promise;
+    }
+
+    /**
+     * Wait until all the graph storage operations started in this page are completed,
+     * including the ones started by callbacks of getInstance() (e.g. a node being saved)
+     * @return a promise resolved when there are no pending operations
+     */
+    static async whenIdle() {
+        while (Graph.#pending.size > 0) {
+            await Promise.allSettled([...Graph.#pending]);
+        }
+    }
+
     static getInstance() {
-        return browser.storage.local.get("graph").then( (result) => {
+        return Graph.#track(browser.storage.local.get("graph").then( (result) => {
             const graph = result.graph || null;
             return new Graph(graph);
-        });
+        }));
     }
 
     constructor(graph) {
@@ -87,7 +112,7 @@ class Graph {
      * Save the graph in the local storage
      */
     saveGraph() {
-        browser.storage.local.set({"graph": this.graph});
+        return Graph.#track(browser.storage.local.set({"graph": this.graph}));
     }
     
     /**

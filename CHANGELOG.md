@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Graph: adding an unsupported indicator (e.g. a phone number) showed "Node added to the graph" without adding anything, and defanged indicators selected in a page could not be added
 - Graph: editing a file node with a hash always failed with "Provide a valid hash", and uppercase hashes were rejected
 - Custom tools: exported tools could not be imported again, and tools added from the MISP/OpenCTI/YETI templates showed no description
+- Graph and custom tools: changes (new or edited nodes, deletions, imports) could be lost because the page reloaded before they were saved
 
 ## [ 0.25.0 ] - 2026-07-14
 
