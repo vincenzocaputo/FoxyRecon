@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Loading the built-in JSON files (tools, auto-graph mappings, custom tool templates) never finished nor reported an error when reading failed
 - Popup: the selected tag filter was not restored when the popup was reopened
 - Popup: the current indicator was listed among the nodes it could be linked to
+- IoC Catch CSV export: indicators containing commas or quotes broke the columns, and the file was cut at the first "#"
 
 ## [ 0.25.0 ] - 2026-07-14
 
