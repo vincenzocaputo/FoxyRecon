@@ -72,6 +72,6 @@ function sendMessageAndAddNodes() {
     });
 }
 
-setTimeout(sendMessageAndAddNodes(), 5000);
+setTimeout(sendMessageAndAddNodes, 5000);
 
 

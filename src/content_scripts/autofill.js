@@ -155,4 +155,4 @@ function sendMessageAndFill() {
 }
 
 
-setTimeout(sendMessageAndFill(), 500);
+setTimeout(sendMessageAndFill, 500);
