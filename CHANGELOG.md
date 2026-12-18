@@ -54,7 +54,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - IoC Catch list: "No indicators found" stayed visible after clearing the search text or changing the type filter, even when indicators were listed again
 - Custom tools: when editing a tool, the icon field showed the file chosen for a previously opened tool, and a new tool could silently get the icon of the last tool opened
 
-
 ## [ 0.25.0 ] - 2026-07-14
 
 ### Add
