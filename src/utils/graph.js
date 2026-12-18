@@ -264,7 +264,10 @@ class Graph {
 
             for (let node in this.graph["nodes"]) {
                 if (this.graph["nodes"][node].id === id) {
-                    stix["created"] = this.graph["nodes"][node]["created"];
+                    // Keep the original creation date (stored in the STIX object).
+                    // Fall back to the provided one, or to now if it was lost.
+                    const oldStix = this.graph["nodes"][node].stix || {};
+                    stix["created"] = oldStix["created"] || stix["created"] || modifiedDate;
                     stix["modified"] = modifiedDate;
                     stix["spec_version"] = "2.1";
                     this.graph["nodes"][node].label = label;
