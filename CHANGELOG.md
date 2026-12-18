@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Auto-graph: the response to "add relationship" requests was lost and caused an error in the page console
 - Context menu items "Investigate" and "Add new graph node" did nothing after a browser restart
 - Graph settings (theme, sizes, colors) were reset to the defaults at every add-on update
+- Add-on update could stop halfway (tools and graph mappings not reloaded) when the stored version was missing
 
 ## [ 0.25.0 ] - 2026-07-14
 
