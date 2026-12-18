@@ -64,6 +64,40 @@ function findAndHighlight(divSelector, text) {
     return false;
 }
 
+/**
+ * Fill the VirusTotal search field, which lives in the shadow DOM of the
+ * home-view element. The page is a single page application: wait until
+ * the field is rendered (at most 20 attempts, every 250 ms).
+ */
+function fillVirusTotal(indicator, inputSelector, query, submit) {
+    let attempts = 0;
+    const intervalId = setInterval(() => {
+        attempts++;
+        const homeView = document.querySelector('home-view');
+        const root = homeView ? homeView.shadowRoot : null;
+        const inputField = root ? root.querySelector(inputSelector) : null;
+        if (!inputField) {
+            if (attempts >= 20) {
+                clearInterval(intervalId);
+            }
+            return;
+        }
+        clearInterval(intervalId);
+        inputField.value = indicator;
+        // "touch" the input field
+        inputField.dispatchEvent(new Event('input'));
+        if (submit && query === "VT") {
+            // after 100ms submit the form
+            setTimeout(() => {
+                const form = root.querySelector('#searchUrlForm');
+                if (form) {
+                    form.dispatchEvent(new Event("submit"));
+                }
+            }, 100);
+        }
+    }, 250);
+}
+
 // Send a message to background script in order to retrieve the indicator saved in the local storage
 function sendMessageAndFill() {
     browser.runtime.sendMessage({
@@ -95,22 +129,7 @@ function sendMessageAndFill() {
                 return;
                 
             } else if(current_url.includes("virustotal.com")) {
-                // Get input field
-                inputField = document.querySelector('home-view').shadowRoot.querySelector(inputSelector);
-                window.addEventListener('load', function () {
-                        inputField.value = indicator;
-                    setTimeout(() => {
-                        // "touch" the input field
-                        inputNode.dispatchEvent(new Event('input'));
-                    }, 100);
-                    setTimeout(() => {
-                        // Fill
-                        if(submit === "true" && query === "VT") {
-                            // after 100ms press "enter"
-                            document.querySelector('home-view').shadowRoot.querySelector('#searchUrlForm').dispatchEvent(new Event("submit"));
-                        }
-                    }, 100);
-                });
+                fillVirusTotal(indicator, inputSelector, query, submit);
                 return;
             } else if(current_url.includes("phishtank.org/asn_search.php")) {
                 // do nothing
