@@ -42,6 +42,14 @@ browser.runtime.onInstalled.addListener(function(details) {
                 });
         }
     }
+});
+
+/**
+ * Create the context menu items. This runs at every startup: in Firefox the
+ * items of a persistent background page are not kept across restarts.
+ * removeAll() avoids duplicate id errors where they are persisted (Chrome).
+ */
+browser.contextMenus.removeAll().then( () => {
     browser.contextMenus.create({
         id: 'create-node',
         title: "Add new graph node",
@@ -54,67 +62,67 @@ browser.runtime.onInstalled.addListener(function(details) {
         contexts: ["selection"],
         visible: true
     });
+});
 
-    browser.contextMenus.onClicked.addListener((clickData) => {
-        indicatorParser = new IndicatorParser();
-        selectionText = clickData.selectionText.trim();
-        clickedItem = clickData.menuItemId;
-        if (selectionText) {
-            if (clickedItem === "investigate") {
-                [type, tld] = indicatorParser.getIndicatorType(selectionText);
-                selectionTextType = type;
-                if(type != "invalid"){
-                    if(type === "defanged") {
-                        // If the input string is defanged, refang it
-                        selectionText = indicatorParser.refangIndicator(selectionText);
-                        [type, tld] = indicatorParser.getIndicatorType(selectionText);
-                    }
-                    browser.browserAction.openPopup()
-                    .then( () => {
-                        browser.storage.local.set({
-                            "indicator": {
-                                "type": type,
-                                "value": selectionText,
-                                "tld": tld
-                            }
+browser.contextMenus.onClicked.addListener((clickData) => {
+    indicatorParser = new IndicatorParser();
+    selectionText = clickData.selectionText.trim();
+    clickedItem = clickData.menuItemId;
+    if (selectionText) {
+        if (clickedItem === "investigate") {
+            [type, tld] = indicatorParser.getIndicatorType(selectionText);
+            selectionTextType = type;
+            if(type != "invalid"){
+                if(type === "defanged") {
+                    // If the input string is defanged, refang it
+                    selectionText = indicatorParser.refangIndicator(selectionText);
+                    [type, tld] = indicatorParser.getIndicatorType(selectionText);
+                }
+                browser.browserAction.openPopup()
+                .then( () => {
+                    browser.storage.local.set({
+                        "indicator": {
+                            "type": type,
+                            "value": selectionText,
+                            "tld": tld
+                        }
+                    })
+                });
+            } else {
+                browser.tabs.query({active:true, lastFocusedWindow: true}).then(tabs => {    
+                    let activeTab = tabs[0].id;
+                    browser.tabs.sendMessage(activeTab, "show-err:The selected text is not a valid indicator.")
+                        .then((response) => {
                         })
+                        .catch((error) => {
+                        });
+                });
+            }
+        }
+        if (clickedItem === "create-node") {
+            Graph.getInstance().then( (graph) => {
+                if (graph.getNodesByLabel(selectionText).length == 0) {
+                    browser.tabs.query({active:true, lastFocusedWindow: true}).then(tabs => {    
+                        let activeTab = tabs[0].id;
+                        browser.tabs.sendMessage(activeTab, "open-add-note-popup")
+                            .then((response) => {
+                             })
+                            .catch((error) => {
+                            });
                     });
                 } else {
                     browser.tabs.query({active:true, lastFocusedWindow: true}).then(tabs => {    
                         let activeTab = tabs[0].id;
-                        browser.tabs.sendMessage(activeTab, "show-err:The selected text is not a valid indicator.")
+                        browser.tabs.sendMessage(activeTab, "show-err:The node is already in the graph")
                             .then((response) => {
                             })
                             .catch((error) => {
                             });
                     });
-                }
-            }
-            if (clickedItem === "create-node") {
-                Graph.getInstance().then( (graph) => {
-                    if (graph.getNodesByLabel(selectionText).length == 0) {
-                        browser.tabs.query({active:true, lastFocusedWindow: true}).then(tabs => {    
-                            let activeTab = tabs[0].id;
-                            browser.tabs.sendMessage(activeTab, "open-add-note-popup")
-                                .then((response) => {
-                                 })
-                                .catch((error) => {
-                                });
-                        });
-                    } else {
-                        browser.tabs.query({active:true, lastFocusedWindow: true}).then(tabs => {    
-                            let activeTab = tabs[0].id;
-                            browser.tabs.sendMessage(activeTab, "show-err:The node is already in the graph")
-                                .then((response) => {
-                                })
-                                .catch((error) => {
-                                });
-                        });
-                    };
-                });
-            }
+                };
+            });
         }
-    });
+    }
 });
 
 browser.commands.onCommand.addListener((command) => {

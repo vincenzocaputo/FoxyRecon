@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Autofill and auto-graph content scripts started immediately instead of after their intended delay
 - Auto-graph: pages without matching elements were polled every 500 ms for as long as they stayed open
 - Auto-graph: the response to "add relationship" requests was lost and caused an error in the page console
+- Context menu items "Investigate" and "Add new graph node" did nothing after a browser restart
 
 ## [ 0.25.0 ] - 2026-07-14
 
