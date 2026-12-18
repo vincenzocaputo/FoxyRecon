@@ -252,12 +252,26 @@ async function handleAutofillRequest(sender) {
  * @return the indicator type
  */
 function getHistoryIndicatorType(value, currentIndicator) {
-    // Prefer the stored type (e.g. threat-actor and malware cannot be detected from the value)
+    // Prefer the stored type (needed for entries saved without the threat-actor:/malware: prefix)
     if (currentIndicator && currentIndicator.value === value && currentIndicator.type) {
         return currentIndicator.type;
     }
     const [type, tld] = new IndicatorParser().getIndicatorType(value);
     return type;
+}
+
+/**
+ * Get the node label of a history entry: threat actors and malware are saved
+ * with their "threat-actor:"/"malware:" prefix, while nodes are labelled with the name
+ * @param{entry}: history entry
+ * @return [label, type], with type null if it must be detected from the label
+ */
+function parseHistoryEntry(entry) {
+    const match = entry.match(/^(threat-actor|malware):(.+)$/);
+    if (match) {
+        return [match[2], match[1]];
+    }
+    return [entry, null];
 }
 
 /**
@@ -361,12 +375,13 @@ browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
                         const history = historyResult.history;
                         if (history.length > 0 ) {
                             // History entries are plain strings: get the type of the last submitted indicator
-                            const indicator = history[0];
+                            const [indicator, entryType] = parseHistoryEntry(history[0]);
                             const nodes = graph.getNodesByLabel(indicator);
 
                             let relNodeId;
                             if (nodes.length === 0) {
-                                relNodeId = graph.addNode(indicator, getHistoryIndicatorType(indicator, indicatorResult.indicator));
+                                const type = entryType || getHistoryIndicatorType(indicator, indicatorResult.indicator);
+                                relNodeId = graph.addNode(indicator, type);
                             } else {
                                 relNodeId = nodes[0];
                             }

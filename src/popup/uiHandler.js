@@ -62,12 +62,15 @@ browser.storage.local.get("history").then( (result) => {
         historyEntry.classList.add("hist-entry");
         historyPanel.appendChild(historyEntry);
         historyEntry.addEventListener("click", function(e) {
-            history_indicator = e.target.textContent;
-            inputField.value = history_indicator;
-            const [type, tld] = indicatorParser.getIndicatorType(history_indicator);
+            const historyIndicator = e.target.textContent;
+            inputField.value = historyIndicator;
+            const [type, tld] = indicatorParser.getIndicatorType(historyIndicator);
+            // Threat actors and malware are submitted without their "threat-actor:"/"malware:" prefix
+            const value = (type === "threat-actor" || type === "malware") ?
+                historyIndicator.slice(historyIndicator.indexOf(":") + 1) : historyIndicator;
             document.querySelector("#flag").style.display = "none";
             document.getElementById("history").style.display = "none";
-            submitIndicator(history_indicator, type, tld, "", "");
+            submitIndicator(value, type, tld, "", "");
         });
     });
 });
@@ -572,7 +575,12 @@ function createToolsList(toolsList, settings, favTools){
                         });
                     } else {
                         browser.storage.local.get("indicator").then( (result) => {
-                            const indicator = result.indicator.value || "";
+                            const currentIndicator = result.indicator || {};
+                            let indicator = currentIndicator.value || "";
+                            // Keep the prefix of threat actors and malware, otherwise they can't be searched again from the history
+                            if (indicator && (currentIndicator.type === "threat-actor" || currentIndicator.type === "malware")) {
+                                indicator = `${currentIndicator.type}:${indicator}`;
+                            }
                             browser.storage.local.get("history").then( (result) => {
                                 let historySet = result.history;
                                 // If the indicator is the same as the last saved, ignore it
