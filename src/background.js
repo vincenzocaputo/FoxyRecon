@@ -386,7 +386,8 @@ browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
             }
             browser.tabs.query({active:true, lastFocusedWindow: true}).then(tabs => {    
                 let activeTab = tabs[0].id;
-                browser.tabs.sendMessage(activeTab, "show-msg:Node added to the graph")
+                const message = nodeId ? "show-msg:Node added to the graph" : "show-err:This indicator type cannot be added to the graph";
+                browser.tabs.sendMessage(activeTab, message)
                     .then((response) => {
                     })
                     .catch((error) => {

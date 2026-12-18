@@ -246,7 +246,9 @@ class Graph {
                     }
                     this.addSTIXNode(stix.id, nodeValue, 'malware', stix);
                     break;
-
+                default:
+                    // Indicator type not supported in the graph (e.g. phone numbers)
+                    return false;
             }
             this.saveGraph();
             return stix.id;

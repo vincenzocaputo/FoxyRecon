@@ -8,6 +8,11 @@ browser.runtime.onMessage.addListener(function(message, sender, sendResponse) {
     indicatorParser = new IndicatorParser();
     selectedText = document.getSelection().toString().trim();
     [selectedTextType, tld] = indicatorParser.getIndicatorType(selectedText);
+    if (selectedTextType === "defanged") {
+        // Add the refanged indicator to the graph
+        selectedText = indicatorParser.refangIndicator(selectedText);
+        [selectedTextType, tld] = indicatorParser.getIndicatorType(selectedText);
+    }
     if (message === "open-add-note-popup") {
         createPopup(selectedText, selectedTextType);
     } else {
