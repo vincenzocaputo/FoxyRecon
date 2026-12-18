@@ -44,14 +44,15 @@ function sendMessageAndAddNodes() {
 
                                 } 
                                 if(mapping['relationType'] === 'inbound') {
+                                    // Inbound: the relationship goes from the node found in the page to the indicator
                                     var relationship = {
                                         'source': {
-                                            'id': indicator,
-                                            'type': type
-                                        },
-                                        'target': {
                                             'id': target,
                                             'type': targetType
+                                        },
+                                        'target': {
+                                            'id': indicator,
+                                            'type': type
                                         },
                                         'label': mapping['relationName']
                                     }
