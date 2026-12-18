@@ -1266,6 +1266,19 @@
 			"autoGraph": false
         },
         {
+            "name": "NetAPI",
+            "url": {
+                "domain": "https://netapi.com/lookup-domain/%s/",
+                "ip": "https://netapi.com/lookup-ip/%s/"
+            },
+            "desc": "Domain lookup (nameservers, hosting IP and network, registrar, registration and expiry dates, compromised status) and reverse IP lookup (the domains hosted on an IPv4 address).",
+            "icon": "netapi.png",
+            "color": "#F27131",
+            "types": ["domain","ip"],
+            "tags": ["dns","whois","rep"],
+            "autoGraph": false
+        },
+        {
             "name": "Netcraft",
             "url": {
                 "domain": "https://sitereport.netcraft.com/?url=%s",

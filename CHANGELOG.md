@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [ 0.25.1 ] - Unreleased
 ### Add
 - SOCRadar Free Tools
+- NetAPI for domain lookup and reverse IP lookup
 
 ### Fix
 - Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
