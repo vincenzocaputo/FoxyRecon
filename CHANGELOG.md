@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SOCRadar Free Tools
 - NetAPI for domain lookup and reverse IP lookup
 
+### Change
+- Graph editor: new user interface (dark toolbar and panels, light canvas, redesigned buttons, menus, settings and forms)
+
 ### Fix
 - Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
 - Auto-submit feature for Digicert resource
