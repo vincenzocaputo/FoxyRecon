@@ -8,8 +8,8 @@ const kill_chain_phases = [
     "actions_on_objectives"
 ];
 
-createKillChainForm = evt => {
-    killChainSubmitEvent = s_evt => {
+const createKillChainForm = evt => {
+    const killChainSubmitEvent = s_evt => {
         s_evt.preventDefault();
         const phaseNameField = document.getElementById("phase_name");
         const phaseName = phaseNameField.value;
@@ -34,7 +34,7 @@ createKillChainForm = evt => {
         }
         return false;
     }
-    sFormHandler = new FormHandler("Add Kill Chain Phase");
+    const sFormHandler = new FormHandler("Add Kill Chain Phase");
     sFormHandler.setSubmitEventListener(killChainSubmitEvent);
     sFormHandler.addFormField("hidden", "Kill Chain Name", "kill_chain_name", "lockheed-martin-cyber-kill-chain", true);
     sFormHandler.addFormField("select", "Phase Name", "phase_name", "", true, kill_chain_phases);

@@ -10,7 +10,7 @@ function createFileForm(evt, title, stix={}) {
     const defaultHash = stix["hashes"] ? (Object.values(stix["hashes"])[0] || "") : (stix["value"] || "");
 
     const formHandler = new FormHandler(title, "img/file-noback-flat.png");
-    submitEvent = evt => {
+    const submitEvent = evt => {
         var stix = {}
         const fields = formHandler.getFields();
 

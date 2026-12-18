@@ -37,7 +37,7 @@ function showCustomToolsList() {
             document.querySelector("#no-tools").style.display = "block";
             return;
         }
-        for (i=0; i<toolsList.length; i++) {
+        for (let i =0; i<toolsList.length; i++) {
             let tool = toolsList[i];
             let node = document.createElement("div");
 
@@ -65,13 +65,13 @@ function showCustomToolsList() {
                 nodeText.style.backgroundColor = color;
             }
 
-            tags = toolsList[i]["tags"];
+            const tags = toolsList[i]["tags"];
             if(tags && tags.length > 0) {
                 nodeText.classList.add("tool-name-with-tags");
                 let nodeTagsContainer = document.createElement("div");
                 nodeTagsContainer.classList.add("tool-tags-container");
 
-                for(tagIdx=0; tagIdx<tags.length; tagIdx++) {
+                for (let tagIdx =0; tagIdx<tags.length; tagIdx++) {
                     let nodeTag = document.createElement("div");
 
                     nodeTag.textContent = tags[tagIdx].toUpperCase();
@@ -83,7 +83,7 @@ function showCustomToolsList() {
                 }
             }
 
-            optionsContainer = document.createElement("div");
+            const optionsContainer = document.createElement("div");
             optionsContainer.classList.add("tool-options-container");
 
             node.id = i;
@@ -475,11 +475,11 @@ function createFormPopup(formIcon, formTitle, defaultName, addEvent) {
     httpsRadio.setAttribute("checked", true);
     httpsRadio.setAttribute("required", "");
 
-    httpRadioLabel = document.createElement("label");
+    const httpRadioLabel = document.createElement("label");
     httpRadioLabel.setAttribute("for", "template-http");
     httpRadioLabel.setAttribute("name", "protocol");
     httpRadioLabel.textContent = "HTTP";
-    httpsRadioLabel = document.createElement("label");
+    const httpsRadioLabel = document.createElement("label");
     httpsRadioLabel.setAttribute("for", "template-https");
     httpsRadioLabel.textContent = "HTTPS";
 
@@ -732,7 +732,7 @@ window.onload = function() {
         let reader = new FileReader();
 
         reader.onload = function () {
-            base64String = reader.result.replace("data:", "")
+            const base64String = reader.result.replace("data:", "")
                 .replace(/^.+,/, "");
 
             let toolIconB64 = document.getElementById("tool-icon-b64");

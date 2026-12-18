@@ -204,6 +204,7 @@ inputField.addEventListener("keyup", (e) => {
             // Hide the catch icon
             
             let type = "";
+            let tld = "";
             let inputIndicator = "";
             let fToolName = "";
 

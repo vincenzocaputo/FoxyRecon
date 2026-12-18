@@ -42,6 +42,8 @@ function getInputFilter(inputString) {
 document.querySelector("#filter-container-tags>select").addEventListener("change", (e) => {
     let inputString = inputField.value;
 
+    let fToolName;
+
     [inputString, fToolName] = getInputFilter(inputString);
 
     let [type, tld] = indicatorParser.getIndicatorType(inputString);
@@ -84,6 +86,7 @@ document.querySelector("#filter-container-types>select").addEventListener("chang
 document.querySelector("#show-only-fav>div").addEventListener("click", (e) => {
     const switchButton = document.querySelector("#show-only-fav>div");
     let inputString = inputField.value;
+    let fToolName;
     [inputString, fToolName] = getInputFilter(inputString);
     const [type, tld] = indicatorParser.getIndicatorType(inputString);
     const selectedTag = document.querySelector("#filter-container-tags>select").value
@@ -110,6 +113,7 @@ document.querySelector("#show-only-fav>div").addEventListener("click", (e) => {
 document.querySelector("#show-only-autograph>div").addEventListener("click", (e) => {
     const switchButton = document.querySelector("#show-only-autograph>div");
     let inputString = inputField.value;
+    let fToolName;
     [inputString, fToolName] = getInputFilter(inputString);
     const [type, tld] = indicatorParser.getIndicatorType(inputString);
     const selectedTag = document.querySelector("#filter-container-tags>select").value
@@ -135,6 +139,7 @@ document.querySelector("#show-only-autograph>div").addEventListener("click", (e)
 document.querySelector("#show-only-nokey>div").addEventListener("click", (e) => {
     const switchButton = document.querySelector("#show-only-nokey>div");
     let inputString = inputField.value;
+    let fToolName;
     [inputString, fToolName] = getInputFilter(inputString);
     const [type, tld] = indicatorParser.getIndicatorType(inputString);
     const selectedTag = document.querySelector("#filter-container-tags>select").value
@@ -160,6 +165,7 @@ document.querySelector("#show-only-nokey>div").addEventListener("click", (e) => 
 document.querySelector("#show-only-noint>div").addEventListener("click", (e) => {
     const switchButton = document.querySelector("#show-only-noint>div");
     let inputString = inputField.value;
+    let fToolName;
     [inputString, fToolName] = getInputFilter(inputString);
     const [type, tld] = indicatorParser.getIndicatorType(inputString);
     const selectedTag = document.querySelector("#filter-container-tags>select").value
@@ -181,6 +187,7 @@ document.querySelector("#filter-by-tool>div").addEventListener("click", (e) => {
     const switchButton = document.querySelector("#filter-by-tool>div");
     const inputField = document.querySelector("#input-box");
     let inputString = inputField.value;
+    let fToolName;
     [inputString, fToolName] = getInputFilter(inputString);
     const [type, tld] = indicatorParser.getIndicatorType(inputString);
     const selectedTag = document.querySelector("#filter-container-tags>select").value

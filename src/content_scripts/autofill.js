@@ -148,7 +148,7 @@ function sendMessageAndFill() {
             if(inputField) {
                 inputField.value = "";
                 if(typAnimOption) {
-                    intv = setInterval(()=>{ 
+                    const intv = setInterval(()=>{ 
                         const letter = indicator[0]; 
                         if(letter) { 
                             indicator = indicator.slice(1); 

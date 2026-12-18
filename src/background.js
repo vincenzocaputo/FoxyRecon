@@ -65,13 +65,12 @@ browser.contextMenus.removeAll().then( () => {
 });
 
 browser.contextMenus.onClicked.addListener((clickData) => {
-    indicatorParser = new IndicatorParser();
-    selectionText = clickData.selectionText.trim();
-    clickedItem = clickData.menuItemId;
+    const indicatorParser = new IndicatorParser();
+    let selectionText = clickData.selectionText.trim();
+    const clickedItem = clickData.menuItemId;
     if (selectionText) {
         if (clickedItem === "investigate") {
-            [type, tld] = indicatorParser.getIndicatorType(selectionText);
-            selectionTextType = type;
+            let [type, tld] = indicatorParser.getIndicatorType(selectionText);
             if(type != "invalid"){
                 if(type === "defanged") {
                     // If the input string is defanged, refang it
@@ -303,7 +302,7 @@ browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
             if (result) {
                 const resource = request.msg;
                 const graphMapping = result;
-                for (i=0; i<graphMapping.length; i++) {
+                for (let i =0; i<graphMapping.length; i++) {
                     if (resource.startsWith(graphMapping[i]['source'])) {
                         mappings.push(graphMapping[i]);
                     }

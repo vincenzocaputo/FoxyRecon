@@ -14,7 +14,7 @@ function catchIndicators() {
     const bodyContent = document.body.innerText;
     
     let indicators = [];
-    for(indicatorType of ['domain', 'ip', 'url', 'hash', 'email', 'cve', 'phone', 'asn']) {
+    for (const indicatorType of ['domain', 'ip', 'url', 'hash', 'email', 'cve', 'phone', 'asn']) {
         let matches = bodyContent.matchAll(regexes[indicatorType]);
         let match = matches.next();
         while(!match.done) {
@@ -29,7 +29,7 @@ function catchIndicators() {
             } else if(value) {
                 let [type, tld] = indParser.getIndicatorType(value);
                 if(type == "defanged") {
-                    refangedValue = indParser.refangIndicator(value);
+                    const refangedValue = indParser.refangIndicator(value);
                     [type, tld] = indParser.getIndicatorType(refangedValue);
                 }
                 indicators.push({'type': type, 'value': value});

@@ -98,7 +98,7 @@ function renderGraph() {
         var graphNodes = [];
 
         const theme = themeSelect.value;
-        for (node of graph.getNodes()) {
+        for (const node of graph.getNodes()) {
             if (Object.hasOwn(node, "content")) {
                 graphNodes.push({
                     id: node.id,
@@ -170,7 +170,7 @@ function renderGraph() {
         network = new vis.Network(container, data, options);
 
 
-        selectNodeEvent = evt => { 
+        const selectNodeEvent = evt => { 
             const nodeContentDiv = document.querySelector("#node-content-pane div pre");
             nodeContentDiv.textContent = "";
                 
@@ -193,7 +193,7 @@ function renderGraph() {
                 document.getElementById("add-sdo-button").style.display = "none";
 
                 const selectedNode = network.getSelectedNodes()[0];
-                for (node of graphNodes) {
+                for (const node of graphNodes) {
                     if (node.id == selectedNode) {
                         const stixParsed = JSON.parse(node.stix);
                         if (stixParsed.type === "domain-name" ||

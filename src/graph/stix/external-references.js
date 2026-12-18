@@ -46,12 +46,12 @@ function createReferenceEntry(form) {
     
 }
 
-editReferenceEntry = evt => {
+const editReferenceEntry = evt => {
     const entryElement = evt.target.closest(".entry");
     const entryJson = entryElement.querySelector(".entry-content");
     const entry = JSON.parse(entryJson.textContent);
 
-    referenceSubmitEvent = s_evt => {
+    const referenceSubmitEvent = s_evt => {
         s_evt.preventDefault();
         const form = s_evt.target.closest("form");
 
@@ -65,7 +65,7 @@ editReferenceEntry = evt => {
         return false;
     }
 
-    sFormHandler = new FormHandler("Edit External Reference");
+    const sFormHandler = new FormHandler("Edit External Reference");
     sFormHandler.setSubmitEventListener(referenceSubmitEvent);
     sFormHandler.addFormField("text", "Source Name", "source_name", entry["source_name"], true);
     sFormHandler.addFormField("textarea", "Description", "description", entry["description"], false);
@@ -80,8 +80,8 @@ editReferenceEntry = evt => {
     sFormHandler.addFormField("text", "External ID", "external_id", entry["external_id"], false);
 }
 
-createReferenceForm = evt => {
-    referenceSubmitEvent = s_evt => {
+const createReferenceForm = evt => {
+    const referenceSubmitEvent = s_evt => {
         s_evt.preventDefault();
         const form = s_evt.target.closest("form");
 
@@ -94,7 +94,7 @@ createReferenceForm = evt => {
         }
         return false;
     }
-    sFormHandler = new FormHandler("Add External Reference");
+    const sFormHandler = new FormHandler("Add External Reference");
     sFormHandler.setSubmitEventListener(referenceSubmitEvent);
     sFormHandler.addFormField("text", "Source Name", "source_name", "", true);
     sFormHandler.addFormField("textarea", "Description", "description", "", false);
