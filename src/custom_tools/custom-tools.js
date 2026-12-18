@@ -506,6 +506,20 @@ function createFormPopup(formIcon, formTitle, defaultName, addEvent) {
     
 }
 
+/**
+ * Store the tool description in the "desc" property, the one used by the
+ * add-on, when it is provided as "description" (e.g. templates)
+ * @param {tool} tool definition, modified in place
+ * @return the tool
+ */
+function normalizeToolDescription(tool) {
+    if (!('desc' in tool) && ('description' in tool)) {
+        tool['desc'] = tool['description'];
+    }
+    delete tool['description'];
+    return tool;
+}
+
 function validateImportedJSON(jsonCode) {
     const keys = Object.keys(jsonCode);
 
@@ -516,11 +530,9 @@ function validateImportedJSON(jsonCode) {
     } else {
         return false;
     }
-    if (keys.includes('description')) {
-        if (typeof jsonCode['description'] != "string") {
-            return false;
-        }
-    } else {
+    // The description is saved as "desc" (exported tools); "description" is accepted too
+    const descKey = keys.includes('desc') ? 'desc' : (keys.includes('description') ? 'description' : null);
+    if (descKey === null || typeof jsonCode[descKey] != "string") {
         return false;
     }
     if (keys.includes('color')) {
@@ -1066,7 +1078,7 @@ window.onload = function() {
                                     return;
                                 } 
                             }
-                            toolsList.push(itool);
+                            toolsList.push(normalizeToolDescription(itool));
                         }
                         browser.storage.local.set({"toolsExt": toolsList});
                         window.location.reload();
@@ -1139,7 +1151,7 @@ window.onload = function() {
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(mispTemplate);
+                tools.push(normalizeToolDescription(mispTemplate));
                 return browser.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
@@ -1172,7 +1184,7 @@ window.onload = function() {
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(openctiTemplate);
+                tools.push(normalizeToolDescription(openctiTemplate));
                 return browser.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
@@ -1204,7 +1216,7 @@ window.onload = function() {
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(yetiTemplate);
+                tools.push(normalizeToolDescription(yetiTemplate));
                 return browser.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
