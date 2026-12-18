@@ -1131,23 +1131,25 @@ window.onload = function() {
             e.preventDefault();
             browser.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
-                for(const [key, value] of Object.entries(mispTemplate["url"])) {
-                    mispTemplate["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
+                // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
+                const template = structuredClone(mispTemplate);
+                for(const [key, value] of Object.entries(template["url"])) {
+                    template["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
                     if(document.querySelector("#template-http").checked) {
-                        mispTemplate["url"][key] = mispTemplate["url"][key].replace('https://', 'http://');
+                        template["url"][key] = template["url"][key].replace('https://', 'http://');
                     } else {
-                        mispTemplate["url"][key] = mispTemplate["url"][key].replace('http://', 'https://');
+                        template["url"][key] = template["url"][key].replace('http://', 'https://');
                     }
                 }
-                mispTemplate["name"] = document.querySelector("#template-form-name").value;
+                template["name"] = document.querySelector("#template-form-name").value;
                 // Check for duplicates
                 for(var i=0; i<tools.length; i++) {
-                    if(tools[i]["name"] == mispTemplate["name"]) {
+                    if(tools[i]["name"] == template["name"]) {
                         alert("The name is already in use");
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(normalizeToolDescription(mispTemplate));
+                tools.push(normalizeToolDescription(template));
                 return browser.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
@@ -1164,23 +1166,25 @@ window.onload = function() {
             e.preventDefault();
             browser.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
-                for(const [key, value] of Object.entries(openctiTemplate["url"])) {
-                    openctiTemplate["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
+                // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
+                const template = structuredClone(openctiTemplate);
+                for(const [key, value] of Object.entries(template["url"])) {
+                    template["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
                     if(document.querySelector("#template-http").checked) {
-                        openctiTemplate["url"][key] = openctiTemplate["url"][key].replace('https://', 'http://');
+                        template["url"][key] = template["url"][key].replace('https://', 'http://');
                     } else {
-                        openctiTemplate["url"][key] = openctiTemplate["url"][key].replace('http://', 'https://');
+                        template["url"][key] = template["url"][key].replace('http://', 'https://');
                     }
                 }
-                openctiTemplate["name"] = document.querySelector("#template-form-name").value;
+                template["name"] = document.querySelector("#template-form-name").value;
                 // Check for duplicates
                 for(var i=0; i<tools.length; i++) {
-                    if(tools[i]["name"] == openctiTemplate["name"]) {
+                    if(tools[i]["name"] == template["name"]) {
                         alert("The name is already in use");
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(normalizeToolDescription(openctiTemplate));
+                tools.push(normalizeToolDescription(template));
                 return browser.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
@@ -1196,23 +1200,25 @@ window.onload = function() {
             e.preventDefault();
             browser.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
-                for(const [key, value] of Object.entries(yetiTemplate["url"])) {
-                    yetiTemplate["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
+                // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
+                const template = structuredClone(yetiTemplate);
+                for(const [key, value] of Object.entries(template["url"])) {
+                    template["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
                     if(document.querySelector("#template-http").checked) {
-                        yetiTemplate["url"][key] = yetiTemplate["url"][key].replace('https://', 'http://');
+                        template["url"][key] = template["url"][key].replace('https://', 'http://');
                     } else {
-                        yetiTemplate["url"][key] = yetiTemplate["url"][key].replace('http://', 'https://');
+                        template["url"][key] = template["url"][key].replace('http://', 'https://');
                     }
                 }
-                yetiTemplate["name"] = document.querySelector("#template-form-name").value;
+                template["name"] = document.querySelector("#template-form-name").value;
                 // Check for duplicates
                 for(var i=0; i<tools.length; i++) {
-                    if(tools[i]["name"] == yetiTemplate["name"]) {
+                    if(tools[i]["name"] == template["name"]) {
                         alert("The name is already in use");
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(normalizeToolDescription(yetiTemplate));
+                tools.push(normalizeToolDescription(template));
                 return browser.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {

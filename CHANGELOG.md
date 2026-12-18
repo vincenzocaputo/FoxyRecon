@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - History: threat actors and malware were saved without their prefix, so selecting them from the history showed "Please enter a valid indicator"
 - In-page messages containing ":" were cut, and hovering IoC Catch results logged errors in the page console
 - Tools with the same name (FortiGuard, Hacker Target, HudsonRock) shared their favorite status; the Hacker Target link extractor was labelled "DNS Lookup"
+- Custom tools templates: after a rejected attempt (e.g. name already in use), retrying kept the hostname entered the first time
 
 ## [ 0.25.0 ] - 2026-07-14
 
