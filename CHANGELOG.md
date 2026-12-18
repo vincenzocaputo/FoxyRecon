@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Auto-graph: pages without matching elements were polled every 500 ms for as long as they stayed open
 - Auto-graph: the response to "add relationship" requests was lost and caused an error in the page console
 - Context menu items "Investigate" and "Add new graph node" did nothing after a browser restart
+- Graph settings (theme, sizes, colors) were reset to the defaults at every add-on update
 
 ## [ 0.25.0 ] - 2026-07-14
 
