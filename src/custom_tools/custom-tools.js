@@ -757,14 +757,15 @@ window.onload = function() {
 
         jsonCode["name"] = document.getElementById("tool-name").value;
         
-        if(!jsonCode["name"].match(/[A-z0-9-. ]{2,100}/g)) {
+        // 2-100 characters: letters, digits, spaces and common punctuation
+        if(!jsonCode["name"].match(/^[\p{L}\p{N} ._()\-&+'\/:]{2,100}$/u)) {
             showMessageError("tool-name", "Invalid name");
             return false;
         }
 
         jsonCode["desc"] = document.getElementById("tool-desc").value;
 
-        if(!jsonCode["desc"].match(/[A-z0-9-. ]{0,256}/g)) {
+        if(jsonCode["desc"].length > 256) {
             showMessageError("tool-desc", "Invalid description");
             return false;
         }
