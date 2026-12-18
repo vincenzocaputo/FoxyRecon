@@ -50,10 +50,16 @@ document.querySelector("#del-node-button").addEventListener("click", (e) => {
  */
 document.querySelector("#add-rel-button").addEventListener("click", (e) => {
     let nodes = [];
-    Graph.getInstance().then( (graph) => {
+    let currentValue = "";
+    browser.storage.local.get("indicator").then( (result) => {
+        // Node labels are the indicator values (without the threat-actor:/malware: prefix)
+        currentValue = result.indicator ? result.indicator.value : "";
+        return Graph.getInstance();
+    }).then( (graph) => {
         let graphNodes = graph.getNodes();
         for (let node in graphNodes) {
-            if (graphNodes[node].id != inputField.value) { 
+            // Exclude the node of the current indicator
+            if (graphNodes[node].label !== currentValue) { 
                 nodes.push(graphNodes[node]);
             }
         }
