@@ -37,16 +37,15 @@ function catchIndicators() {
             match = matches.next();
         }
     }
-    if(indicators) {
-        browser.runtime.sendMessage({
-         "indicators": JSON.stringify(indicators)
-        }).then(message=>{console.log(message)},error=>{console.error(error)});
-    }
+    return indicators;
 }
 
-browser.runtime.onMessage.addListener(function(message) {
+browser.runtime.onMessage.addListener(function(message, sender, sendResponse) {
     if (message === "catch") {
-        catchIndicators();
+        // Reply directly to the sender with the list of indicators found
+        sendResponse({
+            "indicators": JSON.stringify(catchIndicators())
+        });
     } else if (message['cmd'] === 'find') {
         if(!window.find(message['indicator'])) {
             window.find(message['indicator'], false, true, false, false, false, false);

@@ -125,53 +125,47 @@ browser.commands.onCommand.addListener((command) => {
 /**
  * Harvest and collect the indicators present in the current webpage. Save the list in the local storage.
  */
-function catchIndicators(e) {
+function catchIndicators() {
     browser.storage.local.get("settings").then( (result) => {
         const settings = result.settings;
-        const autocatch_option = settings.autocatch;
-        if (autocatch_option && autocatch_option) {
-            browser.tabs.query({active:true, lastFocusedWindow: true}).then(tabs => {    
-                let activeTab = tabs[0].id;
-                // Send a message to the content script
-                browser.tabs.sendMessage(activeTab, "catch")
-                    .then((response) => {
-                        let token = 1;
-                        browser.runtime.onMessage.addListener(function(message) {
-                            if(token) {
-                                const indicatorsListJson = message['indicators'];
-                                console.log(indicatorsListJson);
-                                const indicatorsList = JSON.parse(indicatorsListJson);
-                                // No indicators found. Show a message
-                                if(indicatorsListJson.length === 0) {
-                                    browser.browserAction.setBadgeText({text: ""});
-                                } else {
-                                    browser.browserAction.setBadgeText({text: indicatorsList.length.toString()});
-                                }
-                                // Save the indicators list in the local storage
-                                browser.storage.local.set({"catchedIndicators": indicatorsList});
-                            } 
-                            // Consume token
-                            token = 0;
-                        })
-                    })
-                    .catch((error) => {
-                        browser.browserAction.setBadgeText({text: ""});
-                        browser.storage.local.set({"catchedIndicators": []});
-                    });
-            },
-            error => {
+        if (!settings || !settings.autocatch) {
+            return;
+        }
+        return browser.tabs.query({active:true, lastFocusedWindow: true})
+            .then( (tabs) => {
+                if (tabs.length === 0) {
+                    return null;
+                }
+                // Ask the content script for the indicators. It replies with the list.
+                return browser.tabs.sendMessage(tabs[0].id, "catch");
+            })
+            .then( (response) => {
+                const indicatorsList = (response && response.indicators) ? JSON.parse(response.indicators) : [];
+                if (indicatorsList.length === 0) {
+                    browser.browserAction.setBadgeText({text: ""});
+                } else {
+                    browser.browserAction.setBadgeText({text: indicatorsList.length.toString()});
+                }
+                // Save the indicators list in the local storage
+                return browser.storage.local.set({"catchedIndicators": indicatorsList});
+            })
+            .catch( (error) => {
+                // E.g. no content script in the page (privileged pages)
                 browser.browserAction.setBadgeText({text: ""});
                 browser.storage.local.set({"catchedIndicators": []});
-                console.error("Error: "+error);
             });
-        }
     });
 }
 /**
- * When tab changes, remove the badge text
+ * When tab changes, update the badge text
  */
 browser.tabs.onActivated.addListener(catchIndicators);
-browser.tabs.onUpdated.addListener(catchIndicators);
+browser.tabs.onUpdated.addListener((tabId, changeInfo) => {
+    // onUpdated fires several times during a page load: scan only once it is complete
+    if (changeInfo.status === "complete") {
+        catchIndicators();
+    }
+});
 browser.tabs.onCreated.addListener(catchIndicators);
 
 /**
