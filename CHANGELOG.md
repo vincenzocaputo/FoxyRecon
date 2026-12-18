@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add-on update could stop halfway (tools and graph mappings not reloaded) when the stored version was missing
 - "Investigate" (context menu and graph page) could open the popup with the previous indicator instead of the selected one
 - VirusTotal URL scan: the URL was never filled in nor submitted
+- Hacker Target (WhatWeb) and (Wappalyzer): auto-submit failed with an error
 
 ## [ 0.25.0 ] - 2026-07-14
 

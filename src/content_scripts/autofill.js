@@ -15,14 +15,16 @@ function submitIndicator(query, submit, current_url) {
             document.getElementById("dom_dns").checked = true;
             document.querySelector(query).click();
         } else if(current_url.includes("hackertarget.com/whatweb-scan")) {
-            const tool = query.split(":")[0];
-            const q = query.split(":")[1];
-            if(tool === "whatweb") {
-                document.querySelector("select").value = "whatweb";
-            } else {
-                document.querySelector("select").value = "wapp";
+            // The query has the format "<tool>:<CSS selector of the submit button>".
+            // Split on the first colon only: the selector may contain colons too.
+            const sepIndex = query.indexOf(":");
+            const tool = query.slice(0, sepIndex);
+            const q = query.slice(sepIndex + 1);
+            const toolSelect = document.querySelector("select");
+            if(toolSelect) {
+                toolSelect.value = (tool === "whatweb") ? "whatweb" : "wapp";
             }
-            document.querySelector(query).click();
+            document.querySelector(q).click();
             
         } else if(current_url.includes("meta.narka.io/time")) {
             document.querySelector("input[name='check_crtsh']").checked = true;
