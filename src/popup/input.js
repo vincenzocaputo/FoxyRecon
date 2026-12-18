@@ -11,7 +11,7 @@ textfieldBin.addEventListener("click", function() {
     // Hide flag
     document.querySelector("#flag").style.display = "none";
     // Clean the local storage
-    browser.storage.local.set({"indicator": {
+    chrome.storage.local.set({"indicator": {
         value: "",
         type: "",
         tag: "all",
@@ -29,15 +29,15 @@ textfieldBin.addEventListener("click", function() {
  */
 function collectIndicators() {
     // Get the id of the current active tab in the current window
-    browser.tabs.query({active:true, currentWindow:true}).then(tabs => {
+    chrome.tabs.query({active:true, currentWindow:true}).then(tabs => {
         let activeTab = tabs[0].id;
         // Ask the content script for the indicators. It replies with the list.
-        return browser.tabs.sendMessage(activeTab, "catch").then( (response) => {
+        return chrome.tabs.sendMessage(activeTab, "catch").then( (response) => {
             const indicatorsList = (response && response.indicators) ? JSON.parse(response.indicators) : [];
             // No indicators found. Show a message
             if(indicatorsList.length === 0) {
                 showMessagePopup("No indicators found in this page", MessageType.INFO);
-                browser.storage.local.set({"catchedIndicators": []});
+                chrome.storage.local.set({"catchedIndicators": []});
             } else {
                 var count = {"ip": 0, "domain": 0, "url": 0, "email": 0, "hash": 0, "cve": 0, "phone": 0, "asn": 0};
                 indicatorsList.forEach(function(indicator) {
@@ -48,7 +48,7 @@ function collectIndicators() {
                 for(let key in count) {
                     document.getElementById(key+"_occ").textContent = count[key];
                 }
-                browser.storage.local.set({"catchedIndicators": indicatorsList});
+                chrome.storage.local.set({"catchedIndicators": indicatorsList});
             }
         });
     }).catch(
@@ -121,7 +121,7 @@ textfieldTool.addEventListener("click", function() {
     showButtonsByType(domain, "domain", "all", isOnlyFav(), isOnlyAutoGraph(), isOnlyNoKey(), isOnlyNoInt());
     // Save the current indicator along with its type
     
-    browser.storage.local.set({"indicator": {
+    chrome.storage.local.set({"indicator": {
         value: domain,
         type: type,
         tag: "all",
@@ -151,7 +151,7 @@ function submitIndicator(indicator, type, tld, tag, toolName) {
     if(!tag) {
         tag = "all";
     }
-    browser.storage.local.set({"indicator": {
+    chrome.storage.local.set({"indicator": {
         value: indicator,
         type: type,
         tld: tld,
@@ -183,13 +183,13 @@ inputField.addEventListener("focus", (e) => {
 inputField.addEventListener("keyup", (e) => {
     let inputString = inputField.value;
     // Remove badge text
-    browser.browserAction.setBadgeText({text: ''});
+    chrome.action.setBadgeText({text: ''});
     if (document.getElementById("catch-res-list").style.display === "" ||
         document.getElementById("catch-res-list").style.display === "none") {
         // If no input was provided, show the add-on logo and the history icon
         if(inputString === "") {
             showAddonMain();
-            browser.storage.local.set({"indicator": {
+            chrome.storage.local.set({"indicator": {
                 value: "",
                 type: "",
                 tag: "",
