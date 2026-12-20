@@ -1,5 +1,7 @@
 // Set tools icons folder base patgraph.h
 const toolsIcoBasePath = "/assets/tools-icons/"
+// Icons of the indicator types (IoC Catch tiles and results)
+const indicatorIcoBasePath = "/assets/indicator-icons/";
 
 // Set types for popup messages
 const MessageType = {
@@ -673,28 +675,28 @@ function createIndicatorsList(indicatorsList){
         // Add type to array
         typesList = typesList.concat(type);
         if(type === 'domain') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "domain_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "domain.png");
             color = "#BB0000";
         } else if(type === 'ip') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "ip_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "ip.png");
             color = "#00BB00";
         } else if (type === 'url') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "url_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "url.png");
             color = "#FF4D00";
         } else if (type === 'hash') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "hash_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "hash.png");
             color = "#00FFCC";
         } else if (type === 'email') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "email_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "email.png");
             color = "#001EFF";
         } else if (type === 'cve') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "cve_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "cve.png");
             color = "#FFE136";
         } else if (type === 'phone') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "phone_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "phone.png");
             color = "#AE1AB8";
         } else if (type === 'asn') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "asn_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "asn.png");
             color = "#FF44B2";
         }
         node.style.backgroundColor = nodeText.style.backgroundColor = color;

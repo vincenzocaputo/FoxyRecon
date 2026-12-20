@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Add
 - SOCRadar Free Tools
 - NetAPI for domain lookup and reverse IP lookup
+- Tooltips to collected indicator buttons 
 
 ### Change
 - Graph editor: new user interface (dark toolbar and panels, light canvas, redesigned buttons, menus, settings and forms)
