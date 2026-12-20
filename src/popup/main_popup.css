@@ -441,7 +441,7 @@ div.tool-tag {
 #option-box {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     margin: 8px 0;
 }
 
@@ -461,15 +461,29 @@ div.tool-tag {
     margin-right: 2px;
 }
 
+/* The tag filter takes the space left by the buttons, so that the row fits
+   in the popup also when the graph buttons are shown */
+#filter-container-tags {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#filter-container-tags > select {
+    width: 100%;
+}
+
 #filter-container-tags > label, #filter-container-types > label {
     margin-right: 4px;
     font-size: 12px;
     color: var(--text-muted);
 }
 
-#filter-container-tags > select, #filter-container-types > select {
+#filter-container-types > select {
     width: 100px;
-    height: 26px;
+}
+
+#filter-container-tags > select, #filter-container-types > select {
+    height: 24px;
     padding: 0 4px;
     color: var(--text);
     background-color: var(--input-bg);
@@ -513,8 +527,9 @@ div.tool-tag {
 .square-btn {
     position: relative;
     box-sizing: border-box;
-    width: 26px;
-    height: 26px;
+    flex: none;
+    width: 24px;
+    height: 24px;
     color: white;
     font-size: 16px;
     border-radius: var(--radius-sm);
@@ -543,8 +558,8 @@ div.tool-tag {
     left: 0;
     right: 0;
     bottom: 0;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     margin: auto;
 }
 
