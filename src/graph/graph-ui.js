@@ -40,11 +40,13 @@ function createUploadPopup(changeEvent, uploadEvent) {
     buttonsContainer.classList.add("buttons-container");
     
     const cancelButton = document.createElement("button");
+    // Not a submit button: closing the dialog must not ask for the file
+    cancelButton.type = "button";
     cancelButton.textContent = "Cancel";
     cancelButton.classList.add("btn");
     cancelButton.classList.add("cancel-btn");
     cancelButton.addEventListener("click", evt => {
-        resetPage();
+        document.querySelector("#background").remove();
         evt.target.closest(".popup-container").remove();
     });
 

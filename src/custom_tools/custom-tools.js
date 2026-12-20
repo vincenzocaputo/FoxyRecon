@@ -297,6 +297,9 @@ function resetForm() {
     document.querySelector("#submit-btn").textContent = "Add tool";
     update = false;
     document.getElementById("tool-name").readOnly = false;
+    // Forget the icon of the previous tool, and the file chosen for it
+    document.getElementById("tool-icon").value = "";
+    document.getElementById("tool-icon-b64").value = "";
     document.querySelector("#file-upload .warn-msg").style.visibility = "hidden";
     resetErrors();
 }
@@ -726,8 +729,12 @@ window.onload = function() {
         }
     });
 
-    document.getElementById("tool-icon").addEventListener("change", () => {
-        let file = document.querySelector('input[type=file]')['files'][0];
+    document.getElementById("tool-icon").addEventListener("change", (evt) => {
+        let file = evt.target.files[0];
+        if (!file) {
+            // No file chosen: keep the current icon
+            return;
+        }
 
         let reader = new FileReader();
 

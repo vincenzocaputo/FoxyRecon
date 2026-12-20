@@ -60,6 +60,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - IoC Catch: emails whose local part starts with a segment containing "-" or "_" were truncated (e.g. john-doe@example.com caught as doe@example.com)
 - IoC Catch: parts of URLs and emails (hosts, file names, local parts) were also reported as separate domains; defanged URLs with several "[.]" and URLs with an IP address were not caught
 - IoC Catch list: "No indicators found" stayed visible after clearing the search text or changing the type filter, even when indicators were listed again
+- Custom tools: when editing a tool, the icon field showed the file chosen for a previously opened tool, and a new tool could silently get the icon of the last tool opened
+- Graph: "Cancel" in the "Import graph" dialog asked to select a file instead of closing the dialog
 
 ## [ 0.25.0 ] - 2026-07-14
 
