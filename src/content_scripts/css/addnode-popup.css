@@ -1,168 +1,255 @@
+/*
+ * FoxyRecon "Add Node" dialog, injected into web pages.
+ * Same design as the add-on popup (dark theme, orange accent).
+ *
+ * The page's own CSS must not change the dialog: every element of the
+ * dialog is reset to the browser defaults ("all: revert" discards the
+ * page styles), then styled by the rules below, which are all scoped
+ * under the dialog classes. Colors are defined on the dialog, not on
+ * the page root.
+ */
+
+.foxyrecon-background,
+.foxyrecon-popup-container,
+.foxyrecon-popup-container * {
+    all: revert;
+}
+
 .foxyrecon-background {
-    background-color: black;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    position: fixed;
-    z-index: 100000;
-    top: 0;
-    right: 0;
-    opacity: 80%;
+    z-index: 2147483000;
+    background-color: rgba(8, 11, 15, 0.6);
+    backdrop-filter: blur(2px);
 }
 
 .foxyrecon-popup-container {
+    --foxyrecon-panel: #1a2029;
+    --foxyrecon-raised: #222a35;
+    --foxyrecon-hover: #2a3441;
+    --foxyrecon-input: #0d1116;
+    --foxyrecon-border: #2c3644;
+    --foxyrecon-border-strong: #3a4656;
+    --foxyrecon-text: #e6eaf0;
+    --foxyrecon-muted: #94a0b1;
+    --foxyrecon-accent: #ff7a1a;
+    --foxyrecon-accent-hover: #ff8f3d;
+    --foxyrecon-accent-soft: rgba(255, 122, 26, 0.2);
+
     position: fixed;
     top: 50%;
-    right: 50%;
-    border: 2px solid black;
-    z-index: 100001;
-    background-color: white;
-    padding: 10px;
-    transform: translate(50%, -50%);
-    color: #000000;
-}
-
-.foxyrecon-form-header {
-    border-bottom: 2px inset #CACACA;
-    width: 100%;
-    display: flex;
-    gap: 10px;
-    margin-bottom: 5px;
-}
-
-.foxyrecon-form-header > img {
-    padding-bottom: 2px;
-    width: 32px;
-    height: 32px;
-}
-
-.foxyrecon-form-title {
-    font-size: 1.2em;
-    font-weight: bold;
-}
-
-.foxyrecon-form {
-    display: grid;
-    grid-template-columns: 2fr 3fr;
-    grid-row-gap: 5px;
-    grid-column-gap: 10px;
-    margin-top: 10px;
-    padding: 10px
-}
-
-.foxyrecon-form-row {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    grid-column: 1 / 3;
-    grid-gap: 10px;
-}
-
-.foxyrecon-label {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    font-size: 1em;
-}
-
-.foxyrecon-input {
-    border: 1px inset #CCCCCC;
-}
-
-.foxyrecon-note {
-    grid-column: 1 / 3;
-    font-size: 0.8em;
-}
-
-.foxyrecon-buttons-container {
-    grid-column: 1 / 3;
-    text-align: right;
-    margin-top: 10px;
-    grid-column-gap: 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-}
-
-.foxyrecon-btn {
-    border: 1px solid rgba(27, 31, 35, .15);
-    border-radius: 6px;
-    box-shadow: rgba(27, 31, 35, .1) 0 1px 0;
+    left: 50%;
+    z-index: 2147483001;
     box-sizing: border-box;
-    color: #fff;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    padding: 18px 22px 20px 22px;
+    transform: translate(-50%, -50%);
+    color: var(--foxyrecon-text);
+    background-color: var(--foxyrecon-panel);
+    border: 1px solid var(--foxyrecon-border-strong);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: left;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.foxyrecon-popup-container .foxyrecon-form-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 14px 0;
+    border-bottom: 1px solid var(--foxyrecon-border);
+}
+
+.foxyrecon-popup-container .foxyrecon-form-header > img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.foxyrecon-popup-container .foxyrecon-form-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--foxyrecon-text);
+}
+
+/* Form */
+.foxyrecon-popup-container .foxyrecon-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    margin: 16px 0 0 0;
+    padding: 0;
+}
+
+.foxyrecon-popup-container .foxyrecon-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    column-gap: 12px;
+    transition: opacity .15s;
+}
+
+/* The page hides the relationship options with opacity: take them out of the layout too */
+.foxyrecon-popup-container .foxyrecon-form-row[style*="opacity: 0"] {
+    display: none;
+}
+
+.foxyrecon-popup-container .foxyrecon-label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--foxyrecon-text);
+}
+
+.foxyrecon-popup-container .foxyrecon-input,
+.foxyrecon-popup-container select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    padding: 0 10px;
+    color: var(--foxyrecon-text);
+    background-color: var(--foxyrecon-input);
+    border: 1px solid var(--foxyrecon-border);
+    border-radius: 6px;
+    font: 13.5px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    outline: none;
+}
+
+.foxyrecon-popup-container select {
+    padding: 0 6px;
     cursor: pointer;
-    display: inline-block;
-    font-family: -apple-system,system-ui,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 20px;
-    padding: 2px;
+}
+
+.foxyrecon-popup-container .foxyrecon-input:focus,
+.foxyrecon-popup-container select:focus {
+    border-color: var(--foxyrecon-accent);
+    box-shadow: 0 0 0 3px var(--foxyrecon-accent-soft);
+}
+
+/* Switches: an invisible checkbox over the slider */
+.foxyrecon-popup-container .foxyrecon-switch {
     position: relative;
-    text-align: center;
-    text-decoration: none;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-    vertical-align: middle;
-    white-space: nowrap;
-    box-shadow: 2px 2px 2px #000000;
+    display: block;
+    width: 36px;
+    height: 20px;
 }
 
-.foxyrecon-cancel-btn {
-    background-color: #AAAAAA;
-}
-
-.foxyrecon-add-node-btn {
-    background-color: #04D43C;
-}
-
-.foxyrecon-form .foxyrecon-switch {
-    position: relative;
-    display: inline-block;
-    width: 35px;
-    height: 21px;
-    cursor: pointer;
-}
-
-.foxyrecon-form .foxyrecon-switch input { 
+.foxyrecon-popup-container .foxyrecon-switch input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     opacity: 0;
-    width: 35px;
-    height: 21px;
-    position: relative;
-    z-index: 10;
+    cursor: pointer;
 }
 
-.foxyrecon-form .foxyrecon-slider {
+.foxyrecon-popup-container .foxyrecon-slider {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    border-radius: 34px;
-    background-color: #ccc;
-    transition: .4s;
-    font-size: 12px;
+    display: block;
+    border-radius: 999px;
+    background-color: var(--foxyrecon-border-strong);
+    transition: background-color .2s;
 }
 
-.foxyrecon-form .foxyrecon-slider:before {
-    position: absolute;
+.foxyrecon-popup-container .foxyrecon-slider::before {
     content: "";
-    height: 18px;
-    width: 18px;
+    position: absolute;
     left: 2px;
     bottom: 2px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    background-color: white;
-    transition: transform .4s linear;
-    transform: translateX(0);
+    background-color: #ffffff;
+    transition: transform .2s;
 }
 
-.foxyrecon-form input:checked + .foxyrecon-slider {
-    background-color: #FF7700;
+.foxyrecon-popup-container .foxyrecon-switch input:checked + .foxyrecon-slider {
+    background-color: var(--foxyrecon-accent);
 }
 
-.foxyrecon-form input:focus + .foxyrecon-slider {
-    box-shadow: 0 0 1px #2196F3;
+.foxyrecon-popup-container .foxyrecon-switch input:checked + .foxyrecon-slider::before {
+    transform: translateX(16px);
 }
 
-.foxyrecon-form input:checked + .foxyrecon-slider:before {
-    transform: translateX(14px);
+.foxyrecon-popup-container .foxyrecon-switch input:focus-visible + .foxyrecon-slider {
+    box-shadow: 0 0 0 3px var(--foxyrecon-accent-soft);
 }
 
+.foxyrecon-popup-container .foxyrecon-note {
+    display: block;
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--foxyrecon-muted);
+}
+
+/* Buttons */
+.foxyrecon-popup-container .foxyrecon-buttons-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+    margin: 4px 0 0 0;
+    padding: 14px 0 0 0;
+    border-top: 1px solid var(--foxyrecon-border);
+}
+
+.foxyrecon-popup-container .foxyrecon-btn {
+    box-sizing: border-box;
+    height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font: 600 14px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+    text-transform: none;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color .15s, border-color .15s;
+}
+
+.foxyrecon-popup-container .foxyrecon-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--foxyrecon-accent-soft);
+}
+
+.foxyrecon-popup-container .foxyrecon-cancel-btn {
+    color: var(--foxyrecon-text);
+    background-color: var(--foxyrecon-raised);
+    border-color: var(--foxyrecon-border-strong);
+}
+
+.foxyrecon-popup-container .foxyrecon-cancel-btn:hover {
+    background-color: var(--foxyrecon-hover);
+}
+
+.foxyrecon-popup-container .foxyrecon-add-node-btn {
+    color: #ffffff;
+    background-color: var(--foxyrecon-accent);
+    border-color: var(--foxyrecon-accent);
+}
+
+.foxyrecon-popup-container .foxyrecon-add-node-btn:hover {
+    background-color: var(--foxyrecon-accent-hover);
+    border-color: var(--foxyrecon-accent-hover);
+}

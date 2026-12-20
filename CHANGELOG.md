@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SOCRadar Free Tools
 - NetAPI for domain lookup and reverse IP lookup
 
+### Change
+- Graph editor: new user interface (dark toolbar and panels, light canvas, redesigned buttons, menus, settings and forms)
+- Custom tools page: new user interface, matching the graph editor (dark toolbar and tools list, restyled documentation, tool form and popups)
+- Popup: new user interface, matching the add-on pages (dark theme, restyled search box, filters, settings, indicator tiles and messages; tool buttons keep their look); the disclaimer no longer overlaps the indicator tiles
+- Popup: new icon for the "Collect indicators on this page" button
+- Popup: new icon for selecting threat actor and malware indicators in the search box
+- Add Node dialog in web pages and add-on notifications: new user interface, matching the popup (dark theme); the styles of the web page no longer change them
+
 ### Fix
 - Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
 - Auto-submit feature for Digicert resource
