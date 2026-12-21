@@ -583,19 +583,37 @@ function validateImportedJSON(jsonCode) {
     } else {
         return false;
     }
-    const validTags = new Set([  "dns",
+    const validTags = new Set([  "callerid",
+                                  "certs",
+                                  "dns",
+                                  "exploit",
+                                  "favicon",
+                                  "headers",
                                   "history",
-                                  "http-headers",
-                                  "ioc",
+                                  "intel",
                                   "leaks",
-                                  "net-activity",
-                                  "open-ports",
-                                  "rep",
+                                  "links",
+                                  "malware",
+                                  "ports",
+                                  "reputation",
                                   "sandbox",
+                                  "scans",
                                   "screenshot",
+                                  "search",
                                   "techs",
-                                  "tls",
+                                  "vuln",
                                   "whois"]);
+    // Tags renamed in 0.26.0: accept tools exported with the old names
+    const renamedTags = {"cti": "intel",
+                         "http-headers": "headers",
+                         "ioc": "intel",
+                         "net-activity": "scans",
+                         "open-ports": "ports",
+                         "rep": "reputation",
+                         "tls": "certs"};
+    if (Array.isArray(jsonCode['tags'])) {
+        jsonCode['tags'] = [...new Set(jsonCode['tags'].map((tag) => renamedTags[tag] || tag))];
+    }
 
     if (keys.includes('tags')) {
         if (typeof jsonCode['tags'] == "object") {
