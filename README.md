@@ -21,13 +21,15 @@ Paste or select an indicator — a domain, an IP, a hash, a CVE — and FoxyReco
   </a>
 </p>
 
-![Popup](._media/popup_0.22.0.gif) ![Graph](._media/graph_example.png)
+![Popup](._media/popup_0.26.0.gif) 
 
 ## Features
 
 - **160+ OSINT resources, one click away.** Search from the popup or from the context menu on selected text. FoxyRecon detects the indicator type and suggests only the tools that support it; many tools are auto-filled and auto-submitted for you.
 - **Indicator collection.** Harvest every indicator on the page you are visiting, review them, and export them to CSV. → [Wiki](https://github.com/vincenzocaputo/FoxyRecon/wiki/5.-Collecting-Indicators)
 - **Graph editor.** Build an investigation graph from your findings, based on STIX 2.1 for compatibility with other tools. Searches made through FoxyRecon can add nodes to the graph automatically.
+![Graph](._media/graph_example.png)
+
 - **Custom tools.** Add your own resources, including local platforms such as MISP or OpenCTI, and import/export them. → [Wiki](https://github.com/vincenzocaputo/FoxyRecon/wiki/7.-Add-custom-web-tools)
 
 ## Supported indicators
@@ -53,14 +55,8 @@ Paste or select an indicator — a domain, an IP, a hash, a CVE — and FoxyReco
 
 The full list of resources is on the [wiki](https://github.com/vincenzocaputo/FoxyRecon/wiki/3.-Web-Resources).
 
-## Building from source
-
-FoxyRecon is plain JavaScript with no build step.
-
-- **Firefox:** open `about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on*, and select `manifest.json`.
-- **Chrome:** run `tools/chromeify.sh` on a copy of the repository to convert it to Manifest V3, then load the folder from `chrome://extensions` with *Developer mode* on.
-
-To add a resource to the built-in list, see `tools/add_tool.py` and `src/json/tools.json`.
+## Custom Tools
+You can add your custom tools to FoxyRecon using the dedicated page reachable from settings. See the [Wiki Page](https://github.com/vincenzocaputo/FoxyRecon/wiki/7.-Add-custom-web-tools) for more information.
 
 ## Contributing
 
