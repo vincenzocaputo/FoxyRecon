@@ -10,7 +10,7 @@
             "icon": "abuseipdb.png",
             "color": "#4E7E14",
             "types": ["domain","ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": true
         },
         {
@@ -40,7 +40,7 @@
             "icon": "alienvault.png",
             "color": "#000000",
             "types": ["ip","domain","hash","malware","threat-actor"],
-            "tags": ["ioc","dns","whois","cti"],
+            "tags": ["intel","dns","whois"],
 			"autoGraph": true
         },
         {
@@ -64,6 +64,7 @@
             "icon": "attackerkb.png",
             "color": "#1A171C",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -77,6 +78,7 @@
             "inputSelector": "input[type='url']",
             "submitQuery": "#submission",
             "types": ["url"],
+            "tags": ["links"],
 			"autoGraph": false
         },
         {
@@ -103,7 +105,7 @@
             "icon": "botscout.png",
             "color": "#6766fe",
             "types": ["ip","email"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -167,7 +169,7 @@
             "icon": "censys.png",
             "color": "#FF7A38",
             "types": ["domain"],
-            "tags": ["tls"],
+            "tags": ["certs"],
 			"autoGraph": false,
             "accountRequired": true
         },
@@ -181,7 +183,7 @@
             "icon": "censys.png",
             "color": "#FF7A38",
             "types": ["ip", "domain"],
-            "tags": ["open-ports"],
+            "tags": ["ports"],
 			"autoGraph": false,
             "accountRequired": true
         },
@@ -198,7 +200,7 @@
             "inputSelector": "#addr",
             "submitQuery": "#go",
             "types": ["domain","ip","email"],
-            "tags": ["whois", "dns"],
+            "tags": ["whois","dns"],
 			"autoGraph": false
         },
         {
@@ -210,7 +212,7 @@
             "icon": "certificatedetails.png",
             "color": "#F4511E",
             "types": ["domain"],
-            "tags": ["tls"],
+            "tags": ["certs"],
 			"autoGraph": false
         },
         {
@@ -222,6 +224,7 @@
             "icon": "cisa.png",
             "color": "#005288",
             "types": ["cve"],
+            "tags": ["vuln","exploit"],
 			"autoGraph": false
         },
         {
@@ -235,7 +238,7 @@
             "icon": "cleantalk.png",
             "color": "#3090C7",
             "types": ["domain","ip","email"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -250,7 +253,7 @@
             "icon": "cloudflare.png",
             "color": "#F38020",
             "types": ["domain","ip","url","asn"],
-            "tags": ["whois","tls","net-activity"],
+            "tags": ["whois","certs","scans"],
 			"autoGraph": false
         },
         {
@@ -264,7 +267,7 @@
 			"icon": "criminalip.png",
 			"color": "#2451A3",
 			"types": ["domain","ip","cve"],
-            "tags": ["open-ports","rep"],
+            "tags": ["ports","reputation"],
 			"autoGraph": false,
             "accountRequired": true
 		},
@@ -278,7 +281,7 @@
 			"icon": "crtsh.png",
 			"color": "#00B373",
 			"types": ["domain", "hash"],
-            "tags": ["tls"],
+            "tags": ["certs"],
 			"autoGraph": false
 		},
         {
@@ -290,6 +293,7 @@
             "icon":"cver.png",
             "color":"#fa9441",
             "types":["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -301,6 +305,7 @@
             "icon":"cvedetails.png",
             "color":"#6641F3",
             "types":["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -312,6 +317,7 @@
             "icon": "cve.png",
             "color": "#FDB416",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -323,6 +329,7 @@
             "icon": "cvereport.png",
             "color": "#FD8F8F",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -334,6 +341,7 @@
             "icon": "cvefeed.png",
             "color": "#1f242e",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -347,6 +355,7 @@
             "inputSelector": "#hashes",
             "submitQuery": "#mhr-form-submit",
             "types": ["hash"],
+            "tags": ["malware"],
 			"autoGraph": false
         },
         {
@@ -374,7 +383,7 @@
             "inputSelector": "#hostname",
             "submitQuery": "#check-server-button",
             "types": ["domain"],
-            "tags": ["tls"],
+            "tags": ["certs"],
 			"autoGraph": false
         },
 		{
@@ -386,7 +395,7 @@
 			"icon": "dnshistory.png",
 			"color": "#7EB10C",
 			"types": ["domain"],
-            "tags": ["dns", "history"],
+            "tags": ["dns","history"],
 			"autoGraph": false
 		},
 		{
@@ -399,7 +408,7 @@
 			"icon": "dnsarchive.png",
 			"color": "#004792",
 			"types": ["domain","ip"],
-            "tags": ["dns", "history"],
+            "tags": ["dns","history"],
 			"autoGraph": false
 		},
         {
@@ -413,7 +422,7 @@
             "inputSelector": "#target",
             "submitQuery": "button[type='submit']",
             "types": ["domain"],
-            "tags": ["dns", "open-ports"],
+            "tags": ["dns","ports"],
 			"autoGraph": false
         },
 		{
@@ -437,7 +446,7 @@
             "icon": "digger.png",
             "color": "#09090B",
             "types": ["domain"],
-            "tags": ["dns","whois","tls"],
+            "tags": ["dns","whois","certs"],
 			"autoGraph": false
         },
 		{
@@ -464,7 +473,7 @@
             "icon": "dynamitelab.png",
             "color": "#185bdc",
             "types": ["ip","domain","hash"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -476,7 +485,7 @@
             "icon": "emailrep.png",
             "color": "#2FD3AA",
             "types": ["email"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false,
             "accountRequired": true
         },
@@ -491,6 +500,19 @@
             "inputSelector": "input[type='tel']",
             "submitQuery": "button#btn-primary",
             "types": ["phone"],
+            "tags": ["callerid"],
+			"autoGraph": false
+        },
+        {
+            "name": "ETDA",
+            "url": {
+                "threat-actor": "https://apt.etda.or.th/cgi-bin/listgroups.cgi?x=%s"
+            },
+            "desc": "Free threat-intelligence database maintained by Thailand’s Electronic Transactions Development Agency",
+            "icon": "etda.png",
+            "color": "#51B3EB",
+            "types": ["threat-actor"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -502,6 +524,7 @@
             "icon": "exploitdb.png",
             "color": "#CA4F0C",
             "types": ["cve"],
+            "tags": ["exploit"],
 			"autoGraph": false
         },
         {
@@ -527,6 +550,7 @@
             "icon": "euvd.png",
             "color": "#004f9f",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -538,6 +562,7 @@
             "icon": "filesninja.png",
             "color": "#ED8936",
             "types": ["hash"],
+            "tags": ["malware"],
 			"autoGraph": false
         },
         {
@@ -550,7 +575,7 @@
             "icon": "fofa.png",
             "color": "#040C1F",
             "types": ["domain", "ip"],
-            "tags": ["open-ports"],
+            "tags": ["ports"],
 			"autoGraph": false
         },
         {
@@ -564,7 +589,7 @@
             "icon": "fortiguard.png",
             "color": "#DA291C",
             "types": ["cve","malware","threat-actor"],
-            "tags": ["rep","cti"],
+            "tags": ["reputation","intel"],
 			"autoGraph": false
         },
         {
@@ -579,7 +604,7 @@
             "inputSelector": "input[name='url']",
             "submitQuery": "#webfilter_search_form_submit",
             "types": ["domain", "url"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -591,6 +616,7 @@
             "icon": "github.png",
             "color": "#24292F",
             "types": ["cve"],
+            "tags": ["exploit"],
 			"autoGraph": false
         },
         {
@@ -608,6 +634,7 @@
             "icon": "google.png",
             "color": "#EA4335",
             "types": ["domain","ip","email","hash","cve","phone","asn"],
+            "tags": ["search"],
 			"autoGraph": false
         },
         {
@@ -619,6 +646,7 @@
             "icon": "google.png",
             "color": "#EA4335",
             "types": ["domain"],
+            "tags": ["favicon"],
 			"autoGraph": false
         },
         {
@@ -631,6 +659,7 @@
             "icon": "google.png",
             "color": "#EA4335",
             "types": ["domain","cve"],
+            "tags": ["search"],
 			"autoGraph": false
         },
         {
@@ -654,7 +683,7 @@
             "icon": "google.png",
             "color": "#EA4335",
             "types": ["url"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -666,7 +695,7 @@
             "icon": "greensnow.png",
             "color": "#739342",
             "types": ["ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -678,7 +707,7 @@
             "icon": "greynoise.png",
             "color": "#171616",
             "types": ["ip"],
-            "tags": ["net-activity", "rep"],
+            "tags": ["scans","reputation"],
 			"autoGraph": false
         },
 		{
@@ -692,7 +721,7 @@
             "inputSelector": "textarea",
             "submitQuery": "#clickform", 
 			"types": ["ip"],
-            "tags": ["open-ports"],
+            "tags": ["ports"],
 			"autoGraph": false
 		},
 		{
@@ -720,6 +749,7 @@
             "inputSelector": "input[name='theinput']", 
             "submitQuery": "#clickform", 
 			"types": ["url"],
+			"tags": ["links"],
 			"autoGraph": false
 		},
 		{
@@ -733,7 +763,7 @@
             "inputSelector": "input[name='theinput']", 
             "submitQuery": "#clickform", 
 			"types": ["url"],
-            "tags": ["http-headers"],
+            "tags": ["headers"],
 			"autoGraph": false
 		},
         {
@@ -787,6 +817,7 @@
 			"icon": "hashdd.png",
 			"color": "#222222",
 			"types": ["hash"],
+			"tags": ["malware"],
 			"autoGraph": false
 		},
         {
@@ -839,7 +870,7 @@
             "icon": "hunter.png",
             "color": "#FF5722",
             "types": ["email"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -852,7 +883,7 @@
             "icon": "hunterhow.png",
             "color": "#FD5F00",
             "types": ["domain", "ip"],
-            "tags": ["open-ports", "http-headers"],
+            "tags": ["ports","headers"],
 			"autoGraph": false
         },
 		{
@@ -906,7 +937,7 @@
             "icon": "ibm.png",
             "color": "#262626",
             "types": ["domain","ip","cve","hash"],
-            "tags": ["ioc","rep"],
+            "tags": ["intel","reputation"],
 			"autoGraph": false
         },
         {
@@ -921,7 +952,7 @@
             "icon": "inquest.png",
             "color": "#191D20",
             "types": ["ip","domain","url","hash"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -963,7 +994,7 @@
             "icon": "iocone.png",
             "color": "#103834",
             "types": ["ip","domain","url","email","hash"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -976,6 +1007,7 @@
             "icon": "ipqs.png",
             "color": "#F43A3A",
             "types": ["ip", "phone"],
+            "tags": ["callerid","reputation"],
 			"autoGraph": false
         },
         {
@@ -1002,7 +1034,7 @@
             "icon": "kaspersky.png",
             "color": "#00A88E",
             "types": ["ip","domain","hash","cve"],
-            "tags": ["sandbox", "rep"],
+            "tags": ["sandbox","reputation"],
 			"autoGraph": false
         },
         {
@@ -1042,7 +1074,7 @@
             "icon": "leakix.png",
             "color": "#222222",
             "types": ["ip","domain"],
-            "tags": ["open-ports"],
+            "tags": ["ports"],
 			"autoGraph": false
         },
         {
@@ -1081,7 +1113,7 @@
             "icon": "lupovis.png",
             "color": "#1C1934",
             "types": ["ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1096,7 +1128,7 @@
             "inputSelector": "#quicksearch",
             "submitQuery": "",
             "types": ["malware","threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1108,7 +1140,7 @@
             "icon": "malshare.png",
             "color": "#060606",
             "types": ["hash"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1121,7 +1153,7 @@
             "icon": "abuse.png",
             "color": "#6C757D",
             "types": ["hash","malware"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1133,7 +1165,7 @@
             "icon": "microsoft.png",
             "color": "#03A7F2",
             "types": ["malware"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1147,7 +1179,7 @@
             "inputSelector": "main div.md-content",
             "submitQuery": "local-find",
             "types": ["threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1161,7 +1193,7 @@
             "inputSelector": "#v-attckmatrix",
             "submitQuery": "local-find",
             "types": ["threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1175,7 +1207,7 @@
             "inputSelector": "#v-attckmatrix",
             "submitQuery": "local-find",
             "types": ["malware"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1188,7 +1220,7 @@
             "icon": "mxtoolbox.png",
             "color": "#E29439",
             "types": ["domain","ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1225,7 +1257,7 @@
             "icon": "multirbl.png",
             "color": "#FF0000",
             "types": ["domain","ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1275,7 +1307,7 @@
             "icon": "netapi.png",
             "color": "#F27131",
             "types": ["domain","ip"],
-            "tags": ["dns","whois","rep"],
+            "tags": ["dns","whois","reputation"],
             "autoGraph": false
         },
         {
@@ -1288,7 +1320,7 @@
             "icon": "netcraft.png",
             "color": "#003E51",
             "types": ["domain","url"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": true
         },
         {
@@ -1301,7 +1333,7 @@
             "icon": "netify.png",
             "color": "#fca53d",
             "types": ["ip","domain"],
-            "tags": ["net-activity"],
+            "tags": ["scans"],
 			"autoGraph": true
         },
         {
@@ -1313,6 +1345,7 @@
             "icon": "nist.png",
             "color": "#000000",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -1325,7 +1358,7 @@
             "icon": "norton.png",
             "color": "#FCBC34",
             "types": ["domain","url"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1339,7 +1372,7 @@
             "icon": "odin.png",
             "color": "#4a67b2",
             "types": ["ip","domain","asn"],
-            "tags": ["open-ports","whois"],
+            "tags": ["ports","whois"],
 			"autoGraph": false
         },
         {
@@ -1351,6 +1384,7 @@
             "icon": "opencve.png",
             "color": "#11324b",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -1362,7 +1396,7 @@
             "icon": "orkl.png",
             "color": "#0369A1",
             "types": ["threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1376,7 +1410,7 @@
             "inputSelector": "#id_url",
             "submitQuery": "button[type='submit']",
             "types": ["url"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1388,7 +1422,7 @@
             "icon": "phishunt.png",
             "color": "#343A40",
             "types": ["ip"],
-            "tags": ["rep", "screenshot"],
+            "tags": ["reputation","screenshot"],
 			"autoGraph": false
         },
         {
@@ -1403,7 +1437,7 @@
             "inputSelector": "input[name='isaphishurl']",
             "submitQuery": "input.submitbutton",
             "types": ["url","asn"],
-            "tags": ["rep", "ioc"],
+            "tags": ["reputation","intel"],
 			"autoGraph": false
         },
         {
@@ -1415,6 +1449,7 @@
             "icon": "pocingithub.png",
             "color": "#212529",
             "types": ["cve"],
+            "tags": ["exploit"],
 			"autoGraph": false
         },
         {
@@ -1438,7 +1473,7 @@
             "icon": "projecthoneypot.png",
             "color": "#ACACAC",
             "types": ["ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1466,7 +1501,7 @@
             "icon": "ransomfeed.png",
             "color": "#23283A",
             "types": ["threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1478,7 +1513,7 @@
             "icon": "ransomlook.png",
             "color": "#0F1117",
             "types": ["threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1490,6 +1525,7 @@
             "icon": "rapid7.png",
             "color": "#E85E26",
             "types": ["cve"],
+            "tags": ["exploit"],
 			"autoGraph": false
         },
         {
@@ -1502,6 +1538,7 @@
             "icon": "ripe.png",
             "color": "#080037",
             "types": ["ip","asn"],
+            "tags": ["whois"],
 			"autoGraph": false
         },
         {
@@ -1514,7 +1551,7 @@
             "icon": "securefeed.png",
             "color": "#374889",
             "types": ["ip","domain"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1526,7 +1563,7 @@
             "icon": "securityheaders.png",
             "color": "#3A71D8",
             "types": ["url"],
-            "tags": ["http-headers"],
+            "tags": ["headers"],
 			"autoGraph": false
         },
         {
@@ -1539,7 +1576,7 @@
             "icon": "securitytrails.png",
             "color": "#373A47",
             "types": ["domain","ip"],
-            "tags": ["dns", "history"],
+            "tags": ["dns","history"],
 			"autoGraph": false
         },
         {
@@ -1552,7 +1589,7 @@
             "icon": "shodan.png",
             "color": "#151515",
             "types": ["domain","ip"],
-            "tags": ["open-ports"],
+            "tags": ["ports"],
 			"autoGraph": false
         },
         {
@@ -1564,7 +1601,7 @@
             "icon": "sicehice.png",
             "color": "#0090C5",
             "types": ["ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1576,6 +1613,7 @@
             "icon": "snyk.png",
             "color": "#120C68",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -1587,6 +1625,7 @@
             "icon": "socradar.png",
             "color": "#ff4562",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -1601,7 +1640,7 @@
             "icon": "socradar.png",
             "color": "#ff4562",
             "types": ["ip", "domain", "cve", "threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1615,7 +1654,7 @@
             "icon": "spamdb.gif",
             "color": "#F6C100",
             "types": ["domain","ip","email"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1628,7 +1667,7 @@
             "icon": "spamhaus.png",
             "color": "#142741",
             "types": ["domain","ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1640,6 +1679,7 @@
             "icon": "sploitus.png",
             "color": "#5754DE",
             "types": ["cve"],
+            "tags": ["exploit"],
 			"autoGraph": false
         },
         {
@@ -1651,7 +1691,7 @@
             "icon": "spur.png",
             "color": "#6A48F2",
             "types": ["ip"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
         },
         {
@@ -1663,7 +1703,7 @@
             "icon": "sslshopper.png",
             "color": "#609CEC",
             "types": ["domain"],
-            "tags": ["tls"],
+            "tags": ["certs"],
 			"autoGraph": false
         },
         {
@@ -1675,6 +1715,7 @@
             "icon": "syncme.png",
             "color": "#2592f8",
             "types": ["phone"],
+            "tags": ["callerid"],
 			"autoGraph": false
         },
 		{
@@ -1688,7 +1729,7 @@
 			"icon": "talos.png",
 			"color": "#0077BE",
 			"types": ["domain","ip","url"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": true
 		},
 		{
@@ -1700,6 +1741,7 @@
 			"icon": "tenable.png",
 			"color": "#0F2344",
 			"types": ["cve"],
+			"tags": ["vuln"],
 			"autoGraph": false
 		},
         {
@@ -1715,7 +1757,7 @@
             "inputSelector": "#topbar_search",
             "submitQuery": "",
             "types": ["cve","malware","threat-actor"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autograph": false
         },
         {
@@ -1728,7 +1770,7 @@
             "icon": "threatbook.png",
             "color": "#ed4734",
             "types": ["domain","ip"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autograph": false
         },
         {
@@ -1742,7 +1784,7 @@
             "icon": "abuse.png",
             "color": "#000000",
             "types": ["hash"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1754,7 +1796,7 @@
             "icon": "trendmicro.png",
             "color": "#D71920",
             "types": ["malware"],
-            "tags": ["cti"],
+            "tags": ["intel"],
 			"autoGraph": false
         },
         {
@@ -1766,6 +1808,7 @@
             "icon": "truecaller.png",
             "color": "#7FC3FF",
             "types": ["phone"],
+            "tags": ["callerid"],
 			"autoGraph": false
         },
         {
@@ -1782,7 +1825,7 @@
             "icon": "x.png",
             "color": "#000000",
             "types": ["hash","domain","ip","cve","phone","asn"],
-            "tags": ["ioc"],
+            "tags": ["intel"],
 			"autoGraph": false,
             "accountRequired": true
         },
@@ -1823,7 +1866,7 @@
 			"icon": "abuse.png",
 			"color": "#A20300",
 			"types": ["domain","url","ip","malware"],
-            "tags": ["ioc", "rep"],
+            "tags": ["intel","reputation"],
 			"autoGraph": false
 		},
 		{
@@ -1838,7 +1881,7 @@
 			"icon": "urlscan.png",
             "color": "#E25A45",
 			"types": ["domain","ip","url","asn"],
-            "tags": ["whois", "dns", "screenshot"],
+            "tags": ["whois","dns","screenshot"],
 			"autoGraph": true
 		},
 		{
@@ -1894,7 +1937,7 @@
             "inputSelector": "#hf-domain",
             "submitQuery": "button.btn-warning",
 			"types": ["domain"],
-            "tags": ["rep"],
+            "tags": ["reputation"],
 			"autoGraph": false
 		},
         {
@@ -1920,6 +1963,7 @@
             "icon": "variot.png",
             "color": "#212529",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -1943,7 +1987,7 @@
             "icon": "viewdns.png",
             "color": "#00721E",
             "types": ["domain"],
-            "tags": ["http-headers"],
+            "tags": ["headers"],
 			"autoGraph": false
         },
         {
@@ -1970,7 +2014,7 @@
 			"icon": "virustotal.png",
 			"color": "#394EFF",
 			"types": ["domain","ip","hash"],
-            "tags": ["rep","whois","dns","tls"],
+            "tags": ["reputation","whois","dns","certs"],
 			"autoGraph": false
 		},
         {
@@ -1984,7 +2028,7 @@
             "inputSelector": "#urlSearchInput",
             "submitQuery": "VT",
             "types": ["url"],
-            "tags": ["sandbox", "rep"],
+            "tags": ["sandbox","reputation"],
 			"autoGraph": false
         },
         {
@@ -1996,6 +2040,7 @@
             "icon": "vulnerability-lookup.png",
             "color": "#55d0ed",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -2007,6 +2052,7 @@
             "icon": "vulners.png",
             "color": "#38383A",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -2018,6 +2064,7 @@
             "icon": "vulmon.png",
             "color": "#00CED1",
             "types": ["cve"],
+            "tags": ["vuln"],
 			"autoGraph": false
         },
         {
@@ -2029,7 +2076,7 @@
             "icon": "wannabrowser.png",
             "color": "#538ec0",
             "types": ["url"],
-            "tags": ["http-headers"],
+            "tags": ["headers"],
 			"autoGraph": false
         },
         {
@@ -2054,7 +2101,7 @@
             "icon": "webcheck.png",
             "color": "#141e2c",
             "types": ["domain", "url"],
-            "tags": ["whois","dns","tls","open-ports"],
+            "tags": ["whois","dns","certs","ports"],
 			"autoGraph": false
         },
         {
@@ -2107,7 +2154,7 @@
 			"icon": "zoomeye.png",
 			"color": "#0F1423",
 			"types": ["domain","ip"],
-            "tags": ["open-ports"],
+            "tags": ["ports"],
 			"autoGraph": false
 		}
     ]

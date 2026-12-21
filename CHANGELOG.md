@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Add
 - SOCRadar Free Tools
 - NetAPI for domain lookup and reverse IP lookup
+- ETDA Threat Actor Encyclopedia
 - Tooltips to collected indicator buttons 
+- Tags for all the tools that had none: vuln, exploit, callerid, malware, search, links and favicon
 
 ### Change
 - Graph editor: new user interface (dark toolbar and panels, light canvas, redesigned buttons, menus, settings and forms)
@@ -17,10 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Popup: new icon for the "Collect indicators on this page" button
 - Popup: new icon for selecting threat actor and malware indicators in the search box
 - Add Node dialog in web pages and add-on notifications: new user interface, matching the popup (dark theme); the styles of the web page no longer change them
+- Tool tags renamed: rep → reputation, cti and ioc → intel, tls → certs, open-ports → ports, http-headers → headers, net-activity → scans. Custom tools exported with the old tags can still be imported
 
 ### Fix
 - Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
 - Auto-submit feature for Digicert resource
+- Custom tools: the "Leaks" tag of the tool form saved an invalid tag
 - IoC Catch: indicators found in a page were sometimes lost or assigned to the wrong page, and a new message listener was leaked on every tab event
 - Graph: adding a "refers-to" (note/report) or "source-of"/"destination-of" (network traffic) relationship could overwrite the STIX data of an unrelated node
 - Graph: deleting an edge failed with an error, and references of notes, reports and network traffic objects were not updated
