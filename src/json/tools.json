@@ -504,6 +504,18 @@
 			"autoGraph": false
         },
         {
+            "name": "ETDA",
+            "url": {
+                "threat-actor": "https://apt.etda.or.th/cgi-bin/listgroups.cgi?x=%s"
+            },
+            "desc": "Free threat-intelligence database maintained by Thailand’s Electronic Transactions Development Agency",
+            "icon": "etda.png",
+            "color": "#51B3EB",
+            "types": ["threat-actor"],
+            "tags": ["intel"],
+			"autoGraph": false
+        },
+        {
             "name": "Exploit Database",
             "url": {
                 "cve": "https://www.exploit-db.com/search?cve=%s"

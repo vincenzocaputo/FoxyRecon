@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Add
 - SOCRadar Free Tools
 - NetAPI for domain lookup and reverse IP lookup
+- ETDA Threat Actor Encyclopedia
 - Tooltips to collected indicator buttons 
 - Tags for all the tools that had none: vuln, exploit, callerid, malware, search, links and favicon
 
