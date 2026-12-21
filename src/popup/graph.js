@@ -18,6 +18,8 @@ document.querySelector("#add-node-button").addEventListener("click", (e) => {
             document.querySelector("#del-node").style.display = "block";
             document.querySelector("#add-rel").style.display = "block";
             showMessagePopup("Node added to graph", MessageType.INFO);
+        } else {
+            showMessagePopup("This indicator type cannot be added to the graph", MessageType.WARNING);
         }
     });
     
@@ -48,10 +50,16 @@ document.querySelector("#del-node-button").addEventListener("click", (e) => {
  */
 document.querySelector("#add-rel-button").addEventListener("click", (e) => {
     let nodes = [];
-    Graph.getInstance().then( (graph) => {
+    let currentValue = "";
+    chrome.storage.local.get("indicator").then( (result) => {
+        // Node labels are the indicator values (without the threat-actor:/malware: prefix)
+        currentValue = result.indicator ? result.indicator.value : "";
+        return Graph.getInstance();
+    }).then( (graph) => {
         let graphNodes = graph.getNodes();
         for (let node in graphNodes) {
-            if (graphNodes[node].id != inputField.value) { 
+            // Exclude the node of the current indicator
+            if (graphNodes[node].label !== currentValue) { 
                 nodes.push(graphNodes[node]);
             }
         }

@@ -4,7 +4,8 @@ document.getElementById("addon-version").textContent = "VERSION "+manifest.versi
 
 var inputField = document.getElementById("input-box");
 
-indicatorParser = new IndicatorParser();
+// Shared by all the popup scripts
+var indicatorParser = new IndicatorParser();
 
 
 // Check if there are some indicators found in the current webpage
@@ -17,7 +18,8 @@ chrome.storage.local.get("catchedIndicators").then( (result) => {
             count[indicator["type"]]++;
         });
         for(let key in count) {
-            if(indCountContainer=document.getElementById(key+"_occ")) {
+            const indCountContainer = document.getElementById(key+"_occ");
+            if(indCountContainer) {
                 indCountContainer.textContent = count[key];
             }
         }

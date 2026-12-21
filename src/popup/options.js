@@ -83,15 +83,15 @@ document.getElementById("settings-button").addEventListener("click", function() 
  */
 document.querySelector("#open-tab-opt input").addEventListener("change", function(evt) {
     //let linksNodes = document.getElementById("tools-list").children;
-    newtabOption = evt.target.checked;
+    const newtabOption = evt.target.checked;
     chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.newtab = newtabOption;
         return chrome.storage.local.set({"settings": settings});
     }).then( () => {
         // Update the open icon option inside the tools buttons
-        openOptionIcons = document.querySelectorAll(".tool-open-icon>img");
-        for(icon of openOptionIcons) {
+        const openOptionIcons = document.querySelectorAll(".tool-open-icon>img");
+        for (const icon of openOptionIcons) {
             if(!newtabOption) {
                 // By default the addon opens resources in the current tab
                 // let the user open in a new tab by clicking on this icon
@@ -112,7 +112,7 @@ document.querySelector("#open-tab-opt input").addEventListener("change", functio
  */
 document.querySelector("#typ-anim-opt input").addEventListener("change", function(evt) {
     //let linksNodes = document.getElementById("tools-list").children;
-    typAnimOption = evt.target.checked;
+    const typAnimOption = evt.target.checked;
     chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.typeanim = typAnimOption;
@@ -125,7 +125,7 @@ document.querySelector("#typ-anim-opt input").addEventListener("change", functio
  */
 document.querySelector("#auto-submit-opt input").addEventListener("change", function(evt) {
     //let linksNodes = document.getElementById("tools-list").children;
-    autosubmitOption = evt.target.checked;
+    const autosubmitOption = evt.target.checked;
     chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.autosubmit = autosubmitOption;
@@ -137,7 +137,7 @@ document.querySelector("#auto-submit-opt input").addEventListener("change", func
  * Handle auto-catch option checkbox change event
  */
 document.querySelector("#auto-catch-opt input").addEventListener("change", function(evt) {
-    autocatchOption = evt.target.checked;
+    const autocatchOption = evt.target.checked;
     chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.autocatch = autocatchOption;
@@ -154,7 +154,7 @@ document.querySelector("#auto-catch-opt input").addEventListener("change", funct
  * Handle auto-graph option checkbox change event
  */
 document.querySelector("#auto-graph-opt input").addEventListener("change", function(evt) {
-    autographOption = evt.target.checked;
+    const autographOption = evt.target.checked;
     chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.autograph = autographOption;

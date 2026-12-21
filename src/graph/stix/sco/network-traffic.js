@@ -8,7 +8,7 @@ function createNetworkTrafficForm(evt, title, stix={}) {
         // Necessary nodes for 'ref' properties
         const nodes = graph.getNodes();
         var targetNodes = {};
-        for (node of nodes) {
+        for (const node of nodes) {
             if (node.stix["type"] === "ipv4-addr" ||
                 node.stix["type"] === "ipv6-addr" ||
                 node.stix["type"] === "mac-addr" ||
@@ -18,7 +18,7 @@ function createNetworkTrafficForm(evt, title, stix={}) {
         }
         const oldstix = stix;
         const formHandler = new FormHandler(title, "img/network-traffic-noback-flat.png");
-        submitEvent = evt => {
+        const submitEvent = evt => {
             var stix = {}
             const fields = formHandler.getFields();
 
@@ -45,20 +45,20 @@ function createNetworkTrafficForm(evt, title, stix={}) {
 
             }
             // Add relationship
-            for (entry of oldstix["src_ref"] || []) {
+            for (const entry of oldstix["src_ref"] || []) {
                 if (!(stix["src_ref"] || []).includes(entry)) {
                     graph.deleteLink(entry, fields["id"].value, "source-of");
                 }
             }
-            for (entry of fields["src_ref"].value) {
+            for (const entry of fields["src_ref"].value) {
                 graph.addLink(targetNodes[entry], fields["id"].value, "source-of");
             }
-            for (entry of oldstix["dst_ref"] || []) {
+            for (const entry of oldstix["dst_ref"] || []) {
                 if (!(stix["dst_ref"] || []).includes(entry)) {
                     graph.deleteLink(entry, fields["id"].value, "destination-of");
                 }
             }
-            for (entry of fields["dst_ref"].value) {
+            for (const entry of fields["dst_ref"].value) {
                 graph.addLink(targetNodes[entry], fields["id"].value, "destination-of");
             }
             if (action === "add") {

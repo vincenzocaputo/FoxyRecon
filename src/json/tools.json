@@ -371,7 +371,7 @@
             "desc": "Verify SSL certificate",
             "icon": "digicert.png",
             "color": "#0D7EB8",
-            "inputSelector": "#host",
+            "inputSelector": "#hostname",
             "submitQuery": "#check-server-button",
             "types": ["domain"],
             "tags": ["tls"],
@@ -568,7 +568,7 @@
 			"autoGraph": false
         },
         {
-            "name": "FortiGuard",
+            "name": "FortiGuard (Web Filter)",
             "url": {
                 "domain": "https://www.fortiguard.com/webfilter",
                 "url": "https://www.fortiguard.com/webfilter"
@@ -710,7 +710,7 @@
 			"autoGraph": false
 		},
 		{
-			"name": "Hacker Target (DNS Lookup)",
+			"name": "Hacker Target (Extract Links)",
 			"url": {
                 "url": "https://hackertarget.com/extract-links/"
             },
@@ -819,36 +819,14 @@
         {
             "name": "HudsonRock",
             "url": {
-                "email": "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=%s"
-            },
-            "desc": "Discover if an email address is associated with a computer that was infected",
-            "icon": "hudsonrock.png",
-            "color": "#FECD4E",
-            "types": ["email"],
-            "tags": ["leaks"],
-			"autoGraph": false
-        },
-        {
-            "name": "HudsonRock",
-            "url": {
-                "domain": "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-domain?domain=%s"
-            },
-            "desc": "Search the impact of Infostealer infection on a domain",
-            "icon": "hudsonrock.png",
-            "color": "#FECD4E",
-            "types": ["domain"],
-            "tags": ["leaks"],
-			"autoGraph": false
-        },
-        {
-            "name": "HudsonRock",
-            "url": {
+                "email": "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=%s",
+                "domain": "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-domain?domain=%s",
                 "ip": "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-ip?ip=%s"
             },
-            "desc": "Discover if an IP address is associated with an Infostealer infection",
+            "desc": "Discover if an email address, a domain or an IP address is associated with an Infostealer infection",
             "icon": "hudsonrock.png",
             "color": "#FECD4E",
-            "types": ["ip"],
+            "types": ["email", "domain", "ip"],
             "tags": ["leaks"],
 			"autoGraph": false
         },
@@ -1288,6 +1266,19 @@
 			"autoGraph": false
         },
         {
+            "name": "NetAPI",
+            "url": {
+                "domain": "https://netapi.com/lookup-domain/%s/",
+                "ip": "https://netapi.com/lookup-ip/%s/"
+            },
+            "desc": "Domain lookup (nameservers, hosting IP and network, registrar, registration and expiry dates, compromised status) and reverse IP lookup (the domains hosted on an IPv4 address).",
+            "icon": "netapi.png",
+            "color": "#F27131",
+            "types": ["domain","ip"],
+            "tags": ["dns","whois","rep"],
+            "autoGraph": false
+        },
+        {
             "name": "Netcraft",
             "url": {
                 "domain": "https://sitereport.netcraft.com/?url=%s",
@@ -1585,6 +1576,32 @@
             "icon": "snyk.png",
             "color": "#120C68",
             "types": ["cve"],
+			"autoGraph": false
+        },
+        {
+            "name": "SOCRadar (CVE Radar)",
+            "url": {
+                "cve": "https://socradar.io/free-tools/cve-radar/%s"
+            },
+            "desc": "Explore SOCRadar Free Tools for dark web exposure, attack surface discovery, vulnerability intelligence, and SOC triage workflows.",
+            "icon": "socradar.png",
+            "color": "#ff4562",
+            "types": ["cve"],
+			"autoGraph": false
+        },
+        {
+            "name": "SOCRadar (IOC Radar)",
+            "url": {
+                "ip": "https://socradar.io/free-tools/ioc-radar/%s",
+                "domain": "https://socradar.io/free-tools/ioc-radar/%s",
+                "cve": "https://socradar.io/free-tools/ioc-radar/%s",
+                "threat-actor": "https://socradar.io/free-tools/ioc-radar/actors/%s"
+            },
+            "desc": "Explore SOCRadar Free Tools for dark web exposure, attack surface discovery, vulnerability intelligence, and SOC triage workflows.",
+            "icon": "socradar.png",
+            "color": "#ff4562",
+            "types": ["ip", "domain", "cve", "threat-actor"],
+            "tags": ["cti"],
 			"autoGraph": false
         },
         {
