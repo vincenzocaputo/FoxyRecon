@@ -5,7 +5,7 @@ function createInfrastructureForm(evt, title, stix={}) {
     const objectId = stix["id"] === undefined ? type+"--"+crypto.randomUUID() : stix["id"];
 
     const formHandler = new FormHandler(title, "img/infrastructure-noback-flat.png");
-    submitEvent = evt => {
+    const submitEvent = evt => {
         var stix = {}
         const fields = formHandler.getFields();
 

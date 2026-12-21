@@ -69,7 +69,16 @@ class FormHandler {
                 evt.preventDefault();
             }
         });
-        this.form.addEventListener("submit", callbackFunc);
+        this.form.addEventListener("submit", evt => {
+            callbackFunc(evt);
+            if (evt.defaultPrevented) {
+                // Invalid data, or a sub-form handled by its callback: stay on the form
+                return;
+            }
+            // Reload the page only once the graph has been saved
+            evt.preventDefault();
+            Graph.whenIdle().then( () => window.location.reload() );
+        });
         
     }
 

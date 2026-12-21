@@ -2,21 +2,16 @@ var update = false;
 var selectedResource = -1;
 
 function readJSONFile(file) {
-    return new Promise(function (resolve, reject) {
-        const fileURI = chrome.runtime.getURL(file);
-        //const fileURI = file;
-        fetch(fileURI).then( (response) => {
-            if (!response.ok) {
-                reject({
-                    status: "error",
-                    statusText: response.status
-                });
-            }
-            return response.json(); // Parse JSON if the file is JSON
-        })
-        .then( (fileContent) => {
-            resolve(fileContent);
-        });
+    const fileURI = chrome.runtime.getURL(file);
+    // Errors (network, HTTP status, invalid JSON) reject the returned promise
+    return fetch(fileURI).then( (response) => {
+        if (!response.ok) {
+            throw {
+                status: "error",
+                statusText: response.status
+            };
+        }
+        return response.json(); // Parse JSON if the file is JSON
     });
 }
 
@@ -42,7 +37,7 @@ function showCustomToolsList() {
             document.querySelector("#no-tools").style.display = "block";
             return;
         }
-        for (i=0; i<toolsList.length; i++) {
+        for (let i =0; i<toolsList.length; i++) {
             let tool = toolsList[i];
             let node = document.createElement("div");
 
@@ -70,13 +65,13 @@ function showCustomToolsList() {
                 nodeText.style.backgroundColor = color;
             }
 
-            tags = toolsList[i]["tags"];
+            const tags = toolsList[i]["tags"];
             if(tags && tags.length > 0) {
                 nodeText.classList.add("tool-name-with-tags");
                 let nodeTagsContainer = document.createElement("div");
                 nodeTagsContainer.classList.add("tool-tags-container");
 
-                for(tagIdx=0; tagIdx<tags.length; tagIdx++) {
+                for (let tagIdx =0; tagIdx<tags.length; tagIdx++) {
                     let nodeTag = document.createElement("div");
 
                     nodeTag.textContent = tags[tagIdx].toUpperCase();
@@ -88,7 +83,7 @@ function showCustomToolsList() {
                 }
             }
 
-            optionsContainer = document.createElement("div");
+            const optionsContainer = document.createElement("div");
             optionsContainer.classList.add("tool-options-container");
 
             node.id = i;
@@ -302,6 +297,9 @@ function resetForm() {
     document.querySelector("#submit-btn").textContent = "Add tool";
     update = false;
     document.getElementById("tool-name").readOnly = false;
+    // Forget the icon of the previous tool, and the file chosen for it
+    document.getElementById("tool-icon").value = "";
+    document.getElementById("tool-icon-b64").value = "";
     document.querySelector("#file-upload .warn-msg").style.visibility = "hidden";
     resetErrors();
 }
@@ -480,11 +478,11 @@ function createFormPopup(formIcon, formTitle, defaultName, addEvent) {
     httpsRadio.setAttribute("checked", true);
     httpsRadio.setAttribute("required", "");
 
-    httpRadioLabel = document.createElement("label");
+    const httpRadioLabel = document.createElement("label");
     httpRadioLabel.setAttribute("for", "template-http");
     httpRadioLabel.setAttribute("name", "protocol");
     httpRadioLabel.textContent = "HTTP";
-    httpsRadioLabel = document.createElement("label");
+    const httpsRadioLabel = document.createElement("label");
     httpsRadioLabel.setAttribute("for", "template-https");
     httpsRadioLabel.textContent = "HTTPS";
 
@@ -506,6 +504,20 @@ function createFormPopup(formIcon, formTitle, defaultName, addEvent) {
     
 }
 
+/**
+ * Store the tool description in the "desc" property, the one used by the
+ * add-on, when it is provided as "description" (e.g. templates)
+ * @param {tool} tool definition, modified in place
+ * @return the tool
+ */
+function normalizeToolDescription(tool) {
+    if (!('desc' in tool) && ('description' in tool)) {
+        tool['desc'] = tool['description'];
+    }
+    delete tool['description'];
+    return tool;
+}
+
 function validateImportedJSON(jsonCode) {
     const keys = Object.keys(jsonCode);
 
@@ -516,11 +528,9 @@ function validateImportedJSON(jsonCode) {
     } else {
         return false;
     }
-    if (keys.includes('description')) {
-        if (typeof jsonCode['description'] != "string") {
-            return false;
-        }
-    } else {
+    // The description is saved as "desc" (exported tools); "description" is accepted too
+    const descKey = keys.includes('desc') ? 'desc' : (keys.includes('description') ? 'description' : null);
+    if (descKey === null || typeof jsonCode[descKey] != "string") {
         return false;
     }
     if (keys.includes('color')) {
@@ -573,19 +583,37 @@ function validateImportedJSON(jsonCode) {
     } else {
         return false;
     }
-    const validTags = new Set([  "dns",
+    const validTags = new Set([  "callerid",
+                                  "certs",
+                                  "dns",
+                                  "exploit",
+                                  "favicon",
+                                  "headers",
                                   "history",
-                                  "http-headers",
-                                  "ioc",
+                                  "intel",
                                   "leaks",
-                                  "net-activity",
-                                  "open-ports",
-                                  "rep",
+                                  "links",
+                                  "malware",
+                                  "ports",
+                                  "reputation",
                                   "sandbox",
+                                  "scans",
                                   "screenshot",
+                                  "search",
                                   "techs",
-                                  "tls",
+                                  "vuln",
                                   "whois"]);
+    // Tags renamed in 0.26.0: accept tools exported with the old names
+    const renamedTags = {"cti": "intel",
+                         "http-headers": "headers",
+                         "ioc": "intel",
+                         "net-activity": "scans",
+                         "open-ports": "ports",
+                         "rep": "reputation",
+                         "tls": "certs"};
+    if (Array.isArray(jsonCode['tags'])) {
+        jsonCode['tags'] = [...new Set(jsonCode['tags'].map((tag) => renamedTags[tag] || tag))];
+    }
 
     if (keys.includes('tags')) {
         if (typeof jsonCode['tags'] == "object") {
@@ -719,13 +747,17 @@ window.onload = function() {
         }
     });
 
-    document.getElementById("tool-icon").addEventListener("change", () => {
-        let file = document.querySelector('input[type=file]')['files'][0];
+    document.getElementById("tool-icon").addEventListener("change", (evt) => {
+        let file = evt.target.files[0];
+        if (!file) {
+            // No file chosen: keep the current icon
+            return;
+        }
 
         let reader = new FileReader();
 
         reader.onload = function () {
-            base64String = reader.result.replace("data:", "")
+            const base64String = reader.result.replace("data:", "")
                 .replace(/^.+,/, "");
 
             let toolIconB64 = document.getElementById("tool-icon-b64");
@@ -750,14 +782,15 @@ window.onload = function() {
 
         jsonCode["name"] = document.getElementById("tool-name").value;
         
-        if(!jsonCode["name"].match(/[A-z0-9-. ]{2,100}/g)) {
+        // 2-100 characters: letters, digits, spaces and common punctuation
+        if(!jsonCode["name"].match(/^[\p{L}\p{N} ._()\-&+'\/:]{2,100}$/u)) {
             showMessageError("tool-name", "Invalid name");
             return false;
         }
 
         jsonCode["desc"] = document.getElementById("tool-desc").value;
 
-        if(!jsonCode["desc"].match(/[A-z0-9-. ]{0,256}/g)) {
+        if(jsonCode["desc"].length > 256) {
             showMessageError("tool-desc", "Invalid description");
             return false;
         }
@@ -1066,10 +1099,11 @@ window.onload = function() {
                                     return;
                                 } 
                             }
-                            toolsList.push(itool);
+                            toolsList.push(normalizeToolDescription(itool));
                         }
-                        chrome.storage.local.set({"toolsExt": toolsList});
-                        window.location.reload();
+                        chrome.storage.local.set({"toolsExt": toolsList}).then( () => {
+                            window.location.reload();
+                        });
                     })
                 }
             })
@@ -1123,23 +1157,25 @@ window.onload = function() {
             e.preventDefault();
             chrome.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
-                for(const [key, value] of Object.entries(mispTemplate["url"])) {
-                    mispTemplate["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
+                // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
+                const template = structuredClone(mispTemplate);
+                for(const [key, value] of Object.entries(template["url"])) {
+                    template["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
                     if(document.querySelector("#template-http").checked) {
-                        mispTemplate["url"][key] = mispTemplate["url"][key].replace('https://', 'http://');
+                        template["url"][key] = template["url"][key].replace('https://', 'http://');
                     } else {
-                        mispTemplate["url"][key] = mispTemplate["url"][key].replace('http://', 'https://');
+                        template["url"][key] = template["url"][key].replace('http://', 'https://');
                     }
                 }
-                mispTemplate["name"] = document.querySelector("#template-form-name").value;
+                template["name"] = document.querySelector("#template-form-name").value;
                 // Check for duplicates
                 for(var i=0; i<tools.length; i++) {
-                    if(tools[i]["name"] == mispTemplate["name"]) {
+                    if(tools[i]["name"] == template["name"]) {
                         alert("The name is already in use");
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(mispTemplate);
+                tools.push(normalizeToolDescription(template));
                 return chrome.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
@@ -1156,23 +1192,25 @@ window.onload = function() {
             e.preventDefault();
             chrome.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
-                for(const [key, value] of Object.entries(openctiTemplate["url"])) {
-                    openctiTemplate["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
+                // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
+                const template = structuredClone(openctiTemplate);
+                for(const [key, value] of Object.entries(template["url"])) {
+                    template["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
                     if(document.querySelector("#template-http").checked) {
-                        openctiTemplate["url"][key] = openctiTemplate["url"][key].replace('https://', 'http://');
+                        template["url"][key] = template["url"][key].replace('https://', 'http://');
                     } else {
-                        openctiTemplate["url"][key] = openctiTemplate["url"][key].replace('http://', 'https://');
+                        template["url"][key] = template["url"][key].replace('http://', 'https://');
                     }
                 }
-                openctiTemplate["name"] = document.querySelector("#template-form-name").value;
+                template["name"] = document.querySelector("#template-form-name").value;
                 // Check for duplicates
                 for(var i=0; i<tools.length; i++) {
-                    if(tools[i]["name"] == openctiTemplate["name"]) {
+                    if(tools[i]["name"] == template["name"]) {
                         alert("The name is already in use");
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(openctiTemplate);
+                tools.push(normalizeToolDescription(template));
                 return chrome.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
@@ -1188,23 +1226,25 @@ window.onload = function() {
             e.preventDefault();
             chrome.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
-                for(const [key, value] of Object.entries(yetiTemplate["url"])) {
-                    yetiTemplate["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
+                // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
+                const template = structuredClone(yetiTemplate);
+                for(const [key, value] of Object.entries(template["url"])) {
+                    template["url"][key] = value.replace("%h", document.querySelector("#template-form-hostname").value);
                     if(document.querySelector("#template-http").checked) {
-                        yetiTemplate["url"][key] = yetiTemplate["url"][key].replace('https://', 'http://');
+                        template["url"][key] = template["url"][key].replace('https://', 'http://');
                     } else {
-                        yetiTemplate["url"][key] = yetiTemplate["url"][key].replace('http://', 'https://');
+                        template["url"][key] = template["url"][key].replace('http://', 'https://');
                     }
                 }
-                yetiTemplate["name"] = document.querySelector("#template-form-name").value;
+                template["name"] = document.querySelector("#template-form-name").value;
                 // Check for duplicates
                 for(var i=0; i<tools.length; i++) {
-                    if(tools[i]["name"] == yetiTemplate["name"]) {
+                    if(tools[i]["name"] == template["name"]) {
                         alert("The name is already in use");
                         return Promise.resolve(false);
                     }
                 }
-                tools.push(yetiTemplate);
+                tools.push(normalizeToolDescription(template));
                 return chrome.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {

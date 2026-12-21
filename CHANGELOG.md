@@ -4,6 +4,70 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ 0.26.0 ] - 2026-12-21
+### Add
+- SOCRadar Free Tools
+- NetAPI for domain lookup and reverse IP lookup
+- ETDA Threat Actor Encyclopedia
+- Tooltips to collected indicator buttons 
+- Tags for all the tools that had none: vuln, exploit, callerid, malware, search, links and favicon
+
+### Change
+- Graph editor: new user interface (dark toolbar and panels, light canvas, redesigned buttons, menus, settings and forms)
+- Custom tools page: new user interface, matching the graph editor (dark toolbar and tools list, restyled documentation, tool form and popups)
+- Popup: new user interface, matching the add-on pages (dark theme, restyled search box, filters, settings, indicator tiles and messages; tool buttons keep their look); the disclaimer no longer overlaps the indicator tiles
+- Popup: new icon for the "Collect indicators on this page" button
+- Popup: new icon for selecting threat actor and malware indicators in the search box
+- Add Node dialog in web pages and add-on notifications: new user interface, matching the popup (dark theme); the styles of the web page no longer change them
+- Tool tags renamed: rep → reputation, cti and ioc → intel, tls → certs, open-ports → ports, http-headers → headers, net-activity → scans. Custom tools exported with the old tags can still be imported
+
+### Fix
+- Autofill data (indicator and CSS selectors) is now sent only to the website of the tool that was opened, and is no longer set when adding/removing a tool from favorites
+- Auto-submit feature for Digicert resource
+- Custom tools: the "Leaks" tag of the tool form saved an invalid tag
+- IoC Catch: indicators found in a page were sometimes lost or assigned to the wrong page, and a new message listener was leaked on every tab event
+- Graph: adding a "refers-to" (note/report) or "source-of"/"destination-of" (network traffic) relationship could overwrite the STIX data of an unrelated node
+- Graph: deleting an edge failed with an error, and references of notes, reports and network traffic objects were not updated
+- Graph: editing a node removed the "created" property from its STIX object
+- Context menu "Add new graph node": the relationship with the last submitted indicator was never created, and the selected indicator was added again if already in the graph
+- Auto-graph: relationships of "inbound" mappings (e.g. backlinks, reverse DNS) were created in the wrong direction
+- Autofill and auto-graph content scripts started immediately instead of after their intended delay
+- Auto-graph: pages without matching elements were polled every 500 ms for as long as they stayed open
+- Auto-graph: the response to "add relationship" requests was lost and caused an error in the page console
+- Context menu items "Investigate" and "Add new graph node" did nothing after a browser restart
+- Graph settings (theme, sizes, colors) were reset to the defaults at every add-on update
+- Add-on update could stop halfway (tools and graph mappings not reloaded) when the stored version was missing
+- "Investigate" (context menu and graph page) could open the popup with the previous indicator instead of the selected one
+- VirusTotal URL scan: the URL was never filled in nor submitted
+- Hacker Target (WhatWeb) and (Wappalyzer): auto-submit failed with an error
+- Phone numbers: wrong country detected for dial codes sharing a prefix (e.g. +1264 Anguilla shown as United States, +77 Kazakhstan as Russia, Cayman Islands never detected)
+- Some private IP addresses (e.g. 192.168.168.1, 10.0.100.199) were not recognized as internal
+- Defanged indicators: emails using [at] or [@] were not recognized, and URLs with hXXp/HXXP were not refanged
+- Hashes: uppercase hashes were rejected, while any 32/40/64-character lowercase alphanumeric string (e.g. tokens) was detected as a hash
+- Graph: nodes created from indicators had invalid STIX (file hash stored in "value", AS number as a string), and the same indicator could be added more than once
+- Graph: adding an unsupported indicator (e.g. a phone number) showed "Node added to the graph" without adding anything, and defanged indicators selected in a page could not be added
+- Graph: editing a file node with a hash always failed with "Provide a valid hash", and uppercase hashes were rejected
+- Custom tools: exported tools could not be imported again, and tools added from the MISP/OpenCTI/YETI templates showed no description
+- Graph and custom tools: changes (new or edited nodes, deletions, imports) could be lost because the page reloaded before they were saved
+- Removed unused storage code that referenced undefined functions
+- Auto-graph mappings were not applied when they had to be loaded from the add-on files instead of the storage
+- Loading the built-in JSON files (tools, auto-graph mappings, custom tool templates) never finished nor reported an error when reading failed
+- Popup: the selected tag filter was not restored when the popup was reopened
+- Popup: the current indicator was listed among the nodes it could be linked to
+- IoC Catch CSV export: indicators containing commas or quotes broke the columns, and the file was cut at the first "#"
+- History: threat actors and malware were saved without their prefix, so selecting them from the history showed "Please enter a valid indicator"
+- In-page messages containing ":" were cut, and hovering IoC Catch results logged errors in the page console
+- Tools with the same name (FortiGuard, Hacker Target, HudsonRock) shared their favorite status; the Hacker Target link extractor was labelled "DNS Lookup"
+- Custom tools templates: after a rejected attempt (e.g. name already in use), retrying kept the hostname entered the first time
+- Custom tools: name and description validation accepted almost any value
+- Graph: the "External ID" of external references was saved as an empty object instead of the value entered
+- Code cleanup: declared variables that were created as implicit globals
+- IoC Catch: emails whose local part starts with a segment containing "-" or "_" were truncated (e.g. john-doe@example.com caught as doe@example.com)
+- IoC Catch: parts of URLs and emails (hosts, file names, local parts) were also reported as separate domains; defanged URLs with several "[.]" and URLs with an IP address were not caught
+- IoC Catch list: "No indicators found" stayed visible after clearing the search text or changing the type filter, even when indicators were listed again
+- Custom tools: when editing a tool, the icon field showed the file chosen for a previously opened tool, and a new tool could silently get the icon of the last tool opened
+- Graph: "Cancel" in the "Import graph" dialog asked to select a file instead of closing the dialog
+
 ## [ 0.25.0 ] - 2026-06-14
 
 ### Add

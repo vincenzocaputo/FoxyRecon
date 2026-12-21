@@ -31,34 +31,27 @@ function collectIndicators() {
     // Get the id of the current active tab in the current window
     chrome.tabs.query({active:true, currentWindow:true}).then(tabs => {
         let activeTab = tabs[0].id;
-        // Send a message to the content script
-        chrome.tabs.sendMessage(activeTab, "catch");
-        let token = 1;
-        chrome.runtime.onMessage.addListener(function(message) {
-            if(token) {
-                // No indicators found. Show a message
-                if(message['indicators'] == "[]") {
-                    showMessagePopup("No indicators found in this page", MessageType.INFO);
-                    chrome.storage.local.set({"catchedIndicators": []});
-                } else {
-                    //countFoundIndicators();
-                    const indicatorsList = JSON.parse(message['indicators']);
-                    var count = {"ip": 0, "domain": 0, "url": 0, "email": 0, "hash": 0, "cve": 0, "phone": 0, "asn": 0};
-                    indicatorsList.forEach(function(indicator) {
-                        if(indicator["type"] !== "internal") {
-                            count[indicator["type"]]++;
-                        }
-                    });
-                    for(let key in count) {
-                        document.getElementById(key+"_occ").textContent = count[key];
+        // Ask the content script for the indicators. It replies with the list.
+        return chrome.tabs.sendMessage(activeTab, "catch").then( (response) => {
+            const indicatorsList = (response && response.indicators) ? JSON.parse(response.indicators) : [];
+            // No indicators found. Show a message
+            if(indicatorsList.length === 0) {
+                showMessagePopup("No indicators found in this page", MessageType.INFO);
+                chrome.storage.local.set({"catchedIndicators": []});
+            } else {
+                var count = {"ip": 0, "domain": 0, "url": 0, "email": 0, "hash": 0, "cve": 0, "phone": 0, "asn": 0};
+                indicatorsList.forEach(function(indicator) {
+                    if(indicator["type"] in count) {
+                        count[indicator["type"]]++;
                     }
-                    chrome.storage.local.set({"catchedIndicators": indicatorsList});
+                });
+                for(let key in count) {
+                    document.getElementById(key+"_occ").textContent = count[key];
                 }
+                chrome.storage.local.set({"catchedIndicators": indicatorsList});
             }
-            // Consume token
-            token = 0;
-        })
-    }, 
+        });
+    }).catch(
     error => {
         console.error("Error: "+error)
     });
@@ -211,6 +204,7 @@ inputField.addEventListener("keyup", (e) => {
             // Hide the catch icon
             
             let type = "";
+            let tld = "";
             let inputIndicator = "";
             let fToolName = "";
 

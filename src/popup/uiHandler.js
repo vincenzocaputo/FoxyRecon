@@ -1,5 +1,7 @@
 // Set tools icons folder base patgraph.h
 const toolsIcoBasePath = "/assets/tools-icons/"
+// Icons of the indicator types (IoC Catch tiles and results)
+const indicatorIcoBasePath = "/assets/indicator-icons/";
 
 // Set types for popup messages
 const MessageType = {
@@ -55,19 +57,22 @@ loadTools().then( (result) => {
 
 chrome.storage.local.get("history").then( (result) => {
     const historySet = result.history || Array();
-    historyPanel = document.getElementById("history");
+    const historyPanel = document.getElementById("history");
     historySet.forEach(function(h) {
-        historyEntry = document.createElement("div");
+        const historyEntry = document.createElement("div");
         historyEntry.textContent = h;
         historyEntry.classList.add("hist-entry");
         historyPanel.appendChild(historyEntry);
         historyEntry.addEventListener("click", function(e) {
-            history_indicator = e.target.textContent;
-            inputField.value = history_indicator;
-            const [type, tld] = indicatorParser.getIndicatorType(history_indicator);
+            const historyIndicator = e.target.textContent;
+            inputField.value = historyIndicator;
+            const [type, tld] = indicatorParser.getIndicatorType(historyIndicator);
+            // Threat actors and malware are submitted without their "threat-actor:"/"malware:" prefix
+            const value = (type === "threat-actor" || type === "malware") ?
+                historyIndicator.slice(historyIndicator.indexOf(":") + 1) : historyIndicator;
             document.querySelector("#flag").style.display = "none";
             document.getElementById("history").style.display = "none";
-            submitIndicator(history_indicator, type, tld, "", "");
+            submitIndicator(value, type, tld, "", "");
         });
     });
 });
@@ -79,9 +84,9 @@ chrome.storage.local.get("history").then( (result) => {
  * @param{messageType} type of the message (error, warning, info)
  */
 function showMessagePopup(message, messageType) {
-    popupText = document.getElementById("popup-text");
+    const popupText = document.getElementById("popup-text");
 
-    classes = ["info-popup-text", "warn-popup-text", "error-popup-text"];
+    const classes = ["info-popup-text", "warn-popup-text", "error-popup-text"];
 
     popupText.classList.remove(...classes);
     // Set message
@@ -225,7 +230,7 @@ function showButtonsByType(indicator, type, tag, showOnlyFav, showOnlyAutograph,
         let tagsOptions = [];
         let noTools = true;
 
-        for (i = 0; i < tools.length; i++) {
+        for (let i = 0; i < tools.length; i++) {
             const autoGraph = tools[i]["autoGraph"] ?? false;
             const accountRequired = tools[i]["accountRequired"] ?? false;
             const interactionsRequired = "submitQuery" in tools[i];
@@ -274,14 +279,14 @@ function createTagsOptionsList(tagsOptions, selectedTag) {
     const tagsOptionsList = document.querySelectorAll("#filter-container-tags>select option");
     let options = [];
     
-    for (i = 0; i < tagsOptionsList.length; i++) {
+    for (let i = 0; i < tagsOptionsList.length; i++) {
         // Hide option if it is not in current options list
         if (tagsOptionsList[i].value != "all" && !tagsOptions.includes(tagsOptionsList[i].value)) {
             tagsOptionsList[i].style.display = "none";
         }
     }
 
-    for (i = 0; i < tagsOptions.length; i++) {
+    for (let i = 0; i < tagsOptions.length; i++) {
         // Check if option is already present
         const opt = document.querySelector("#filter-container-tags>select option[value="+tagsOptions[i]+"]");
         if (opt) {
@@ -312,14 +317,14 @@ function createTagsOptionsList(tagsOptions, selectedTag) {
 function createTypesOptionsList(typesOptions) {
     const typesOptionsList = document.querySelectorAll("#filter-container-types>select option");
     let options = [];
-    for (i = 0; i < typesOptionsList.length; i++) {
+    for (let i = 0; i < typesOptionsList.length; i++) {
         // Hide option if it is not in current options list
         if (typesOptionsList[i].value != "all" && !typesOptions.includes(typesOptionsList[i].value)) {
             typesOptionsList[i].style.display = "none";
         }
     }
 
-    for (i = 0; i < typesOptions.length; i++) {
+    for (let i = 0; i < typesOptions.length; i++) {
         // Check if option is already present
         const opt = document.querySelector("#filter-container-types>select option[value="+typesOptions[i]+"]");
         if (opt) {
@@ -345,7 +350,7 @@ function createTypesOptionsList(typesOptions) {
 function createToolsList(toolsList, settings, favTools){
     // Retrieve favorites list
     var resultBox = document.getElementById("tools-list");
-	for (i=0;i<toolsList.length;i++) {
+	for (let i =0;i<toolsList.length;i++) {
         let tool = toolsList[i];
         let node = document.createElement('div');
         
@@ -372,7 +377,7 @@ function createToolsList(toolsList, settings, favTools){
         // This node will contain the web resource's name
         let nodeText = document.createElement("div");
         
-        text = document.createElement("div");
+        const text = document.createElement("div");
         text.textContent = toolsList[i]["name"];
         text.classList.add("text");
         
@@ -387,14 +392,14 @@ function createToolsList(toolsList, settings, favTools){
         }
         
         // If the web resource has tags, add more space for them
-        tags = toolsList[i]["tags"];
+        const tags = toolsList[i]["tags"];
         if(tags) {
             nodeText.classList.add("tool-name-with-tags");
             // Add container for tags
             let nodeTagsContainer = document.createElement("div");
             nodeTagsContainer.classList.add("tool-tags-container");
             // Add a node for each tag
-            for(tagIdx=0; tagIdx<tags.length; tagIdx++) {
+            for (let tagIdx =0; tagIdx<tags.length; tagIdx++) {
                 let nodeTag = document.createElement("div");
                 // Tag to upper case
                 nodeTag.textContent = tags[tagIdx].toUpperCase();
@@ -404,29 +409,29 @@ function createToolsList(toolsList, settings, favTools){
                 nodeText.insertAdjacentElement("beforeend", nodeTagsContainer);
             }
         }
-        optionsContainer = document.createElement("div");
+        const optionsContainer = document.createElement("div");
         optionsContainer.classList.add("tool-options-container");
 
 
-        graphIconContainer = document.createElement("div");
+        const graphIconContainer = document.createElement("div");
         graphIconContainer.classList.add("tool-graph-icon");
-        graphIconNode = document.createElement("img");
+        const graphIconNode = document.createElement("img");
 
         graphIconNode.setAttribute("src", "../../assets/icons/graph.png");
         graphIconNode.setAttribute("title", "Automatically adds nodes to the graph");
         graphIconContainer.appendChild(graphIconNode);
 
-        uiIconContainer = document.createElement("div");
+        const uiIconContainer = document.createElement("div");
         uiIconContainer.classList.add("tool-ui-icon");
-        uiIconNode = document.createElement("img");
+        const uiIconNode = document.createElement("img");
 
         uiIconNode.setAttribute("src", "../../assets/icons/user-interaction.png");
         uiIconNode.setAttribute("title", "Some user interactions may be required. Enable the auto-submit feature to automatically submit indicators");
         uiIconContainer.appendChild(uiIconNode);
 
-        keyIconContainer = document.createElement("div");
+        const keyIconContainer = document.createElement("div");
         keyIconContainer.classList.add("tool-key-icon");
-        keyIconNode = document.createElement("img");
+        const keyIconNode = document.createElement("img");
 
         keyIconNode.setAttribute("src", "../../assets/icons/key.png");
         keyIconNode.setAttribute("title", "This web resource requires an account to submit indicators.");
@@ -434,9 +439,9 @@ function createToolsList(toolsList, settings, favTools){
 
         // Add an icon that allow to open the resource in a new or in the current tab
         // (it depends on settings chosen by the user)
-        openIconContainer = document.createElement("div");
+        const openIconContainer = document.createElement("div");
         openIconContainer.classList.add("tool-open-icon");
-        openIconNode = document.createElement("img");
+        const openIconNode = document.createElement("img");
         // Get the current option
         const newTabOption = settings.newtab;
         console.log("TAB OPTION: "+newTabOption);
@@ -454,9 +459,9 @@ function createToolsList(toolsList, settings, favTools){
         openIconContainer.appendChild(openIconNode); 
 
         // Add an icon that allow to add the tool to favourite list
-        favIconContainer = document.createElement("div");
+        const favIconContainer = document.createElement("div");
         favIconContainer.classList.add("tool-fav-icon");
-        favIconNode = document.createElement("img");
+        const favIconNode = document.createElement("img");
         // Get wheter the tool is in favourite list or not
         if(favTools && favTools.includes(toolsList[i]["name"])) {
             favIconNode.src = "../../assets/icons/favourite.png";
@@ -545,11 +550,6 @@ function createToolsList(toolsList, settings, favTools){
                 chrome.storage.local.get("settings").then( (result) => {
                     const settings = result.settings;
 
-                    chrome.storage.local.set({"autofill": {
-                        inputSelector: node.inputSelector || "",
-                        submitQuery: node.submitQuery || ""
-                    }});
-
                     const targetId = e.target.id;
                     if(targetId === "add-fav") { 
                         chrome.storage.local.get("fav").then( (result) => {
@@ -577,7 +577,12 @@ function createToolsList(toolsList, settings, favTools){
                         });
                     } else {
                         chrome.storage.local.get("indicator").then( (result) => {
-                            const indicator = result.indicator.value || "";
+                            const currentIndicator = result.indicator || {};
+                            let indicator = currentIndicator.value || "";
+                            // Keep the prefix of threat actors and malware, otherwise they can't be searched again from the history
+                            if (indicator && (currentIndicator.type === "threat-actor" || currentIndicator.type === "malware")) {
+                                indicator = `${currentIndicator.type}:${indicator}`;
+                            }
                             chrome.storage.local.get("history").then( (result) => {
                                 let historySet = result.history;
                                 // If the indicator is the same as the last saved, ignore it
@@ -590,7 +595,15 @@ function createToolsList(toolsList, settings, favTools){
                                 }
                             });
                         });
-                        chrome.storage.local.get("settings").then( (result) => {
+                        // Save the autofill request only when the tool is actually opened,
+                        // bound to the tool URL so that only that website can consume it
+                        chrome.storage.local.set({"autofill": {
+                            inputSelector: node.inputSelector || "",
+                            submitQuery: node.submitQuery || "",
+                            url: node.url
+                        }}).then( () => {
+                            return chrome.storage.local.get("settings");
+                        }).then( (result) => {
                             const settings = result.settings;
                             const newtab = settings.newtab;
                             if(targetId === "open-icon-out" || (targetId != "open-icon-in" && newtab)) {
@@ -641,7 +654,7 @@ function createIndicatorsList(indicatorsList){
         document.getElementById("no-indicators").style.display="block";
         return;
     }
-    for (i=0; i<indicatorsList.length; i++) {
+    for (let i =0; i<indicatorsList.length; i++) {
         const type = indicatorsList[i]['type'];
         let node = document.createElement('div');
         
@@ -662,35 +675,35 @@ function createIndicatorsList(indicatorsList){
         // Add type to array
         typesList = typesList.concat(type);
         if(type === 'domain') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "domain_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "domain.png");
             color = "#BB0000";
         } else if(type === 'ip') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "ip_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "ip.png");
             color = "#00BB00";
         } else if (type === 'url') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "url_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "url.png");
             color = "#FF4D00";
         } else if (type === 'hash') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "hash_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "hash.png");
             color = "#00FFCC";
         } else if (type === 'email') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "email_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "email.png");
             color = "#001EFF";
         } else if (type === 'cve') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "cve_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "cve.png");
             color = "#FFE136";
         } else if (type === 'phone') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "phone_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "phone.png");
             color = "#AE1AB8";
         } else if (type === 'asn') {
-            nodeImage.setAttribute("src", toolsIcoBasePath + "asn_icon.png");
+            nodeImage.setAttribute("src", indicatorIcoBasePath + "asn.png");
             color = "#FF44B2";
         }
         node.style.backgroundColor = nodeText.style.backgroundColor = color;
         // If the web resource has tags, add more space for them
         nodeText.classList.add("tool-name-with-tags");
 
-        text = document.createElement("div");
+        const text = document.createElement("div");
         text.textContent = indicatorsList[i]['value'];
         text.classList.add("text");
         
@@ -796,7 +809,6 @@ function showIndicatorsByType(indicatorType, searchText = "") {
         }
     });
 
-    if(noIndicators) {
-        document.getElementById("no-indicators").style.display = "grid";
-    }
+    // Show the message only when no indicator matches the current filters
+    document.getElementById("no-indicators").style.display = noIndicators ? "grid" : "none";
 }
