@@ -7,13 +7,13 @@ function createReportForm(evt, title, stix={}) {
     Graph.getInstance().then( (graph) => {
         const nodes = graph.graph.nodes;
         var targetNodes = {};
-        for (node of nodes) {
+        for (const node of nodes) {
             targetNodes[node.label] = node.stix["id"];
         }
 
         const oldstix = stix;
         const formHandler = new FormHandler(title, "img/report-noback-flat.png");
-        submitEvent = evt => {
+        const submitEvent = evt => {
             var stix = {}
             const fields = formHandler.getFields();
 
@@ -31,12 +31,12 @@ function createReportForm(evt, title, stix={}) {
 
             }
             // Add relationship
-            for (entry of oldstix["object_refs"] || []) {
+            for (const entry of oldstix["object_refs"] || []) {
                 if (!(stix["object_refs"] || []).includes(entry)) {
                     graph.deleteLink(fields["id"].value, entry, "refers-to");
                 }
             }
-            for (entry of fields["object_refs"].value) {
+            for (const entry of fields["object_refs"].value) {
                 graph.addLink(fields["id"].value, targetNodes[entry], "refers-to");
             }
             

@@ -15,14 +15,16 @@ function submitIndicator(query, submit, current_url) {
             document.getElementById("dom_dns").checked = true;
             document.querySelector(query).click();
         } else if(current_url.includes("hackertarget.com/whatweb-scan")) {
-            const tool = query.split(":")[0];
-            const q = query.split(":")[1];
-            if(tool === "whatweb") {
-                document.querySelector("select").value = "whatweb";
-            } else {
-                document.querySelector("select").value = "wapp";
+            // The query has the format "<tool>:<CSS selector of the submit button>".
+            // Split on the first colon only: the selector may contain colons too.
+            const sepIndex = query.indexOf(":");
+            const tool = query.slice(0, sepIndex);
+            const q = query.slice(sepIndex + 1);
+            const toolSelect = document.querySelector("select");
+            if(toolSelect) {
+                toolSelect.value = (tool === "whatweb") ? "whatweb" : "wapp";
             }
-            document.querySelector(query).click();
+            document.querySelector(q).click();
             
         } else if(current_url.includes("meta.narka.io/time")) {
             document.querySelector("input[name='check_crtsh']").checked = true;
@@ -64,6 +66,40 @@ function findAndHighlight(divSelector, text) {
     return false;
 }
 
+/**
+ * Fill the VirusTotal search field, which lives in the shadow DOM of the
+ * home-view element. The page is a single page application: wait until
+ * the field is rendered (at most 20 attempts, every 250 ms).
+ */
+function fillVirusTotal(indicator, inputSelector, query, submit) {
+    let attempts = 0;
+    const intervalId = setInterval(() => {
+        attempts++;
+        const homeView = document.querySelector('home-view');
+        const root = homeView ? homeView.shadowRoot : null;
+        const inputField = root ? root.querySelector(inputSelector) : null;
+        if (!inputField) {
+            if (attempts >= 20) {
+                clearInterval(intervalId);
+            }
+            return;
+        }
+        clearInterval(intervalId);
+        inputField.value = indicator;
+        // "touch" the input field
+        inputField.dispatchEvent(new Event('input'));
+        if (submit && query === "VT") {
+            // after 100ms submit the form
+            setTimeout(() => {
+                const form = root.querySelector('#searchUrlForm');
+                if (form) {
+                    form.dispatchEvent(new Event("submit"));
+                }
+            }, 100);
+        }
+    }, 250);
+}
+
 // Send a message to background script in order to retrieve the indicator saved in the local storage
 function sendMessageAndFill() {
     browser.runtime.sendMessage({
@@ -95,22 +131,7 @@ function sendMessageAndFill() {
                 return;
                 
             } else if(current_url.includes("virustotal.com")) {
-                // Get input field
-                inputField = document.querySelector('home-view').shadowRoot.querySelector(inputSelector);
-                window.addEventListener('load', function () {
-                        inputField.value = indicator;
-                    setTimeout(() => {
-                        // "touch" the input field
-                        inputNode.dispatchEvent(new Event('input'));
-                    }, 100);
-                    setTimeout(() => {
-                        // Fill
-                        if(submit === "true" && query === "VT") {
-                            // after 100ms press "enter"
-                            document.querySelector('home-view').shadowRoot.querySelector('#searchUrlForm').dispatchEvent(new Event("submit"));
-                        }
-                    }, 100);
-                });
+                fillVirusTotal(indicator, inputSelector, query, submit);
                 return;
             } else if(current_url.includes("phishtank.org/asn_search.php")) {
                 // do nothing
@@ -127,7 +148,7 @@ function sendMessageAndFill() {
             if(inputField) {
                 inputField.value = "";
                 if(typAnimOption) {
-                    intv = setInterval(()=>{ 
+                    const intv = setInterval(()=>{ 
                         const letter = indicator[0]; 
                         if(letter) { 
                             indicator = indicator.slice(1); 
@@ -155,4 +176,4 @@ function sendMessageAndFill() {
 }
 
 
-setTimeout(sendMessageAndFill(), 500);
+setTimeout(sendMessageAndFill, 500);

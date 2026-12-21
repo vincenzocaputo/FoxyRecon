@@ -44,11 +44,36 @@ class Graph {
         "variant-of"
     ];
 
+    // Storage operations (reads and writes) still in progress
+    static #pending = new Set();
+
+    /**
+     * Keep track of a storage operation until it settles
+     * @param{promise}: promise of the operation
+     * @return the same promise
+     */
+    static #track(promise) {
+        Graph.#pending.add(promise);
+        promise.finally(() => Graph.#pending.delete(promise)).catch(() => {});
+        return promise;
+    }
+
+    /**
+     * Wait until all the graph storage operations started in this page are completed,
+     * including the ones started by callbacks of getInstance() (e.g. a node being saved)
+     * @return a promise resolved when there are no pending operations
+     */
+    static async whenIdle() {
+        while (Graph.#pending.size > 0) {
+            await Promise.allSettled([...Graph.#pending]);
+        }
+    }
+
     static getInstance() {
-        return browser.storage.local.get("graph").then( (result) => {
+        return Graph.#track(browser.storage.local.get("graph").then( (result) => {
             const graph = result.graph || null;
             return new Graph(graph);
-        });
+        }));
     }
 
     constructor(graph) {
@@ -87,7 +112,7 @@ class Graph {
      * Save the graph in the local storage
      */
     saveGraph() {
-        browser.storage.local.set({"graph": this.graph});
+        return Graph.#track(browser.storage.local.set({"graph": this.graph}));
     }
     
     /**
@@ -167,7 +192,8 @@ class Graph {
      * @param{nodeType}: type of the indicator saved in the node
      */
     addNode(nodeValue, nodeType) {
-        if (!this.nodeInGraph(nodeValue)) {
+        // Indicator nodes are identified by their label (the indicator value)
+        if (this.getNodesByLabel(nodeValue).length === 0) {
             const uuid = crypto.randomUUID();
             let stix = {};
             switch (nodeType) {
@@ -191,7 +217,7 @@ class Graph {
                     stix = { 
                         id: 'file--'+uuid,
                         type: 'file',
-                        value: nodeValue
+                        hashes: this.#getHashDictionary(nodeValue)
                     }
                     this.addSTIXNode(stix.id, nodeValue, 'file', stix);
                     break;
@@ -220,7 +246,8 @@ class Graph {
                     this.addSTIXNode(stix.id, nodeValue, 'vulnerability', stix);
                     break;
                 case 'asn':
-                    const number = nodeValue.replace('AS', '');
+                    // STIX requires the AS number to be an integer
+                    const number = parseInt(nodeValue.replace('AS', ''), 10);
                     stix = { 
                         id: 'autonomous-system--'+uuid,
                         type: 'autonomous-system',
@@ -244,7 +271,9 @@ class Graph {
                     }
                     this.addSTIXNode(stix.id, nodeValue, 'malware', stix);
                     break;
-
+                default:
+                    // Indicator type not supported in the graph (e.g. phone numbers)
+                    return false;
             }
             this.saveGraph();
             return stix.id;
@@ -264,7 +293,10 @@ class Graph {
 
             for (let node in this.graph["nodes"]) {
                 if (this.graph["nodes"][node].id === id) {
-                    stix["created"] = this.graph["nodes"][node]["created"];
+                    // Keep the original creation date (stored in the STIX object).
+                    // Fall back to the provided one, or to now if it was lost.
+                    const oldStix = this.graph["nodes"][node].stix || {};
+                    stix["created"] = oldStix["created"] || stix["created"] || modifiedDate;
                     stix["modified"] = modifiedDate;
                     stix["spec_version"] = "2.1";
                     this.graph["nodes"][node].label = label;

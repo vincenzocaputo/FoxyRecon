@@ -5,9 +5,15 @@ var selectedTextType = "";
 
 
 browser.runtime.onMessage.addListener(function(message, sender, sendResponse) {
-    indicatorParser = new IndicatorParser();
+    const indicatorParser = new IndicatorParser();
     selectedText = document.getSelection().toString().trim();
+    let tld;
     [selectedTextType, tld] = indicatorParser.getIndicatorType(selectedText);
+    if (selectedTextType === "defanged") {
+        // Add the refanged indicator to the graph
+        selectedText = indicatorParser.refangIndicator(selectedText);
+        [selectedTextType, tld] = indicatorParser.getIndicatorType(selectedText);
+    }
     if (message === "open-add-note-popup") {
         createPopup(selectedText, selectedTextType);
     } else {
@@ -19,7 +25,7 @@ function createInput(name, type, labelName) {
     const formRow = document.createElement('div');
     formRow.className = 'foxyrecon-form-row';
 
-    label = document.createElement('div');
+    const label = document.createElement('div');
     label.className = 'foxyrecon-label';
     label.setAttribute('for', name);
     label.textContent = labelName;

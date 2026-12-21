@@ -55,12 +55,18 @@ document.getElementById("download-button").addEventListener("click", (e)=> {
             csvData.push([node.title, node.type]);
         }
     });
+    // Quote fields containing separators, quotes or line breaks (RFC 4180)
+    const escapeCSV = (field) => {
+        const value = String(field ?? "");
+        return /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+    };
     let csv = "indicator,type\n";
     csvData.forEach(function(row) {  
-        csv += row.join(',');  
+        csv += row.map(escapeCSV).join(',');  
         csv += "\n";  
     });  
-    window.location.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
+    // encodeURIComponent also encodes "#", which would otherwise truncate the data URL
+    window.location.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
 
 });
 

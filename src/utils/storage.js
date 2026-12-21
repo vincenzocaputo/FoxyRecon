@@ -13,8 +13,10 @@ function detectStorageMigration(oldVersion, newVersion) {
         return executeMigration().then( (result) => {
             return true;
         });
-    } else if (Number(newMajor) > 0 || Number(newMinor) >= 24) {
-        resetGraphSettings(); 
+    } else if (Number(oldMajor) == 0 && Number(oldMinor) < 24 &&
+        (Number(newMajor) > 0 || Number(newMinor) >= 24)) {
+        // Graph settings were introduced in 0.24: set the defaults only when upgrading from an older version
+        return resetGraphSettings().then( () => false );
     } else {
         return Promise.resolve(false);
     }
@@ -79,20 +81,4 @@ function createStorage() {
         loadTools(),
         loadGraphMapping()
     ]);
-}
-
-function loadStorage() {
-    // Setup default settings
-    browser.storage.local.get("settings").then( (s) => {
-        console.log("Settings loaded");
-    }, (err) => {
-        console.log("Setting default settings");
-        defaultSettings();
-    } );
-    browser.storage.local.get("graphSettings").then( (s) => {
-        console.log("Graph Settings loaded");
-    }, (err) => {
-        console.log("Graph Setting default settings");
-        defaultGraphSettings();
-    } );
 }

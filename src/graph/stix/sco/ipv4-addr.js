@@ -5,7 +5,7 @@ function createIPV4AddrForm(evt, title, stix={}) {
     const objectId = stix["id"] === undefined ? type+"--"+crypto.randomUUID() : stix["id"];
 
     const formHandler = new FormHandler(title, "img/ipv4-addr-noback-flat.png");
-    submitEvent = evt => {
+    const submitEvent = evt => {
         var stix = {}
         const fields = formHandler.getFields();
         const ipRegex = new RegExp(/^(?!0)(?!.*\.$)((2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)\.){3}(2[0-4][0-9]|25[0-5]|1[0-9][0-9]|[1-9][0-9]|\d)(?:\/\d+)?$/);

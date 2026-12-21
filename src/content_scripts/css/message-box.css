@@ -1,52 +1,77 @@
+/*
+ * FoxyRecon notifications, injected into web pages.
+ * Dark toast in the top right corner, green edge for success and red
+ * edge for errors. The page's own CSS is discarded ("all: revert"), as
+ * for the Add Node dialog.
+ */
+
+.foxyrecon-message-box,
+.foxyrecon-message-box * {
+    all: revert;
+}
+
 .foxyrecon-message-box {
-    font-family: Verdana, sans-serif;
+    --foxyrecon-status: #22a55a;
+
     position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 1000000;
-    margin: 0 auto;
-    width: 80%;
-    max-width: 300px;
-    text-align: center;
-    border-radius: 5px;
-    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.1);
-    font-size: 18px;
-    background-color: #d4edda;
-    border: 5px solid #a8e4b6;
-    color: #155724;
-    opacity: 1;
-    transition: opacity 1s ease; /* Smooth fade-out transition */ 
+    top: 16px;
+    right: 16px;
+    z-index: 2147483002;
+    box-sizing: border-box;
     display: grid;
-    grid-template-columns: 1fr 6fr;
-    padding: 5px;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    width: max-content;
+    max-width: min(360px, calc(100vw - 32px));
+    margin: 0;
+    padding: 12px 16px 12px 14px;
+    color: #e6eaf0;
+    background-color: #1a2029;
+    border: 1px solid #3a4656;
+    border-left: 4px solid var(--foxyrecon-status);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: left;
+    opacity: 1;
+    transition: opacity 1s ease; /* Fade-out, see .foxyrecon-fade-out */
+    animation: foxyrecon-toast-in .25s ease-out;
 }
 
 .foxyrecon-message-box.err {
-    background-color: #ff9696;
-    border: 5px solid #ff6969;
-}
-
-.foxyrecon-message-box.err > p {
-    color: #7d0000;
-}
-
-.foxyrecon-message-box > p {
-    margin: auto 5px;
-    font-family: Verdana, sans-serif;
-    color: #155724;
-    font-size: 1em;
-    text-align: left;
+    --foxyrecon-status: #e5484d;
 }
 
 .foxyrecon-message-box > img {
-    width: 32px;
-    height: 32px;
-    margin: 0 auto;
-    top: 50%;
-    position: relative;
-    transform: translateY(-16px);
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
 
-.foxyrecon-fade-out {
+.foxyrecon-message-box > p {
+    display: block;
+    margin: 0;
+    padding: 0;
+    color: #e6eaf0;
+    font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: left;
+}
+
+.foxyrecon-message-box.foxyrecon-fade-out {
     opacity: 0;
+}
+
+@keyframes foxyrecon-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

@@ -27,11 +27,22 @@ function showMessageBox(message, error) {
 }
 
 browser.runtime.onMessage.addListener(function(message, sender, sendResponse) {
-    if (message.split(":")[0] === "show-msg") {
-        showMessageBox(message.split(":")[1], false);
+    // Other messages (e.g. {cmd: 'find'}) are objects: ignore them
+    if (typeof message !== "string") {
+        return;
     }
-    if (message.split(":")[0] === "show-err") {
-        showMessageBox(message.split(":")[1], true);
+    // The format is "<command>:<text>". The text may contain colons too.
+    const sepIndex = message.indexOf(":");
+    if (sepIndex === -1) {
+        return;
+    }
+    const command = message.slice(0, sepIndex);
+    const text = message.slice(sepIndex + 1);
+    if (command === "show-msg") {
+        showMessageBox(text, false);
+    }
+    if (command === "show-err") {
+        showMessageBox(text, true);
     }
 });
 

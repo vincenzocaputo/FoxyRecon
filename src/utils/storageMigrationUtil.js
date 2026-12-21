@@ -40,4 +40,6 @@ function executeMigration() {
             }})
         ]);
     }
+    // Nothing to migrate
+    return Promise.resolve(false);
 }
