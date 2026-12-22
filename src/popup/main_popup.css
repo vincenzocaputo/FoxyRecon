@@ -663,6 +663,11 @@ div.tool-tag {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
+/* Tall dialog: keep it near the top, or it does not fit in the add-on popup */
+.popup #options-popup {
+    top: 8px;
+}
+
 .popup .popup-container > hr {
     margin: 12px 0 14px 0;
     border: none;
@@ -746,6 +751,7 @@ div.tool-tag {
 .switch {
     position: relative;
     display: inline-block;
+    vertical-align: middle;
     width: 36px;
     height: 20px;
 }
@@ -887,6 +893,14 @@ input:checked + .slider:before {
     width: 100px;
 }
 
+/* Invisible checkboxes of the switches: they must not make the popup wider */
+.popup-container-body .switch input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
 .form-error-popup {
     display: none;
     position: absolute;
@@ -958,15 +972,24 @@ input:checked + .slider:before {
     cursor: default;
 }
 
-/* Secondary buttons */
-#open-graph,
+/* Same color as the graph button that adds a relationship */
+#open-graph {
+    background-color: #9b51e0;
+    border-color: #9b51e0;
+}
+
+#open-graph:hover {
+    background-color: #8240c4;
+    border-color: #8240c4;
+}
+
+/* Secondary button */
 #add-node-rel-close-button {
     color: var(--text);
     background-color: var(--panel-raised);
     border-color: var(--border-strong);
 }
 
-#open-graph:hover,
 #add-node-rel-close-button:hover {
     background-color: var(--panel-hover);
 }

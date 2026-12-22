@@ -12,12 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub workflow to update the IP geolocation database every month
 - Graph editor: zoom buttons (zoom in, zoom out, reset to 100%, fit graph to view) with the current zoom level
 
+### Change
+- Popup: the "Open Graph" button in the settings is now purple, like the graph button that adds a relationship
+
 ### Fix
 - Country flag not shown for some domains (e.g. .au, .ca, .no, .uk)
 - Broken country flag for United Kingdom phone numbers (+44)
 - Phone numbers: wrong country for Australia (+61), Norway (+47), Falkland Islands (+500), Guadeloupe (+590) and some numbers of Dominican Republic, Puerto Rico, Jamaica, Sint Maarten and Kazakhstan
 - Phone numbers: missing flag for Curaçao and Caribbean Netherlands (+599), Kosovo (+383) and Guyana (+592)
 - Country flag not updated when extracting the domain from a URL or email
+- Popup: the settings dialog was too low and made the scrollbars appear
 
 ## [ 0.26.0 ] - 2026-12-21
 ### Add
