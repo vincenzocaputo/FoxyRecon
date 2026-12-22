@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Country flag based on the geolocation of the IP address. The lookup is done offline, with a bundled copy of the DB-IP Lite Country database: IP addresses are not sent to any service
 - "IP geolocation" option in the settings, to show the country flag of IP addresses (disabled by default)
 - Script to update the IP geolocation database (tools/build_ip_country.py)
+- GitHub workflow to update the IP geolocation database every month
 
 ### Fix
 - Country flag not shown for some domains (e.g. .au, .ca, .no, .uk)

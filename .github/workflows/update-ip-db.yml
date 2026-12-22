@@ -1,0 +1,40 @@
+# This workflow updates the bundled IP geolocation database (DB-IP Lite Country) in the 'develop' branch every month
+name: Update IP database
+
+on:
+  schedule:
+    # DB-IP publishes a new database at the beginning of each month
+    - cron: '17 5 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ip-db
+
+jobs:
+  update-ip-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+    - name: Checkout develop
+      uses: actions/checkout@v4
+      with:
+        ref: develop
+
+    - name: Build the database
+      run: python3 tools/build_ip_country.py
+
+    - name: Commit and push the changes
+      run: |
+        git add src/data/ipv4-country.bin
+        if git diff --cached --quiet; then
+          echo "The database is already up to date"
+          exit 0
+        fi
+        git config user.name "GitHub Actions Bot"
+        git config user.email "<>"
+        git commit -m "Update IP geolocation database ($(date -u +%Y-%m))"
+        git push origin develop

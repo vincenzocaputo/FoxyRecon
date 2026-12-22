@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build src/data/ipv4-country.bin from the DB-IP Lite Country database.
 
-The database is updated monthly: run this script before each release.
+The database is updated monthly: the "Update IP database" GitHub workflow runs this script.
 
 Example:
     python3 tools/build_ip_country.py              # download the current month
@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / 'src' / 'data' / 'ipv4-country.bin'
 URL = 'https://download.db-ip.com/free/dbip-country-lite-{}.csv.gz'
 UNKNOWN = 'zz'
+# The database has more than 350000 ranges: far fewer means that the file is incomplete
+MIN_RANGES = 200000
 
 
 def parse_ranges(text):
@@ -57,8 +59,8 @@ def parse_ranges(text):
             add(next_ip, UNKNOWN)
         add(first, code)
         next_ip = last + 1
-    if not ranges:
-        raise SystemExit('No IPv4 ranges found')
+    if len(ranges) < MIN_RANGES:
+        raise SystemExit(f'Only {len(ranges)} IPv4 ranges found: incomplete database?')
     if next_ip < 2 ** 32:
         add(next_ip, UNKNOWN)
     return ranges
@@ -76,7 +78,10 @@ def main():
     if args.file:
         data = args.file.read_bytes()
     else:
-        with urllib.request.urlopen(URL.format(args.month), timeout=120) as response:
+        # The default user agent of urllib is rejected (HTTP 403)
+        request = urllib.request.Request(URL.format(args.month),
+                                         headers={'User-Agent': 'build-ip-country/1.0'})
+        with urllib.request.urlopen(request, timeout=60) as response:
             data = response.read()
 
     ranges = parse_ranges(gzip.decompress(data).decode('ascii'))
