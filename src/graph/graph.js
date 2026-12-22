@@ -243,5 +243,8 @@ function renderGraph() {
         }
         network.on('click', selectNodeEvent);
         network.on('dragging', selectNodeEvent);
+
+        // The zoom can change at any redraw (buttons, mouse wheel, initial fit)
+        network.on('afterDrawing', updateZoomControls);
     });
 }

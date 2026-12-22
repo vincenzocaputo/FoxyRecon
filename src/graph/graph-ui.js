@@ -164,6 +164,46 @@ labelColorSelect.addEventListener("change", (evt) => {
     });
 });
 
+const zoomInButton = document.getElementById("zoom-in-button");
+const zoomOutButton = document.getElementById("zoom-out-button");
+const zoomLevelButton = document.getElementById("zoom-level-button");
+const zoomFitButton = document.getElementById("zoom-fit-button");
+
+const MIN_ZOOM = 0.1;
+const MAX_ZOOM = 5;
+const ZOOM_STEP = 1.25;
+
+/**
+ * Zoom the graph, keeping the center of the view.
+ * Not animated: vis-network animations interfere with each other on quick clicks
+ * @param{scale} zoom level (1 = 100%)
+ */
+function zoomTo(scale) {
+    network.moveTo({ scale: Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, scale)) });
+}
+
+/**
+ * Show the current zoom level and disable the buttons at the zoom limits
+ */
+function updateZoomControls() {
+    const scale = network.getScale();
+    const level = Math.round(scale * 100) + "%";
+    // Called at every redraw: change the page only if needed
+    if (zoomLevelButton.textContent !== level) {
+        zoomLevelButton.textContent = level;
+    }
+    zoomInButton.disabled = scale >= MAX_ZOOM;
+    zoomOutButton.disabled = scale <= MIN_ZOOM;
+}
+
+zoomInButton.addEventListener("click", () => zoomTo(network.getScale() * ZOOM_STEP));
+
+zoomOutButton.addEventListener("click", () => zoomTo(network.getScale() / ZOOM_STEP));
+
+zoomLevelButton.addEventListener("click", () => zoomTo(1));
+
+zoomFitButton.addEventListener("click", () => network.fit());
+
 resetButton.addEventListener("click", (evt) => {
     const defaultGraphSettings = {
         icontheme: "square-lite",

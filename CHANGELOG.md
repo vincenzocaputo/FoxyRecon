@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "IP geolocation" option in the settings, to show the country flag of IP addresses (disabled by default)
 - Script to update the IP geolocation database (tools/build_ip_country.py)
 - GitHub workflow to update the IP geolocation database every month
+- Graph editor: zoom buttons (zoom in, zoom out, reset to 100%, fit graph to view) with the current zoom level
 
 ### Fix
 - Country flag not shown for some domains (e.g. .au, .ca, .no, .uk)

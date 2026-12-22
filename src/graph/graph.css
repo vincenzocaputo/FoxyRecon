@@ -496,6 +496,64 @@ input[type="range"] {
     height: 100%;
 }
 
+/* Zoom buttons, over the bottom right corner of the canvas */
+#zoom-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+#zoom-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#zoom-controls button + button {
+    border-top: 1px solid var(--border);
+}
+
+#zoom-controls button:hover:not(:disabled) {
+    background-color: var(--panel-hover);
+}
+
+#zoom-controls button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+#zoom-controls button:disabled {
+    color: var(--border-strong);
+    cursor: default;
+}
+
+#zoom-controls svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* Shown while adding a link */
 #add-link-message {
     position: absolute;
