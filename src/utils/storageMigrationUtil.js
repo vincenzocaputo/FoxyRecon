@@ -9,6 +9,7 @@ function executeMigration() {
         const settings = {
             autocatch: localStorage.getItem("settings.autocatch") === "true",
             autograph: localStorage.getItem("settings.autograph") === "true",
+            geolocation: false,
             autosubmit: localStorage.getItem("settings.autosubmit") === "true",
             newtab: localStorage.getItem("settings.newtab") === "true",
             typeanim: localStorage.getItem("settings.typanim") === "true",

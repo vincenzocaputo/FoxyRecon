@@ -9,7 +9,7 @@ textfieldBin.addEventListener("click", function() {
     inputField.value = "";
     textfieldTool.style.display = "none";
     // Hide flag
-    document.querySelector("#flag").style.display = "none";
+    showCountryFlag("");
     // Clean the local storage
     browser.storage.local.set({"indicator": {
         value: "",
@@ -116,6 +116,7 @@ textfieldTool.addEventListener("click", function() {
     const domain = indicatorParser.getDomain(indicatorParser.refangIndicator(inputString));
     const [type, tld] = indicatorParser.getIndicatorType(domain);
     inputField.value = domain;
+    showIndicatorFlag(domain, type, tld);
 
     // Show the appropriate tools for the input provided
     showButtonsByType(domain, "domain", "all", isOnlyFav(), isOnlyAutoGraph(), isOnlyNoKey(), isOnlyNoInt());
@@ -145,7 +146,7 @@ textfieldTool.addEventListener("click", function() {
 function submitIndicator(indicator, type, tld, tag, toolName) {
     // Show the appropriate tools for the input provided
 
-    showCountryFlag(tld);
+    showIndicatorFlag(indicator, type, tld);
     showButtonsByType(indicator, type, tag, isOnlyFav(), isOnlyAutoGraph(), isOnlyNoKey(), isOnlyNoInt(), toolName);
     // Save the current indicator along with its type
     if(!tag) {

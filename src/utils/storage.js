@@ -39,6 +39,7 @@ function resetSettings() {
         autosubmit: false,
         autocatch: false,
         autograph: false,
+        geolocation: false,
         typeanim: true
     }
     return browser.storage.local.set({"settings": defaultSettings});

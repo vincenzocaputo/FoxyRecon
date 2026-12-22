@@ -1118,6 +1118,10 @@ input:checked + .slider:before {
     text-align: center;
 }
 
+#disclaimer a {
+    color: inherit;
+}
+
 /* ---------- Button icons, in the colors of the theme ---------- */
 /* The icons are colored images: make them light gray, and white when hovered or active */
 

@@ -66,6 +66,10 @@ Issues and pull requests are welcome: bug reports, new OSINT resources, and idea
 
 FoxyRecon does not collect or retain any user data. Indicators you search are sent only to the external resources you choose, and are handled under those services' own terms. Be mindful of what you submit, and avoid sending personal or sensitive information.
 
+## Credits
+
+The country flag of IP addresses (optional: enable "IP geolocation" in the settings) is based on the [IP Geolocation by DB-IP](https://db-ip.com) (IP to Country Lite database, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), converted to a compact format. The database is bundled with the add-on, so IP addresses are looked up locally. To update it, run `python3 tools/build_ip_country.py`.
+
 ## License
 
 GPL-3.0 — see [LICENSE](LICENSE).

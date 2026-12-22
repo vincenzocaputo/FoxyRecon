@@ -31,6 +31,7 @@ document.getElementById("settings-button").addEventListener("click", function() 
         document.querySelector("#auto-submit-opt input").checked = settings.autosubmit;
         document.querySelector("#auto-catch-opt input").checked = settings.autocatch;
         document.querySelector("#auto-graph-opt input").checked = settings.autograph;
+        document.querySelector("#geolocation-opt input").checked = settings.geolocation;
     });
 });
 
@@ -159,6 +160,23 @@ document.querySelector("#auto-graph-opt input").addEventListener("change", funct
         let settings = result.settings;
         settings.autograph = autographOption;
         browser.storage.local.set({"settings": settings});
+    });
+});
+
+/**
+ * Handle IP geolocation option checkbox change event
+ */
+document.querySelector("#geolocation-opt input").addEventListener("change", function(evt) {
+    const geolocationOption = evt.target.checked;
+    browser.storage.local.get("settings").then( (result) => {
+        let settings = result.settings;
+        settings.geolocation = geolocationOption;
+        return browser.storage.local.set({"settings": settings});
+    }).then( () => {
+        // Show or hide the flag of the IP address currently in the text field
+        if (flagIp) {
+            showIndicatorFlag(flagIp, "ip", "");
+        }
     });
 });
 

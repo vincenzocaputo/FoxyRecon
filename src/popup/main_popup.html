@@ -165,6 +165,17 @@
                             <span class="slider"></span>
                         </label>
                     </div>
+                    <div class="option-label">
+                        IP geolocation
+                        <img class="info-img" src="../../assets/icons/info_icon.png">
+                        <div class="hide-msg">Show the country flag of the IP address you enter. The location is approximate. The lookup uses a database included in the add-on: the IP address is not sent to any service.</div>
+                    </div>
+                    <div class="option-value" id="geolocation-opt">
+                        <label class="switch">
+                            <input type="checkbox"/>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
                         <button class="button" id="open-settings">Open Custom Tools Page</button>
                         <button class="button" id="open-graph">Open Graph</button>
                 </div>
@@ -325,6 +336,7 @@
             </table>
             <div id="disclaimer">
                 Data submitted with this add-on will be sent to external web resources that are not under control of FoxyRecon. For this reason the data submitted will be treated in accordance with the terms of service of the several web resources chosen for analysis. Please, be aware of the tools and resources you are using and do not submit any personal information.
+                <br><a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>
             </div>
             <div id="no-tools">
                 No tools found
@@ -345,6 +357,7 @@
         <script type="text/javascript" src="../utils/utils.js"></script>
         <script type="text/javascript" src="../utils/graph.js"></script>
         <script type="text/javascript" src="../utils/indicatorparser.js"></script>
+        <script type="text/javascript" src="../utils/ipCountry.js"></script>
         <script type="text/javascript" src="./uiHandler.js"></script>
         <script type="text/javascript" src="./main.js"></script>
         <script type="text/javascript" src="./input.js"></script>

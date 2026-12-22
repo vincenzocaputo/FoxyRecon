@@ -36,7 +36,7 @@ loadTools().then( (result) => {
             }
             // Restore the domain tld if present
             const tld = indicator.tld;
-            showCountryFlag(tld);
+            showIndicatorFlag(indicator.value, type, tld);
             // Restore tag option
             const optionValue = indicator.tag ?? "all";
             // If indicator is an URL or an email show domain extraction icon
@@ -70,7 +70,6 @@ browser.storage.local.get("history").then( (result) => {
             // Threat actors and malware are submitted without their "threat-actor:"/"malware:" prefix
             const value = (type === "threat-actor" || type === "malware") ?
                 historyIndicator.slice(historyIndicator.indexOf(":") + 1) : historyIndicator;
-            document.querySelector("#flag").style.display = "none";
             document.getElementById("history").style.display = "none";
             submitIndicator(value, type, tld, "", "");
         });
@@ -110,21 +109,59 @@ function showMessagePopup(message, messageType) {
 
 }
 
-/**                                               
- * Show country flag according to tld. If no tld is provided, remove flag    
- * @param{tld} domain tld                       
+// Incremented at every flag change, to discard the IP lookups that are no longer relevant
+let flagRequest = 0;
+// IP address the flag refers to, if any. Used to update the flag when the geolocation option changes
+let flagIp = "";
+
+/**
+ * Show the flag of a country. If no country is provided, remove the flag
+ * @param{countryCode} country code (or domain tld)
+ * @param{note} optional text to add to the country name in the tooltip
  */
-function showCountryFlag(tld) {
-    let flag = document.getElementById("flag");
-    if(tld != "") {
-      flag.src = "/assets/country-flags/"+tld+".png";
-      flag.style.display = "block";
-      flag.title = indicatorParser.getCountryName(tld);
+function showCountryFlag(countryCode, note = "") {
+    flagRequest++;
+    flagIp = "";
+    const flag = document.getElementById("flag");
+    if(countryCode) {
+        // The flag of the United Kingdom is named after its tld
+        const fileName = countryCode === "gb" ? "uk" : countryCode;
+        flag.src = "/assets/country-flags/"+fileName+".png";
+        flag.style.display = "block";
+        flag.title = indicatorParser.getCountryName(countryCode) + note;
     } else {
-        flag.src = "";
+        flag.removeAttribute("src");
         flag.style.display = "none";
         flag.title = "";
     }
+}
+
+/**
+ * Show the country flag of an indicator: geolocation for IP addresses (if enabled in the settings),
+ * tld or dial code for the others
+ * @param{indicator} indicator value
+ * @param{type} indicator type
+ * @param{tld} country code detected by the indicator parser, if any
+ */
+function showIndicatorFlag(indicator, type, tld) {
+    showCountryFlag(tld);
+    if(type !== "ip") {
+        return;
+    }
+    flagIp = indicator;
+    const request = flagRequest;
+    browser.storage.local.get("settings").then( (result) => {
+        // Disabled by default (the option is missing in the settings saved by older versions)
+        return result.settings?.geolocation ? getIpCountry(indicator) : "";
+    }).then( (countryCode) => {
+        // Ignore the result if the flag has been changed or removed in the meantime
+        if(request === flagRequest) {
+            showCountryFlag(countryCode, " (approximate, IP geolocation by DB-IP)");
+            flagIp = indicator;
+        }
+    }).catch( (error) => {
+        console.error(error);
+    });
 }
 
 /**
@@ -165,7 +202,7 @@ function showAddonMain() {
     // Show history icon
     document.getElementById("hist-icon").style.display = "block";
     // Hide flag
-    document.getElementById("flag").style.display = "none";
+    showCountryFlag("");
     document.getElementById("special-input-types").style.display = "none";
 }
 
@@ -642,7 +679,7 @@ function createIndicatorsList(indicatorsList){
     document.getElementById("main").style.display = "none";
     document.getElementById("bin-icon").style.display = "block";
     document.getElementById("hist-icon").style.display = "none";
-    document.getElementById("flag").style.display = "none";
+    showCountryFlag("");
     document.getElementById("disclaimer").style.display = "none";
     // Set input field placeholder
     document.getElementById("input-box").placeholder = "Filter indicators";

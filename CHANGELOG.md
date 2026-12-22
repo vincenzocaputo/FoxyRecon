@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ Unreleased ]
+### Add
+- Country flag based on the geolocation of the IP address. The lookup is done offline, with a bundled copy of the DB-IP Lite Country database: IP addresses are not sent to any service
+- "IP geolocation" option in the settings, to show the country flag of IP addresses (disabled by default)
+- Script to update the IP geolocation database (tools/build_ip_country.py)
+
+### Fix
+- Country flag not shown for some domains (e.g. .au, .ca, .no, .uk)
+- Broken country flag for United Kingdom phone numbers (+44)
+- Phone numbers: wrong country for Australia (+61), Norway (+47), Falkland Islands (+500), Guadeloupe (+590) and some numbers of Dominican Republic, Puerto Rico, Jamaica, Sint Maarten and Kazakhstan
+- Phone numbers: missing flag for Curaçao and Caribbean Netherlands (+599), Kosovo (+383) and Guyana (+592)
+- Country flag not updated when extracting the domain from a URL or email
+
 ## [ 0.26.0 ] - 2026-12-21
 ### Add
 - SOCRadar Free Tools
