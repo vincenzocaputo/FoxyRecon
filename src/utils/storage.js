@@ -23,7 +23,7 @@ function detectStorageMigration(oldVersion, newVersion) {
 }
 
 function resetIndicator() {
-    browser.storage.local.set({
+    chrome.storage.local.set({
         "indicator": {
             value: "",
             type: "",
@@ -42,7 +42,7 @@ function resetSettings() {
         geolocation: false,
         typeanim: true
     }
-    return browser.storage.local.set({"settings": defaultSettings});
+    return chrome.storage.local.set({"settings": defaultSettings});
 }
 
 function resetGraphSettings() {
@@ -56,16 +56,16 @@ function resetGraphSettings() {
         edgecolor: "#444444",
         nodelabelcolor: "#444444"
     }
-    return browser.storage.local.set({"graphSettings": defaultGraphSettings});
+    return chrome.storage.local.set({"graphSettings": defaultGraphSettings});
 }
 
 function createStorage() {
     return Promise.all([
         resetIndicator(),
-        browser.storage.local.set({"history": Array()}),
-        browser.storage.local.set({"toolsExt": Array()}),
-        browser.storage.local.set({"fav": Array()}),
-        browser.storage.local.set({
+        chrome.storage.local.set({"history": Array()}),
+        chrome.storage.local.set({"toolsExt": Array()}),
+        chrome.storage.local.set({"fav": Array()}),
+        chrome.storage.local.set({
             "autofill": {
                 inputSelector: "",
                 submitQuery: ""
@@ -73,7 +73,7 @@ function createStorage() {
         }),
         resetSettings(),
         resetGraphSettings(),
-        browser.storage.local.set({
+        chrome.storage.local.set({
             "graph": {
                 nodes: [],
                 links: []

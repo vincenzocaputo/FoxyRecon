@@ -10,7 +10,7 @@ let ipCountryDatabase = null;
  */
 function loadIpCountryDatabase() {
     if (!ipCountryDatabase) {
-        ipCountryDatabase = fetch(browser.runtime.getURL("src/data/ipv4-country.bin")).then( (response) => {
+        ipCountryDatabase = fetch(chrome.runtime.getURL("src/data/ipv4-country.bin")).then( (response) => {
             if (!response.ok) {
                 throw new Error("Unable to load the IP geolocation database: " + response.status);
             }
