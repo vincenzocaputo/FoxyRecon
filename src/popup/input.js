@@ -92,6 +92,7 @@ var threatActorTag = document.getElementById("threat-actor-tag");
 threatActorTag.addEventListener("click", function() {
     showAddonMain();
     inputField.value = "threat-actor:";
+    updateSpecialTypesIcon();
     inputField.focus();
     document.getElementById("special-input-types").style.display = "none";
 });
@@ -100,6 +101,7 @@ var malwareTag = document.getElementById("malware-tag");
 malwareTag.addEventListener("click", function() {
     showAddonMain();
     inputField.value = "malware:";
+    updateSpecialTypesIcon();
     inputField.focus();
     document.getElementById("special-input-types").style.display = "none";
 });
@@ -116,6 +118,7 @@ textfieldTool.addEventListener("click", function() {
     const domain = indicatorParser.getDomain(indicatorParser.refangIndicator(inputString));
     const [type, tld] = indicatorParser.getIndicatorType(domain);
     inputField.value = domain;
+    updateSpecialTypesIcon();
     showIndicatorFlag(domain, type, tld);
 
     // Show the appropriate tools for the input provided
@@ -170,6 +173,8 @@ function submitIndicator(indicator, type, tld, tag, toolName) {
 
 }
 
+
+inputField.addEventListener("input", updateSpecialTypesIcon);
 
 inputField.addEventListener("focus", (e) => {
     document.getElementById("history").style.display = "none";

@@ -47,6 +47,7 @@ loadTools().then( (result) => {
             }
             // Show the bin icon
             document.getElementById("bin-icon").style.display = "block";
+            updateSpecialTypesIcon();
             // Show the buttons related to the tools that support this indicator
             showButtonsByType(indicator.value, type, optionValue);
             inputField.focus();
@@ -204,6 +205,19 @@ function showAddonMain() {
     // Hide flag
     showCountryFlag("");
     document.getElementById("special-input-types").style.display = "none";
+    updateSpecialTypesIcon();
+}
+
+
+/**
+ * Show the icon for selecting threat actor and malware indicators only when the input field is empty
+ */
+function updateSpecialTypesIcon() {
+    const isEmpty = document.getElementById("input-box").value === "";
+    document.getElementById("plus-search-icon").style.display = isEmpty ? "block" : "none";
+    if(!isEmpty) {
+        document.getElementById("special-input-types").style.display = "none";
+    }
 }
 
 
