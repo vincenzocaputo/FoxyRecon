@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Graph editor: zoom buttons (zoom in, zoom out, reset to 100%, fit graph to view) with the current zoom level
 
 ### Change
+- Popup: new icon for the "Extract domain" button (the old tool.png icon was removed)
 - Popup: the settings dialog now covers the entire popup
 - Popup: the "Open Graph" button in the settings is now purple, like the graph button that adds a relationship
 
