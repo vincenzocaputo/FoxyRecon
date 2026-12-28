@@ -663,9 +663,19 @@ div.tool-tag {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
-/* Tall dialog: keep it near the top, or it does not fit in the add-on popup */
+/* The settings cover the entire add-on popup */
 .popup #options-popup {
-    top: 8px;
+    position: fixed;
+    inset: 0;
+    width: auto;
+    overflow-y: auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.popup #options-popup > .popup-title {
+    height: auto;
 }
 
 .popup .popup-container > hr {
@@ -808,6 +818,7 @@ input:checked + .slider:before {
 
 #options-popup > .popup-container-body {
     grid-template-columns: 4fr 0.5fr;
+    row-gap: 16px;
     margin: 0 16px;
 }
 
