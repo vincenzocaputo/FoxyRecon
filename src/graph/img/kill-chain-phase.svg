@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <g fill="#E0533D">
+    <path d="M8 88h52l32 40-32 40H8l32-40z"/>
+    <path d="M90 88h52l32 40-32 40H90l32-40z" opacity="0.8"/>
+    <path d="M172 88h52l32 40-32 40h-52l32-40z" opacity="0.6"/>
+  </g>
+</svg>

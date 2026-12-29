@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Popup: the "Open Graph" button in the settings is now purple, like the graph button that adds a relationship
 
 ### Fix
+- Graph: the "Add Kill Chain Phase" and "Add/Edit External Reference" dialogs showed a broken icon; they now have their own icons
 - vis-network library rebuilt from its esnext build (no core-js polyfills), so the store review no longer flags it as obfuscated code; unused vis-network.min.js removed
 - Country flag not shown for some domains (e.g. .au, .ca, .no, .uk)
 - Broken country flag for United Kingdom phone numbers (+44)

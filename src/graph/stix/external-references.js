@@ -65,7 +65,7 @@ const editReferenceEntry = evt => {
         return false;
     }
 
-    const sFormHandler = new FormHandler("Edit External Reference");
+    const sFormHandler = new FormHandler("Edit External Reference", "img/external-reference.svg");
     sFormHandler.setSubmitEventListener(referenceSubmitEvent);
     sFormHandler.addFormField("text", "Source Name", "source_name", entry["source_name"], true);
     sFormHandler.addFormField("textarea", "Description", "description", entry["description"], false);
@@ -94,7 +94,7 @@ const createReferenceForm = evt => {
         }
         return false;
     }
-    const sFormHandler = new FormHandler("Add External Reference");
+    const sFormHandler = new FormHandler("Add External Reference", "img/external-reference.svg");
     sFormHandler.setSubmitEventListener(referenceSubmitEvent);
     sFormHandler.addFormField("text", "Source Name", "source_name", "", true);
     sFormHandler.addFormField("textarea", "Description", "description", "", false);
