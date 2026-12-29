@@ -4,7 +4,7 @@ const MAX_AUTOGRAPH_ATTEMPTS = 20;
 
 function sendMessageAndAddNodes() {
     const current_url = window.location.href;
-    browser.runtime.sendMessage({
+    chrome.runtime.sendMessage({
         id: 2,
         msg: current_url
     }).then((resp) => {
@@ -46,7 +46,7 @@ function sendMessageAndAddNodes() {
                                         },
                                         'label': mapping['relationName']
                                     }
-                                    browser.runtime.sendMessage({
+                                    chrome.runtime.sendMessage({
                                         id: 3,
                                         msg: JSON.stringify(relationship)
                                     }).catch((error) => console.error(error));
@@ -65,7 +65,7 @@ function sendMessageAndAddNodes() {
                                         },
                                         'label': mapping['relationName']
                                     }
-                                    browser.runtime.sendMessage({
+                                    chrome.runtime.sendMessage({
                                         id: 3,
                                         msg: JSON.stringify(relationship)
                                     }).catch((error) => console.error(error));

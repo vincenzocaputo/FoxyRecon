@@ -70,7 +70,7 @@ class Graph {
     }
 
     static getInstance() {
-        return Graph.#track(browser.storage.local.get("graph").then( (result) => {
+        return Graph.#track(chrome.storage.local.get("graph").then( (result) => {
             const graph = result.graph || null;
             return new Graph(graph);
         }));
@@ -112,7 +112,7 @@ class Graph {
      * Save the graph in the local storage
      */
     saveGraph() {
-        return Graph.#track(browser.storage.local.set({"graph": this.graph}));
+        return Graph.#track(chrome.storage.local.set({"graph": this.graph}));
     }
     
     /**

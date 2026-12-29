@@ -9201,13 +9201,13 @@ var vis = (() => {
           const pattern = Array.isArray(dashes) ? dashes : [5, 5];
           ctx.setLineDash(pattern);
         } else {
-          console.warn("setLineDash is not supported in this browser. The dashed stroke cannot be used.");
+          console.warn("setLineDash is not supported in this chrome. The dashed stroke cannot be used.");
         }
       } else {
         if (ctx.setLineDash !== void 0) {
           ctx.setLineDash([]);
         } else {
-          console.warn("setLineDash is not supported in this browser. The dashed stroke cannot be used.");
+          console.warn("setLineDash is not supported in this chrome. The dashed stroke cannot be used.");
         }
       }
     }
@@ -11980,7 +11980,7 @@ var vis = (() => {
           ctx.setLineDash(dashes);
         } else {
           console.warn(
-            "setLineDash is not supported in this browser. The dashed borders cannot be used."
+            "setLineDash is not supported in this chrome. The dashed borders cannot be used."
           );
           this.options.shapeProperties.borderDashes = false;
           values.borderDashes = false;
@@ -11998,7 +11998,7 @@ var vis = (() => {
           ctx.setLineDash([0]);
         } else {
           console.warn(
-            "setLineDash is not supported in this browser. The dashed borders cannot be used."
+            "setLineDash is not supported in this chrome. The dashed borders cannot be used."
           );
           this.options.shapeProperties.borderDashes = false;
           values.borderDashes = false;

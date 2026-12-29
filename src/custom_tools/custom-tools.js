@@ -2,7 +2,7 @@ var update = false;
 var selectedResource = -1;
 
 function readJSONFile(file) {
-    const fileURI = browser.runtime.getURL(file);
+    const fileURI = chrome.runtime.getURL(file);
     // Errors (network, HTTP status, invalid JSON) reject the returned promise
     return fetch(fileURI).then( (response) => {
         if (!response.ok) {
@@ -31,7 +31,7 @@ function showCustomToolsList() {
     document.querySelector("#no-tools").style.display = "none";
     const toolsListNodes = document.getElementById("tools-list");
     toolsListNodes.textContent = ''; // Remove nodes already potentially present
-    browser.storage.local.get("toolsExt").then( (result) => {
+    chrome.storage.local.get("toolsExt").then( (result) => {
         const toolsList = result.toolsExt || Array();
         if(toolsList.length === 0) {
             document.querySelector("#no-tools").style.display = "block";
@@ -978,7 +978,7 @@ window.onload = function() {
         jsonCode["color"] = document.getElementById("tool-color").value;
 
 
-        browser.storage.local.get("toolsExt").then( (result) => {
+        chrome.storage.local.get("toolsExt").then( (result) => {
             const tools = result.toolsExt || Array();
             // Check for duplicates
             for(var i=0; i<tools.length; i++) {
@@ -988,7 +988,7 @@ window.onload = function() {
                         return Promise.resolve(false);
                     } else {
                         tools[i] = jsonCode;
-                        browser.storage.local.set({"toolsExt": tools}).then( () => {
+                        chrome.storage.local.set({"toolsExt": tools}).then( () => {
                             showCustomToolsList();
                             resetForm();
                             resetPage();
@@ -999,7 +999,7 @@ window.onload = function() {
             }
             tools.push(jsonCode);
             imageBase64.value = "";
-            browser.storage.local.set({"toolsExt": tools}).then( () => {
+            chrome.storage.local.set({"toolsExt": tools}).then( () => {
                 showCustomToolsList();
                 resetForm();
                 resetPage();
@@ -1027,10 +1027,10 @@ window.onload = function() {
 
     document.querySelector("#del-res-button").addEventListener("click", (evt) => {
         if(confirm("Are you sure to delete this tool? The action cannot be undone") == true) {
-            browser.storage.local.get("toolsExt").then( (result) => {
+            chrome.storage.local.get("toolsExt").then( (result) => {
                 const toolsList = result.toolsExt;
                 toolsList.splice(selectedResource,1);
-                return browser.storage.local.set({"toolsExt": toolsList });
+                return chrome.storage.local.set({"toolsExt": toolsList });
             }).then( () => {
                 showCustomToolsList();
                 selectedResource = -1;
@@ -1041,7 +1041,7 @@ window.onload = function() {
     });
 
     document.querySelector("#export-all-button").addEventListener("click", (evt) => {
-        browser.storage.local.get("toolsExt").then( (result) => {
+        chrome.storage.local.get("toolsExt").then( (result) => {
             const toolsList = result.toolsExt;
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(toolsList, null, 2));
             let exportLink = document.createElement("a");
@@ -1052,7 +1052,7 @@ window.onload = function() {
     });
 
     document.querySelector("#export-button").addEventListener("click", (evt) => {
-        browser.storage.local.get("toolsExt").then( (result) => {
+        chrome.storage.local.get("toolsExt").then( (result) => {
             const toolsList = result.toolsExt;
             const tool = toolsList[selectedResource];
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tool, null, 2));
@@ -1090,7 +1090,7 @@ window.onload = function() {
                         }
                     }
 
-                    browser.storage.local.get("toolsExt").then( (tools) => {
+                    chrome.storage.local.get("toolsExt").then( (tools) => {
                         let toolsList = tools.toolsExt;
                         for (const itool of importedTools) {
                             for (const tool of toolsList) {
@@ -1101,7 +1101,7 @@ window.onload = function() {
                             }
                             toolsList.push(normalizeToolDescription(itool));
                         }
-                        browser.storage.local.set({"toolsExt": toolsList}).then( () => {
+                        chrome.storage.local.set({"toolsExt": toolsList}).then( () => {
                             window.location.reload();
                         });
                     })
@@ -1155,7 +1155,7 @@ window.onload = function() {
     document.querySelector("#misp-template").addEventListener("click", (evt) => {
         createFormPopup('./icons/misp.png', "Add MISP", "MISP", (e)=>{
             e.preventDefault();
-            browser.storage.local.get("toolsExt").then( (result) => {
+            chrome.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
                 // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
                 const template = structuredClone(mispTemplate);
@@ -1176,7 +1176,7 @@ window.onload = function() {
                     }
                 }
                 tools.push(normalizeToolDescription(template));
-                return browser.storage.local.set({"toolsExt": tools});
+                return chrome.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
                     showCustomToolsList();
@@ -1190,7 +1190,7 @@ window.onload = function() {
     document.querySelector("#opencti-template").addEventListener("click", (evt) => {
         createFormPopup('./icons/opencti.png', "Add OpenCTI", "OpenCTI", (e)=>{
             e.preventDefault();
-            browser.storage.local.get("toolsExt").then( (result) => {
+            chrome.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
                 // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
                 const template = structuredClone(openctiTemplate);
@@ -1211,7 +1211,7 @@ window.onload = function() {
                     }
                 }
                 tools.push(normalizeToolDescription(template));
-                return browser.storage.local.set({"toolsExt": tools});
+                return chrome.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
                     showCustomToolsList();
@@ -1224,7 +1224,7 @@ window.onload = function() {
     document.querySelector("#yeti-template").addEventListener("click", (evt) => {
         createFormPopup('./icons/yeti.png', "Add YETI", "YETI", (e)=>{
             e.preventDefault();
-            browser.storage.local.get("toolsExt").then( (result) => {
+            chrome.storage.local.get("toolsExt").then( (result) => {
                 const tools = result.toolsExt || Array();
                 // Work on a copy: the template must stay intact if the user retries (e.g. duplicate name)
                 const template = structuredClone(yetiTemplate);
@@ -1245,7 +1245,7 @@ window.onload = function() {
                     }
                 }
                 tools.push(normalizeToolDescription(template));
-                return browser.storage.local.set({"toolsExt": tools});
+                return chrome.storage.local.set({"toolsExt": tools});
             }).then( (tools) => {
                 if (tools !== false) {
                     showCustomToolsList();

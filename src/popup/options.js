@@ -24,7 +24,7 @@ document.getElementById("settings-button").addEventListener("click", function() 
     settingsPopup.style.display = "block";
     settingsPopup.classList.add("open-popup");
     
-    browser.storage.local.get("settings").then( (result) => {
+    chrome.storage.local.get("settings").then( (result) => {
         const settings = result.settings;
         document.querySelector("#open-tab-opt input").checked = settings.newtab;
         document.querySelector("#typ-anim-opt input").checked = settings.typeanim;
@@ -85,10 +85,10 @@ document.getElementById("settings-button").addEventListener("click", function() 
 document.querySelector("#open-tab-opt input").addEventListener("change", function(evt) {
     //let linksNodes = document.getElementById("tools-list").children;
     const newtabOption = evt.target.checked;
-    browser.storage.local.get("settings").then( (result) => {
+    chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.newtab = newtabOption;
-        return browser.storage.local.set({"settings": settings});
+        return chrome.storage.local.set({"settings": settings});
     }).then( () => {
         // Update the open icon option inside the tools buttons
         const openOptionIcons = document.querySelectorAll(".tool-open-icon>img");
@@ -114,10 +114,10 @@ document.querySelector("#open-tab-opt input").addEventListener("change", functio
 document.querySelector("#typ-anim-opt input").addEventListener("change", function(evt) {
     //let linksNodes = document.getElementById("tools-list").children;
     const typAnimOption = evt.target.checked;
-    browser.storage.local.get("settings").then( (result) => {
+    chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.typeanim = typAnimOption;
-        browser.storage.local.set({"settings": settings});
+        chrome.storage.local.set({"settings": settings});
     });
 });
 
@@ -127,10 +127,10 @@ document.querySelector("#typ-anim-opt input").addEventListener("change", functio
 document.querySelector("#auto-submit-opt input").addEventListener("change", function(evt) {
     //let linksNodes = document.getElementById("tools-list").children;
     const autosubmitOption = evt.target.checked;
-    browser.storage.local.get("settings").then( (result) => {
+    chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.autosubmit = autosubmitOption;
-        browser.storage.local.set({"settings": settings});
+        chrome.storage.local.set({"settings": settings});
     });
 });
 
@@ -139,13 +139,13 @@ document.querySelector("#auto-submit-opt input").addEventListener("change", func
  */
 document.querySelector("#auto-catch-opt input").addEventListener("change", function(evt) {
     const autocatchOption = evt.target.checked;
-    browser.storage.local.get("settings").then( (result) => {
+    chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.autocatch = autocatchOption;
-        browser.storage.local.set({"settings": settings});
+        chrome.storage.local.set({"settings": settings});
         if (!autocatchOption) {
-            browser.storage.local.set({"catchedIndicators": []}).then( () => {
-                browser.browserAction.setBadgeText({text: ""});
+            chrome.storage.local.set({"catchedIndicators": []}).then( () => {
+                chrome.action.setBadgeText({text: ""});
             });
         }
     });
@@ -156,10 +156,10 @@ document.querySelector("#auto-catch-opt input").addEventListener("change", funct
  */
 document.querySelector("#auto-graph-opt input").addEventListener("change", function(evt) {
     const autographOption = evt.target.checked;
-    browser.storage.local.get("settings").then( (result) => {
+    chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.autograph = autographOption;
-        browser.storage.local.set({"settings": settings});
+        chrome.storage.local.set({"settings": settings});
     });
 });
 
@@ -168,10 +168,10 @@ document.querySelector("#auto-graph-opt input").addEventListener("change", funct
  */
 document.querySelector("#geolocation-opt input").addEventListener("change", function(evt) {
     const geolocationOption = evt.target.checked;
-    browser.storage.local.get("settings").then( (result) => {
+    chrome.storage.local.get("settings").then( (result) => {
         let settings = result.settings;
         settings.geolocation = geolocationOption;
-        return browser.storage.local.set({"settings": settings});
+        return chrome.storage.local.set({"settings": settings});
     }).then( () => {
         // Show or hide the flag of the IP address currently in the text field
         if (flagIp) {
@@ -184,7 +184,7 @@ document.querySelector("#geolocation-opt input").addEventListener("change", func
  * Handle open settings page button click event
  */
 document.querySelector("#open-settings").addEventListener("click", function(evt) {
-    browser.tabs.create({
+    chrome.tabs.create({
         url: chrome.runtime.getURL('/src/custom_tools/custom-tools.html')
     });
 });

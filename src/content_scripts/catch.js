@@ -60,7 +60,7 @@ function catchIndicators() {
     return indicators;
 }
 
-browser.runtime.onMessage.addListener(function(message, sender, sendResponse) {
+chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
     if (message === "catch") {
         // Reply directly to the sender with the list of indicators found
         sendResponse({
